@@ -12,6 +12,8 @@
   - 若第 11 行第 16 列非零，其二进赋值大于 $F_{\lim(\mathrm{BMS})+1}(120)$。[有限表定理（Lean）](laver_table_lower_bounds/lower_endpoint_lean/README.zh-CN.md)
   - 在 I3 下，第 17 行周期首次达到 16 的阶数满足 $q(17,4)>q(q(q(5)))$。[Lean 定理](period-thresholds/row-17/Row17.lean#L251) · [周期 16 和 32 的上下界（英文证明）](period-thresholds/row-17/proof.md)
 
+- **三阶算术 $Z_3$ 不能证明 Laver 表的首行周期无界。** [直接证明与 Lean 形式化](third-order/README.zh-CN.md)
+
 - **全二阶算术 $Z_2$ 不能证明 Laver 表的首行周期无界。** [证明与 Lean 形式化](first-row-unprovability/README.zh-CN.md)
 
 - **Laver 表的精确值**
@@ -39,6 +41,16 @@ $$
 $$
 
 **无需 I3，已经 Lean 核验。** $q(5)$ 是普通二元 Laver 表的首行周期第一次达到 32 的阶数，第 $m$ 阶表有 $2^m$ 个元素。$F$ 是 FGH（fast-growing hierarchy，快速增长层级），$\lim(\mathrm{BMS})$ 是 BMS（Bashicu matrix system）的极限。为便于形式化，这里只取了一个极弱的下界。在 I3 下已经证明的更大下界见下文。[有限表陈述与证明导读](q5/README.zh-CN.md) · [Lean 定理](laver_table_lower_bounds/lean/LaverLowerBounds/OriginalBMSBound.lean)
+
+## 为什么 $Z_3$ 不能证明 Laver 表的首行周期无界
+
+记 $p_m$ 为大小为 $2^m$ 的普通 Laver 表中第 1 行的周期。更强的不可证性结论是
+
+$
+Z_3\nvdash \forall x\,\exists m\;(p_m>x).
+$
+
+假如有这样的证明，就能反复使用它来寻找周期更大的表。另一方面，有限表本身给出一族严格递增映射，限制了这种迭代能达到的增长速度。把“按输入值迭代”这条规则连用两次，就会产生矛盾。这个证明直接处理数集和数集族两级概括，不依赖 BMS 或 I3。[证明导读](third-order/README.zh-CN.md) · [Lean 主定理](third-order/lean/Unprovable.lean)
 
 ## 为什么 $Z_2$ 不能证明 Laver 表的首行周期无界
 

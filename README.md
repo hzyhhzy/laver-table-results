@@ -12,6 +12,8 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
   - Whenever row 11, column 16 is nonzero, its 2-adic valuation exceeds $F_{\lim(\mathrm{BMS})+1}(120)$. [Finite-table theorem in Lean](laver_table_lower_bounds/lower_endpoint_lean/README.md)
   - Under I3, the first order at which row 17 has period 16 satisfies $q(17,4)>q(q(q(5)))$. [Lean theorem](period-thresholds/row-17/Row17.lean#L251) · [Bounds for periods 16 and 32](period-thresholds/row-17/proof.md)
 
+- **Third-order arithmetic $Z_3$ cannot prove that the first-row periods of Laver tables are unbounded.** [Direct proof and Lean formalization](third-order/README.md)
+
 - **Full second-order arithmetic $Z_2$ cannot prove that the first-row periods of Laver tables are unbounded.** [Proof and Lean formalization](first-row-unprovability/README.md)
 
 - **Exact values in Laver tables**
@@ -39,6 +41,16 @@ $$
 $$
 
 **Lean-checked, without I3.** Here $q(5)$ is the first order at which the first row of an ordinary binary Laver table reaches period 32. The table of order $m$ has $2^m$ elements. The function $F$ denotes the FGH (fast-growing hierarchy), and $\lim(\mathrm{BMS})$ is the limit of BMS (Bashicu matrix system). We chose this very weak bound for ease of formalization. Stronger bounds proved under I3 appear below. [Final theorem](laver_table_lower_bounds/lean/LaverLowerBounds/OriginalBMSBound.lean) · [Conventions and verification](laver_table_lower_bounds/lean/README.md)
+
+## Why $Z_3$ cannot prove that the first-row periods are unbounded
+
+Write $p_m$ for the period of row 1 in the ordinary Laver table of size $2^m$. The stronger unprovability result is
+
+$
+Z_3\nvdash \forall x\,\exists m\;(p_m>x).
+$
+
+A hypothetical proof would let us iterate a search for larger periods. The finite tables themselves supply increasing maps that put a strict limit on such iterations. Iterate the search as many times as the input specifies, then apply that same rule to the resulting procedure. This gives a contradiction. This proof handles comprehension for both sets of numbers and families of sets directly, without BMS or I3. [Proof guide](third-order/README.md) · [Lean theorem](third-order/lean/Unprovable.lean)
 
 ## Why $Z_2$ cannot prove that the first-row periods are unbounded
 
