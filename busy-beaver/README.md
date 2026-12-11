@@ -19,6 +19,8 @@ $BB(s,k)$ counts the greatest number of steps taken by a halting $s$-state, $k$-
 
 ## Iterating the first-row threshold
 
+**37 states.** Put $Q=q(5)$. Under I3, $BB(37)>q^{\circ(2^{2^{Q-1}-1}-3)}(5)>q^{\circ Q}(5)$. This machine counts consecutive positive squarings and runs the same arithmetic routine on the count. The separate family below gives 1,021 iterations at $n=3$ with a different 37-state table. [Proof](critical-sequence-iterates/bb37/README.md) · [Transition table](critical-sequence-iterates/bb37/transitions.txt) · [Verifier](critical-sequence-iterates/bb37/verify.py)
+
 **34 states.** Under I3, $BB(34)>q^{\circ125}(5)$. Seven squarings per trial in a blank-tape binary machine correspond to $\kappa_{128}$. [Standalone BB(34) and proof](critical-sequence-iterates/bb34/README.md) · [Transition table](critical-sequence-iterates/bb34/transitions.txt)
 
 **The $34+n$ state family.** For every $n\ge0$, $BB(34+n)>q^{\circ(2^{7+n}-3)}(5)$. For example, 47 states give 1,048,573 iterations starting at 5. [Construction and proof](critical-sequence-iterates/family/README.md) · [Table generator](critical-sequence-iterates/family/generate.py)
@@ -75,10 +77,11 @@ From this directory, run the following with Python 3.10 or later.
 python -B verify_all.py
 ~~~
 
-The standard-library verifier checks seven stored tables and the generated family for $0\le n\le32$ in sequence. It validates every instruction, replays local copies and stack operations, and compares small products with independently generated forward Laver tables. The following checkpoints are cumulative steps from a blank tape to the indicated trial inputs. The proofs linked above establish the invariants at arbitrary widths. [Verification entry point](verify_all.py)
+The standard-library verifier checks eight stored tables and the generated family for $0\le n\le32$ in sequence. It validates every instruction, replays local copies and stack operations, and compares small products with independently generated forward Laver tables. The following checkpoints are cumulative steps from a blank tape to the indicated trial inputs. The proofs linked above establish the invariants at arbitrary widths. [Verification entry point](verify_all.py)
 
 | Machine | First two preparation sizes | Steps from a blank tape |
 |---|---|---|
+| 37 states, two symbols (counter) | $p=4,6$ | 182 and 632 |
 | 34 states, two symbols | $p=2,4$ | 109 and 347 |
 | 32 states, two symbols | $p=2,4$ | 73 and 249 |
 | 33 states, two symbols | $p=2,4$ | 84 and 273 |

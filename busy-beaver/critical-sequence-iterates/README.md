@@ -18,6 +18,8 @@ Here $BB(s)$ counts steps for $s$ working states and two tape symbols. In the or
 
 Seven squarings give the [34-state machine](bb34/README.md). The [$34+n$ state family](family/README.md) extends it to every $n\ge0$. Both use the first-success formula below.
 
+The [37-state counter machine](bb37/README.md) uses the first-success formula twice, once to determine the required counter length and once to find the first input that produces it. This gives $BB(37)>q^{\circ q(5)}(5)$.
+
 ## Why the critical-point count ends in minus one
 
 Fix an I3 embedding $j$, let $\kappa_0=\operatorname{crit}(j)$ and $\kappa_{s+1}=j(\kappa_s)$, and enumerate the generated critical points in increasing order from $\gamma_0=\kappa_0$. The first-row threshold formula is $j(\gamma_{a-1})=\gamma_{q(a)-1}$. Put $E_0=1$ and $E_{s+1}=q(E_s)$. The first three thresholds give $E_1=2$, $E_2=3$, $E_3=5$. Induction now gives $\kappa_s=\gamma_{E_s-1}$ and, for $s\ge3$, $E_s=q^{\circ(s-3)}(5)$. Exactly $E_s-1$ points precede $\gamma_{E_s-1}$. [Threshold formula and indexing](../../period-thresholds/row-17/proof.md#reading-a-threshold-from-a-critical-point)

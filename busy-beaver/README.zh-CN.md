@@ -19,6 +19,8 @@ $BB(s,k)$ 是 $s$ 个工作状态、$k$ 种带符号的单带图灵机从空带�
 
 ## 首行阈值的迭代
 
+**37 态。** 令 $Q=q(5)$。在 I3 下，$BB(37)>q^{\circ(2^{2^{Q-1}-1}-3)}(5)>q^{\circ Q}(5)$。这台机器记录连续平方得到正值的次数，再把计数交给同一套算术程序检测。下方通项取 $n=3$ 时，另一台 37 态机给出 1,021 次迭代。[独立词条及证明](critical-sequence-iterates/bb37/README.zh-CN.md) · [转移表](critical-sequence-iterates/bb37/transitions.txt) · [复核程序](critical-sequence-iterates/bb37/verify.py)
+
 **34 态。** 在 I3 下，$BB(34)>q^{\circ125}(5)$。空带二色机每轮做七次平方，对应临界点 $\kappa_{128}$。[BB(34) 独立词条及证明](critical-sequence-iterates/bb34/README.zh-CN.md) · [转移表](critical-sequence-iterates/bb34/transitions.txt)
 
 **$34+n$ 态通项。** 对每个 $n\ge0$，有 $BB(34+n)>q^{\circ(2^{7+n}-3)}(5)$。例如 47 态给出从 5 开始的 1,048,573 次迭代。[构造与证明](critical-sequence-iterates/family/README.zh-CN.md) · [通项生成器](critical-sequence-iterates/family/generate.py)
@@ -75,10 +77,11 @@ BMS 下界给出 $q(13,17)-1>F_C(6)$。将临界点下标换成表阶，右端�
 python -B verify_all.py
 ~~~
 
-程序只用标准库，依次检查七张已收录的转移表和参数 $0\le n\le32$ 的生成表，验证指令格式和目标状态，重放局部复制与栈改写，再把小输入同直接构造的正向 Laver 表对照。以下是实机从全零带到达所列试验输入的累计步数。对所有表阶的结论见各机器的归纳证明。[统一复核入口](verify_all.py)
+程序只用标准库，依次检查八张已收录的转移表和参数 $0\le n\le32$ 的生成表，验证指令格式和目标状态，重放局部复制与栈改写，再把小输入同直接构造的正向 Laver 表对照。以下是实机从全零带到达所列试验输入的累计步数。对所有表阶的结论见各机器的归纳证明。[统一复核入口](verify_all.py)
 
 | 机器 | 前两轮在制备程序中的规模 | 从空带起算的步数 |
 |---|---|---|
+| 37 态二色（计数） | $p=4,6$ | 182、632 |
 | 34 态二色 | $p=2,4$ | 109、347 |
 | 32 态二色 | $p=2,4$ | 73、249 |
 | 33 态二色 | $p=2,4$ | 84、273 |

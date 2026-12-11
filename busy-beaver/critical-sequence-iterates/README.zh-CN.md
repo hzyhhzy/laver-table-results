@@ -18,6 +18,8 @@ $BB(s)$ 表示 $s$ 个工作状态、两种带符号的机器从空带启动后�
 
 七次平方对应的 [34 态机](bb34/README.zh-CN.md) 和任意 $n\ge0$ 的 [$34+n$ 态通项](family/README.zh-CN.md) 分别有独立词条。两者都用到下文的首次成功公式。
 
+[37 态计数机](bb37/README.zh-CN.md)把首次成功公式用两次，先确定计数段需要多长，再确定哪个输入第一次产生这一长度，得到 $BB(37)>q^{\circ q(5)}(5)$。
+
 ## 为什么临界点个数要减一
 
 固定 I3 嵌入 $j$，令 $\kappa_0=\operatorname{crit}(j)$、$\kappa_{s+1}=j(\kappa_s)$。从 $\gamma_0=\kappa_0$ 开始，把生成的临界点按从小到大的顺序列出。首行阈值满足 $j(\gamma_{a-1})=\gamma_{q(a)-1}$。令 $E_0=1$、$E_{s+1}=q(E_s)$，则开头三步是 $E_1=2$、$E_2=3$、$E_3=5$。归纳得到 $\kappa_s=\gamma_{E_s-1}$，并且当 $s\ge3$ 时有 $E_s=q^{\circ(s-3)}(5)$。排在 $\gamma_{E_s-1}$ 之前的临界点恰有 $E_s-1$ 个。[首行阈值与临界点下标的换算](../../period-thresholds/row-17/proof.md#reading-a-threshold-from-a-critical-point)

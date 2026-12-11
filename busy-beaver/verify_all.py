@@ -14,6 +14,7 @@ SUITES = (
     ("critical-sequence-iterates", (
         ("kappa16.txt", 32, 2), ("kappa32.txt", 33, 2), ("bb34/transitions.txt", 34, 2),
     )),
+    ("critical-sequence-iterates/bb37", (("transitions.txt", 37, 2),)),
 )
 
 

@@ -16,6 +16,8 @@ Here $q(a)$ is the first order at which the first row of the ordinary Laver tabl
 | 3 | 37 | 10 | 1,021 |
 | 13 | 47 | 20 | 1,048,573 |
 
+The row $n=3$ uses a fixed number of squarings. A [second 37-state machine](../bb37/README.md) keeps a counter on the tape and gives the stronger bound $BB(37)>q^{\circ q(5)}(5)$.
+
 [Table generator](generate.py) · [Standalone BB(34) and its proof](../bb34/README.md) · [Base transition table](../bb34/transitions.txt)
 
 ## One extra state buys one more square
