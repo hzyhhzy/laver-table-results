@@ -1,4 +1,4 @@
-"""Check the four blank-tape machines, one at a time, with the standard library."""
+"""Check the blank-tape machines, one verifier at a time, with the standard library."""
 
 from pathlib import Path
 import re
@@ -6,11 +6,12 @@ import subprocess
 import sys
 
 
-MACHINES = (
-    ("row17-26x2", 26, 2),
-    ("row6-25x2", 25, 2),
-    ("q5-15x3", 15, 3),
-    ("q5-10x4", 10, 4),
+SUITES = (
+    ("row17-26x2", (("transitions.txt", 26, 2),)),
+    ("row6-25x2", (("transitions.txt", 25, 2),)),
+    ("q5-15x3", (("transitions.txt", 15, 3),)),
+    ("q5-10x4", (("transitions.txt", 10, 4),)),
+    ("critical-sequence-iterates", (("kappa16.txt", 32, 2), ("kappa32.txt", 33, 2))),
 )
 
 
@@ -34,14 +35,16 @@ def main():
     if not __debug__:
         sys.exit("Run without -O so the proof checks are enabled.")
     root = Path(__file__).resolve().parent
-    for name, states, colors in MACHINES:
+    for name, tables in SUITES:
         directory = root / name
-        check_table(directory / "transitions.txt", states, colors)
-        print(f"\n{name}: {states} states, {colors} symbols, {states * colors} instructions", flush=True)
+        for filename, states, colors in tables:
+            check_table(directory / filename, states, colors)
+            print(f"\n{name}/{filename}: {states} states, {colors} symbols, "
+                  f"{states * colors} instructions", flush=True)
         subprocess.run(
             [sys.executable, "-B", str(directory / "verify.py")], check=True, timeout=180
         )
-    print("\nAll four machines passed.")
+    print(f"\nAll {sum(len(tables) for _, tables in SUITES)} machines passed.")
 
 
 if __name__ == "__main__":

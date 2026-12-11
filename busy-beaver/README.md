@@ -17,6 +17,21 @@ For example, $J_{17}(\gamma_4)$ has index $q(17,5)-1$ and $J_6(\gamma_2)$ has in
 
 $BB(s,k)$ counts the greatest number of steps taken by a halting $s$-state, $k$-symbol machine on a blank tape. For two symbols we write $BB(s)$.
 
+## Iterating the first-row threshold
+
+Under I3 the 32-state and 33-state binary machines give
+
+```math
+\begin{aligned}
+BB(32)&>\#\{i\in\omega\mid\gamma_i<\kappa_{16}\}=q^{\circ13}(5)-1,\\
+BB(33)&>\#\{i\in\omega\mid\gamma_i<\kappa_{32}\}=q^{\circ29}(5)-1 .
+\end{aligned}
+```
+
+Four or five successive squarings in a finite Laver table detect the critical-sequence index 16 or 32, respectively. The table orders are the 13th and 29th iterates of $q$ starting at 5. Counting points strictly below the corresponding $\kappa$ subtracts one. [Proof](critical-sequence-iterates/README.md) · [32-state table](critical-sequence-iterates/kappa16.txt) · [33-state table](critical-sequence-iterates/kappa32.txt) · [Verifier](critical-sequence-iterates/verify.py)
+
+## Single-row period thresholds
+
 | States | Symbols | First period detected | Exact number of ones at halt | Construction |
 |---:|---:|---|---:|---|
 | 26 | 2 | Period 32 in row 17, $q(17,5)$ | $3\cdot2^{q(17,5)-1}-32$ | [Proof](row17-26x2/proof.md) · [Transitions](row17-26x2/transitions.txt) · [Verifier](row17-26x2/verify.py) |
@@ -56,10 +71,12 @@ From this directory, run the following with Python 3.10 or later.
 python -B verify_all.py
 ~~~
 
-The standard-library verifier checks all four tables in sequence. It validates every instruction, replays local copies and stack operations, and compares small products with independently generated forward Laver tables. The following checkpoints are cumulative steps from a blank tape to complete arithmetic inputs. The proofs linked above establish the invariants at arbitrary widths. [Verification entry point](verify_all.py)
+The standard-library verifier checks all six tables in sequence. It validates every instruction, replays local copies and stack operations, and compares small products with independently generated forward Laver tables. The following checkpoints are cumulative steps from a blank tape to the indicated trial inputs. The proofs linked above establish the invariants at arbitrary widths. [Verification entry point](verify_all.py)
 
 | Machine | First two preparation sizes | Steps from a blank tape |
 |---|---|---|
+| 32 states, two symbols | $p=2,4$ | 73 and 249 |
+| 33 states, two symbols | $p=2,4$ | 84 and 273 |
 | 26 states, two symbols | $W=32,64$ | 1,757 and 17,359 |
 | 25 states, two symbols | $N=12,24$ | 352 and 2,929 |
 | 15 states, three symbols | $N=12,24$ | 290 and 2,553 |
