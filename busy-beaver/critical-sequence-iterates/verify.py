@@ -3,9 +3,12 @@
 Usage: python -B verify.py (standard library only). State 1 starts; 0 halts.
 """
 
+import argparse
 import json
 from pathlib import Path
 import re
+
+from family.generate import numeric_table
 
 
 HERE = Path(__file__).resolve().parent
@@ -49,21 +52,31 @@ def read_table(text):
 
 
 def window(table, start, head, known, target, final_head, expected):
-    """All unlisted tape cells are arbitrary. Fail if any one of them is read."""
+    """Return the path of (state, symbol) pairs. All exterior cells are arbitrary."""
     cells = dict(known)
     state = start
-    for _ in range(100):
+    path = []
+    for _ in range(100 + 2 * len(known)):
         assert state and head in cells, ('outside the specified window', state, head)
-        bit, move, state = table[state][cells[head]]
+        symbol = cells[head]
+        path.append((state, symbol))
+        bit, move, state = table[state][symbol]
         cells[head] = bit
         head += move
         if (state, head) == (target, final_head) and cells == expected:
-            return
+            return path
     raise AssertionError(('window did not reach its specified exit', start, target, final_head))
 
 
-def controller(table, c):
+def controller(table, c, *, trim_edge=None):
+    def check(start, head, known, target, final_head, expected, *, trims=False):
+        path = window(table, start, head, known, target, final_head, expected)
+        if trim_edge is not None:
+            assert path.count(trim_edge) == int(trims), (start, trim_edge, path)
+
     k = {int(i): n for i, n in c['core'].items()}
+    if trim_edge is not None:
+        assert trim_edge[0] not in k.values()
     changed = {(2, 0), (8, 0), (15, 1)}
     if c['fused_copy']:
         changed.update({(7, 0), (15, 0)})
@@ -72,22 +85,22 @@ def controller(table, c):
             if (i, b) not in changed:
                 assert table[k[i]][b] == (written, move, k[dest]), (i, b)
     if c['fused_copy']:
-        window(table, k[7], 0, {-1: 0, 0: 0}, k[9], -2, {-1: 0, 0: 1})
+        check(k[7], 0, {-1: 0, 0: 0}, k[9], -2, {-1: 0, 0: 1})
 
     # An empty waiting argument has its two delimiters at 0 and 1.
     front0, front1 = c['front']
     next_bit = int(not c['erase_marker'])
     before = {-1: 1, 0: 0, 1: 0, 2: 0}
-    window(table, k[8], 0, before, k[14], -2, before | {-1: 0})
+    check(k[8], 0, before, k[14], -2, before | {-1: 0})
     for last, target, final_head in ((1, 0, 4), (0, c['retry'], 3)):
         before = {0: 0, 1: 0, 2: 1, 3: last}
-        window(table, k[8], 0, before, target, final_head,
-               before | {0: front0, 1: front1, 2: next_bit})
+        check(k[8], 0, before, target, final_head,
+              before | {0: front0, 1: front1, 2: next_bit})
 
     # The singleton central block returned by a seeded copy sets up T(x).
     mode = c['extra_trial_bit']
     before = {0: 0, 1: 1, 2: 0}
-    window(table, k[2], 0, before, k[19], 2 + mode, {0: 1, 1: 0, 2: 1})
+    check(k[2], 0, before, k[19], 2 + mode, {0: 1, 1: 0, 2: 1})
 
     # An ordinary internal copy has middle length t+1, t>=3 not a power of two.
     length = c['middle']
@@ -98,15 +111,15 @@ def controller(table, c):
             before = {0: 0} | dict.fromkeys(range(1, middle+1), 1)
             if middle < length + 2:
                 before[middle+1] = 0
-            window(table, k[2], 0, before, k[19], 1, before)
+            check(k[2], 0, before, k[19], 1, before)
         if length == 1:
             # Every ordinary middle has at least four bits; this branch only reads three.
             before = {0: 0, 1: 1, 2: 1, 3: 1}
-            window(table, k[2], 0, before, k[19], 1, before)
+            check(k[2], 0, before, k[19], 1, before)
     else:
         assert length == 2
         before = {0: 0, 1: 1, 2: 1, 3: 1, 4: 1}
-        window(table, k[2], 0, before, k[19], 5, {0: 0, 1: 0, 2: 0, 3: 0, 4: 1})
+        check(k[2], 0, before, k[19], 5, {0: 0, 1: 0, 2: 0, 3: 0, 4: 1})
 
     # The setup-copy exit opens the gap and starts the first squaring.
     left, right = c['left_trim'], c['right_trim']
@@ -115,7 +128,7 @@ def controller(table, c):
     end = length+2+right
     before = {i: int(i<0 or 1<=i<=length+1 or i>=length+3) for i in range(start,end+1)}
     after = {i: int(i<first_gap-1) for i in before}
-    window(table, k[2], 0, before, k[14], first_gap-2, after)
+    check(k[2], 0, before, k[14], first_gap-2, after, trims=True)
 
     # The retry head starts at 3 relative to the old bank-end delimiter.
     h, seed, tag = c['shift'], c['copy_seed'], length+6+right
@@ -128,8 +141,8 @@ def controller(table, c):
         assert seed == 0
         wanted.add(h)  # the first instruction of the unseeded copier has already executed
     assert entry in ((14,) if seed else (2, 3))
-    window(table, c['retry'], 3, before, k[entry], h-int(entry!=3),
-           {i: int(i in wanted) for i in before})
+    check(c['retry'], 3, before, k[entry], h-int(entry!=3),
+          {i: int(i in wanted) for i in before})
 
 
 class Tape:
@@ -170,7 +183,7 @@ def forward(width):
     return rows
 
 
-def check_squaring_identity():
+def check_squaring_identity(max_depth):
     checks = 0
     for width in (2, 4, 8, 16, 32, 64, 128):
         table = forward(width)
@@ -180,13 +193,12 @@ def check_squaring_identity():
         for s in range(1, 33):
             assert z[2*s] == table[(z[s]-1) or width][z[s]]
         for p in range(2, width, 2):
-            r, x, y = width-p-1, p, 1
-            for depth in range(1, 6):
+            r, x = width-p-1, p
+            power = table[r]
+            for _ in range(max_depth):
                 x = width-table[width-x-1][width-x] if x else 0
-                repeats = 2 if depth == 1 else 2**(depth-1)
-                for _ in range(repeats):
-                    y = table[r][y]
-                assert x == width-y
+                power = [power[value] for value in power]
+                assert x == width-power[1]
                 checks += 1
     return checks
 
@@ -228,7 +240,7 @@ def replay(table, c):
     t = Tape(table,1,0,())
     b = c['initial_bank']
     bias = c['shift']+c['copy_seed']+c['extra_trial_bit']-c['left_trim']
-    assert b == 0 and bias == 2
+    assert b + bias == 2
     starts = []
     for _ in range(5):
         p=b+bias
@@ -244,23 +256,67 @@ def replay(table, c):
     return starts,positive
 
 
-def main():
-    if not __debug__:
-        raise SystemExit("Run without -O so the proof checks are enabled.")
+def check_earlier_machines():
     expected = {"kappa16.txt": (32, 16, -1), "kappa32.txt": (33, 32, 1)}
     certificates = json.loads((HERE / "machines.json").read_text(encoding="utf-8"))
     assert sorted(cert["file"] for cert in certificates) == sorted(expected)
-    print(f'{check_squaring_identity()} even-input squaring identities checked on finite tables')
     for cert in certificates:
         machine = read_table((HERE / cert['file']).read_text(encoding="ascii"))
         assert len(machine) == cert['states']
         bias = cert['shift'] + cert['copy_seed'] + cert['extra_trial_bit'] - cert['left_trim']
+        assert cert['initial_bank'] == 0 and bias == 2
         offset = 1 - bias + sum(cert['front']) - int(cert['erase_marker'])
         assert (len(machine), cert['kappa'], offset) == expected[cert['file']]
         controller(machine, cert)
         starts, positive = replay(machine, cert)
         print(f"{cert['file']}: {len(machine)} states, {cert['kappa']-3} iterations of q, "
               f"{positive} positive short-gap controls, blank (p, step) = {starts}")
+
+
+def check_extended_machines(extras):
+    base_dir = HERE / "bb34"
+    base = (base_dir / "transitions.txt").read_text(encoding="ascii")
+    base_roles = json.loads((base_dir / "roles.json").read_text(encoding="utf-8"))
+    assert numeric_table(0) == base
+    for extra in extras:
+        machine = read_table(numeric_table(extra))
+        assert len(machine) == 34 + extra
+        cert = dict(base_roles)
+        cert["core"] = {k: state + extra for k, state in cert["core"].items()}
+        cert["retry"] += extra
+        cert["initial_bank"] += extra
+        cert["left_trim"] += extra
+        cert["kappa"] = 1 << (7 + extra)
+
+        # Boot writes n extra ones followed by 110, then enters the retry code.
+        blank = dict.fromkeys(range(extra + 3), 0)
+        initialized = {i: int(i < extra + 2) for i in blank}
+        trim_edge = (34 + extra, 1)
+        boot = window(machine, 1, 0, blank, cert["retry"], extra + 3, initialized)
+        assert trim_edge not in boot
+        controller(machine, cert, trim_edge=trim_edge)
+        if extra in (0, 1, 3, 13, 32):
+            starts, positive = replay(machine, cert)
+            assert [p for p, _ in starts] == [2, 4, 6, 8, 10] and positive > 0
+            if extra == 0:
+                assert [steps for _, steps in starts] == [109, 347, 737, 3277, 4083]
+            print(f"{len(machine)} states, {cert['kappa'] - 3} iterations of q, "
+                  f"{positive} positive short-gap controls, blank (p, step) = {starts}")
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run without -O so the proof checks are enabled.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("selection", nargs="?", default="all", choices=("all", "bb34", "family"))
+    selection = parser.parse_args().selection
+    depth = 7 if selection == "bb34" else 39
+    print(f"{check_squaring_identity(depth)} even-input squaring checks through depth {depth}")
+    if selection == "all":
+        check_earlier_machines()
+    extras = range(1) if selection == "bb34" else range(33)
+    check_extended_machines(extras)
+    print(f"Controller checks passed for {34 + extras.start} through {33 + extras.stop} states.")
 
 
 if __name__ == '__main__':

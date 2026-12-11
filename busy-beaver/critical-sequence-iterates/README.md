@@ -16,6 +16,8 @@ Here $BB(s)$ counts steps for $s$ working states and two tape symbols. In the or
 | 32 | 4 | $\kappa_{16}$ | [kappa16.txt](kappa16.txt) |
 | 33 | 5 | $\kappa_{32}$ | [kappa32.txt](kappa32.txt) |
 
+Seven squarings give the [34-state machine](bb34/README.md). The [$34+n$ state family](family/README.md) extends it to every $n\ge0$. Both use the first-success formula below.
+
 ## Why the critical-point count ends in minus one
 
 Fix an I3 embedding $j$, let $\kappa_0=\operatorname{crit}(j)$ and $\kappa_{s+1}=j(\kappa_s)$, and enumerate the generated critical points in increasing order from $\gamma_0=\kappa_0$. The first-row threshold formula is $j(\gamma_{a-1})=\gamma_{q(a)-1}$. Put $E_0=1$ and $E_{s+1}=q(E_s)$. The first three thresholds give $E_1=2$, $E_2=3$, $E_3=5$. Induction now gives $\kappa_s=\gamma_{E_s-1}$ and, for $s\ge3$, $E_s=q^{\circ(s-3)}(5)$. Exactly $E_s-1$ points precede $\gamma_{E_s-1}$. [Threshold formula and indexing](../../period-thresholds/row-17/proof.md#reading-a-threshold-from-a-critical-point)
@@ -48,7 +50,7 @@ $$
 
 If an iterate sends 1 to $W$, it is the constant-zero endomorphism $L_{W-1}$, and the identity continues to hold with $T(0)=0$.
 
-Fix $d=4$ or $5$, put $m=2^d$, and work at width $W=2^{E_m}$. Here $z_m=W/2$. We can decide **all** even trials $2\le p\le W-2$ in this one table. The corresponding $r=W-p-1$ is odd. For any endomorphism $H$, we have $H(r)=W$ exactly when $H(1)=W$, since an odd column can be a multiple of the row period only if that period is 1. Let $G=L_{r-1}$ (the identity for $r=1$). Since $G(1)=r$ and $G$ preserves the product,
+Fix any integer $d\ge1$ and put $m=2^d$. If $E_m$ exists, then $z_m=W/2$ at width $W=2^{E_m}$. The 32-state and 33-state machines above use $d=4,5$, respectively. We can decide **all** even trials $2\le p\le W-2$ in this one table. The corresponding $r=W-p-1$ is odd. For any endomorphism $H$, we have $H(r)=W$ exactly when $H(1)=W$, since an odd column can be a multiple of the row period only if that period is 1. Let $G=L_{r-1}$ (the identity for $r=1$). Since $G(1)=r$ and $G$ preserves the product,
 
 $$
 F^{\circ m}(r)=G(L_1^{\circ m}(1))=G(W/2).

@@ -11,7 +11,9 @@ SUITES = (
     ("row6-25x2", (("transitions.txt", 25, 2),)),
     ("q5-15x3", (("transitions.txt", 15, 3),)),
     ("q5-10x4", (("transitions.txt", 10, 4),)),
-    ("critical-sequence-iterates", (("kappa16.txt", 32, 2), ("kappa32.txt", 33, 2))),
+    ("critical-sequence-iterates", (
+        ("kappa16.txt", 32, 2), ("kappa32.txt", 33, 2), ("bb34/transitions.txt", 34, 2),
+    )),
 )
 
 
@@ -44,7 +46,8 @@ def main():
         subprocess.run(
             [sys.executable, "-B", str(directory / "verify.py")], check=True, timeout=180
         )
-    print(f"\nAll {sum(len(tables) for _, tables in SUITES)} machines passed.")
+    print(f"\nAll {sum(len(tables) for _, tables in SUITES)} stored tables and the "
+          "generated (34 + n)-state family through n = 32 passed.")
 
 
 if __name__ == "__main__":

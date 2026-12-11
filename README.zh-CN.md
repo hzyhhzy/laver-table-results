@@ -20,6 +20,8 @@
 
 - **I3 下的忙碌海狸下界。** $BB(s,k)$ 表示 $s$ 态 $k$ 色机的最大停机步数，二色时简记为 $BB(s)$。这里 $\mathrm{idx}(\gamma_i)=i$，$C=\varepsilon_{\lim(\mathrm{BMS})+1}$。[机器及证明](busy-beaver/README.zh-CN.md)
 
+  - $`BB(34)>\#\{i\in\omega\mid\gamma_i\le\kappa_{128}\}=q^{\circ125}(5)`$ [34 态独立词条](busy-beaver/critical-sequence-iterates/bb34/README.zh-CN.md) · [转移表](busy-beaver/critical-sequence-iterates/bb34/transitions.txt)
+  - $BB(34+n)>q^{\circ(2^{7+n}-3)}(5)$，对每个整数 $n\ge0$ 成立。[通项及证明](busy-beaver/critical-sequence-iterates/family/README.zh-CN.md) · [转移表生成器](busy-beaver/critical-sequence-iterates/family/generate.py)
   - $`BB(33)>\#\{i\in\omega\mid\gamma_i<\kappa_{32}\}=q^{\circ29}(5)-1`$ [33 态转移表](busy-beaver/critical-sequence-iterates/kappa32.txt) · [证明](busy-beaver/critical-sequence-iterates/README.zh-CN.md)
   - $`BB(32)>\#\{i\in\omega\mid\gamma_i<\kappa_{16}\}=q^{\circ13}(5)-1`$ [32 态转移表](busy-beaver/critical-sequence-iterates/kappa16.txt) · [证明](busy-beaver/critical-sequence-iterates/README.zh-CN.md)
   - $BB(26)>q(17,5)=1+\mathrm{idx}(J_{17}(\gamma_4))\in\bigl(q^{\circ3}(16),q^{\circ3}(257)\bigr)$

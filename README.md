@@ -20,6 +20,8 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 - **Busy Beaver bounds under I3.** $BB(s,k)$ is the maximum halting time for $s$ states and $k$ symbols. For two symbols we write $BB(s)$. Here $\mathrm{idx}(\gamma_i)=i$ and $C=\varepsilon_{\lim(\mathrm{BMS})+1}$. [Machines and proofs](busy-beaver/README.md)
 
+  - $`BB(34)>\#\{i\in\omega\mid\gamma_i\le\kappa_{128}\}=q^{\circ125}(5)`$ [34-state entry](busy-beaver/critical-sequence-iterates/bb34/README.md) · [Transition table](busy-beaver/critical-sequence-iterates/bb34/transitions.txt)
+  - $BB(34+n)>q^{\circ(2^{7+n}-3)}(5)$ for every integer $n\ge0$. [Family and proof](busy-beaver/critical-sequence-iterates/family/README.md) · [Table generator](busy-beaver/critical-sequence-iterates/family/generate.py)
   - $`BB(33)>\#\{i\in\omega\mid\gamma_i<\kappa_{32}\}=q^{\circ29}(5)-1`$ [33-state table](busy-beaver/critical-sequence-iterates/kappa32.txt) · [Proof](busy-beaver/critical-sequence-iterates/README.md)
   - $`BB(32)>\#\{i\in\omega\mid\gamma_i<\kappa_{16}\}=q^{\circ13}(5)-1`$ [32-state table](busy-beaver/critical-sequence-iterates/kappa16.txt) · [Proof](busy-beaver/critical-sequence-iterates/README.md)
   - $BB(26)>q(17,5)=1+\mathrm{idx}(J_{17}(\gamma_4))\in\bigl(q^{\circ3}(16),q^{\circ3}(257)\bigr)$

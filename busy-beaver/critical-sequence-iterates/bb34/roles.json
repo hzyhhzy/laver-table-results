@@ -1,0 +1,39 @@
+{
+  "core": {
+    "1": 25,
+    "2": 9,
+    "3": 18,
+    "4": 22,
+    "5": 31,
+    "6": 21,
+    "7": 19,
+    "8": 20,
+    "9": 14,
+    "10": 30,
+    "11": 24,
+    "12": 26,
+    "13": 28,
+    "14": 15,
+    "16": 29,
+    "17": 23,
+    "18": 17,
+    "19": 27,
+    "20": 16
+  },
+  "retry": 4,
+  "extra_trial_bit": 0,
+  "middle": 2,
+  "left_trim": 2,
+  "right_trim": 2,
+  "shift": 3,
+  "copy_seed": 1,
+  "initial_bank": 0,
+  "front": [
+    1,
+    1
+  ],
+  "erase_marker": true,
+  "fused_copy": true,
+  "recount": false,
+  "copy_entry": 14
+}
