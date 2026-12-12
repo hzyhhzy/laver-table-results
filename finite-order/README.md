@@ -16,6 +16,10 @@ $$
 
 These quantifiers range over the model. If the standard periods are unbounded, the common period in this model cannot equal any standard numeral. The result leaves open the standard truth of unboundedness and the existence of $q(5)$.
 
+## A fixed target and its proof length
+
+For the same strengthened theory, every proof that $q(5)$ exists needs more than $2\uparrow\uparrow250$ symbols in the calculus specified in the [paper proof](proof-length/README.md). This exceeds $10^{10^{100}}$. The bound already applies to the smaller endpoint carrying the 25-row BLP. The [Lean replay](proof-length/verification.txt) covers the finite-table construction through §4.1. The proof-length argument in §§4.2–9 is on paper.
+
 ## Theory
 
 Here $Z_\omega=\bigcup_{n\ge1} Z_n$. The sorts start with numbers, sets of numbers, sets of sets of numbers, and continue through every finite level. Proofs are finite and classical. Comprehension and induction allow arbitrary formulas, including quantifiers and parameters at any finite levels. Extensionality holds at every positive level. There is no extra choice scheme or infinitary rule.

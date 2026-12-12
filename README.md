@@ -12,7 +12,10 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
   - Whenever row 11, column 16 is nonzero, its 2-adic valuation exceeds $F_{\lim(\mathrm{BMS})+1}(120)$. [Finite-table theorem in Lean](laver_table_lower_bounds/lower_endpoint_lean/README.md)
   - Under I3, the first order at which row 17 has period 16 satisfies $q(17,4)>q(q(q(5)))$. [Lean theorem](period-thresholds/row-17/Row17.lean#L251) · [Bounds for periods 16 and 32](period-thresholds/row-17/proof.md)
 
-- **Finite-order arithmetic $Z_\omega$ cannot prove that the first-row periods of Laver tables are unbounded.** [Direct proof and Lean formalization](finite-order/README.md)
+- **First-row periods and finite-order arithmetic**
+
+  - **$Z_\omega$ cannot prove that first-row periods are unbounded.** [Direct proof and Lean formalization](finite-order/README.md)
+  - **Every $Z_\omega$ proof that $q(5)$ exists needs more than $2\uparrow\uparrow250$ symbols**, even with all true $\Pi^0_1$ axioms. [Proof-length bound for several endpoints](finite-order/proof-length/README.md)
 
 - **Full second-order arithmetic $Z_2$ cannot prove that the first-row periods of Laver tables are unbounded.** [Proof and Lean formalization](first-row-unprovability/README.md)
 
@@ -55,6 +58,10 @@ $$
 **Even adding every true $\Pi^0_1$ sentence of arithmetic does not suffice.** There is a model of this stronger theory in which every order has a Laver table and one positive period works for all first rows.
 
 A hypothetical proof would give a search for larger periods. Applying induction twice would force at least $x^2$ iterations of an increasing map derived from the tables. Yet the same tables give a linear bound in $x$ for any fixed proof. The argument handles comprehension at every finite level without BMS or I3. [Proof guide](finite-order/README.md) · [Lean theorem](finite-order/lean/Main.lean#L51) · [Countermodel](finite-order/lean/CommonShift.lean#L155)
+
+### How long would a proof that $q(5)$ exists have to be?
+
+Even for the single target of period 32, any proof in $Z_\omega$ with all true arithmetic $\Pi^0_1$ sentences needs **more than $2\uparrow\uparrow250$ symbols** in the specified calculus. The same bound already holds for the existence of the smaller endpoint $\xi=((J_{11}\ast J_3)\ast J_7)(\gamma_2)$ that carries the 25-row BLP. The proof works in finite tables without I3. [Paper proof and length convention](finite-order/proof-length/README.md) · [Lean checks of the finite-table construction](finite-order/lean/ProofLength/Headroom.lean)
 
 ## Why $Z_2$ cannot prove that the first-row periods are unbounded
 

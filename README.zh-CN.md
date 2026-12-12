@@ -12,7 +12,10 @@
   - 若第 11 行第 16 列非零，其二进赋值大于 $F_{\lim(\mathrm{BMS})+1}(120)$。[有限表定理（Lean）](laver_table_lower_bounds/lower_endpoint_lean/README.zh-CN.md)
   - 在 I3 下，第 17 行周期首次达到 16 的阶数满足 $q(17,4)>q(q(q(5)))$。[Lean 定理](period-thresholds/row-17/Row17.lean#L251) · [周期 16 和 32 的上下界（英文证明）](period-thresholds/row-17/proof.md)
 
-- **所有有限阶算术的并 $Z_\omega$ 不能证明 Laver 表的首行周期无界。** [直接证明与 Lean 形式化](finite-order/README.zh-CN.md)
+- **首行周期与有限阶算术**
+
+  - **所有有限阶算术的并 $Z_\omega$ 不能证明 Laver 表的首行周期无界。** [直接证明与 Lean 形式化](finite-order/README.zh-CN.md)
+  - **用 $Z_\omega$ 证明 $q(5)$ 存在需要超过 $2\uparrow\uparrow250$ 个符号**，即使加入所有真的 $\Pi^0_1$ 算术句也一样。[多个端点的证明长度下界](finite-order/proof-length/README.zh-CN.md)
 
 - **全二阶算术 $Z_2$ 不能证明 Laver 表的首行周期无界。** [证明与 Lean 形式化](first-row-unprovability/README.zh-CN.md)
 
@@ -55,6 +58,10 @@ $$
 **即使加入所有真的 $\Pi^0_1$ 算术句，仍然无法证明首行周期无界。** 在这个加强理论的一个模型中，每个阶数都有 Laver 表，而且所有表的首行都有同一个正周期。
 
 假如有这样的证明，就能用它寻找周期更大的表。连续两次使用数归纳，就需要把从有限表得到的一个递增映射迭代至少 $x^2$ 次。但对任意一份固定的证明，同一批有限表给出的迭代次数上界只随输入 $x$ 线性增长，由此产生矛盾。这个论证直接处理任意有限阶的概括，不依赖 BMS 或 I3。[证明导读](finite-order/README.zh-CN.md) · [Lean 主定理](finite-order/lean/Main.lean#L51) · [反模型](finite-order/lean/CommonShift.lean#L155)
+
+### 只证明 $q(5)$ 存在，需要多长的证明？
+
+即使只要求首行周期达到 32，在本文采用的演算中，$Z_\omega$ 加上所有真的 $\Pi^0_1$ 算术句，也需要**超过 $2\uparrow\uparrow250$ 个符号**才能证明它。对承载 25 行 BLP 的更小端点 $\xi=((J_{11}\ast J_3)\ast J_7)(\gamma_2)$，证明其存在也有相同的篇幅下界。论证只用有限表，无需 I3。[纸面证明与篇幅约定](finite-order/proof-length/README.zh-CN.md) · [有限表构造的 Lean 核验](finite-order/lean/ProofLength/Headroom.lean)
 
 ## 为什么 $Z_2$ 不能证明 Laver 表的首行周期无界
 

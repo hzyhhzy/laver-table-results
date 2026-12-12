@@ -1,0 +1,150 @@
+$ python finite-order/proof-length/small_tables.py
+A_9: 5968 positive entries, 0.001 seconds
+A_9: all 27 point images checked, 3*8 = 480
+A_17: 3627928 positive entries, 0.876 seconds
+A_17: 13*4 = 65536 so J_13(2)=16.
+
+$ cd finite-order/lean
+$ python -X utf8 check.py --replay ProofLength.Headroom
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+[1/70] LaverLowerBounds.FiniteTable
+'LaverLowerBounds.FiniteTable.row_recurrence' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.zero_mul' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.row_grows' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.mul_zero' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.op_unique' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.projection' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.firstZero_dvd_size' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.firstZero_is_period' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.comp_mul' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.mul_comp' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.firstZero_strict' depends on axioms: [propext, Quot.sound]
+[2/70] LaverLowerBounds.FinitePeriods
+'LaverLowerBounds.FiniteTable.period_stays_or_doubles' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.period_is_power_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.periodAtLeast32_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[3/70] LaverLowerBounds.Signature
+'LaverLowerBounds.FiniteTable.signature_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.act_application' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.act_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.act_strict_below_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+[4/70] LaverLowerBounds.CappedAlgebra
+'LaverLowerBounds.CappedAlgebra.guarded_double_action' does not depend on any axioms
+'LaverLowerBounds.CappedAlgebra.j9_four_below' depends on axioms: [propext, Quot.sound]
+[5/70] LaverLowerBounds.FiniteCapped
+'LaverLowerBounds.FiniteTable.cappedAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.guarded_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+[6/70] LaverLowerBounds.LowProducts.Part000
+[7/70] LaverLowerBounds.LowProducts.Part001
+[8/70] LaverLowerBounds.LowProducts.Part002
+[9/70] LaverLowerBounds.LowProducts.Part003
+[10/70] LaverLowerBounds.LowProducts.Part004
+[11/70] LaverLowerBounds.LowProducts.Part005
+[12/70] LaverLowerBounds.LowProducts.Part006
+[13/70] LaverLowerBounds.LowProducts.Part007
+[14/70] LaverLowerBounds.LowProducts.Part008
+[15/70] LaverLowerBounds.LowProducts.Part009
+[16/70] LaverLowerBounds.LowProducts.Part010
+[17/70] LaverLowerBounds.LowProducts.Part011
+[18/70] LaverLowerBounds.LowProducts.Part012
+[19/70] LaverLowerBounds.LowProducts.Part013
+[20/70] LaverLowerBounds.LowProducts.Part014
+[21/70] LaverLowerBounds.LowProducts.Part015
+[22/70] LaverLowerBounds.LowProducts.Part016
+[23/70] LaverLowerBounds.LowProducts.Part017
+[24/70] LaverLowerBounds.LowProducts.Part018
+[25/70] LaverLowerBounds.LowProducts.Part019
+[26/70] LaverLowerBounds.LowProducts.Part020
+[27/70] LaverLowerBounds.LowProducts.Part021
+[28/70] LaverLowerBounds.LowProducts.Part022
+[29/70] LaverLowerBounds.LowProducts.Part023
+[30/70] LaverLowerBounds.LowProducts.Part024
+[31/70] LaverLowerBounds.LowProducts.Part025
+[32/70] LaverLowerBounds.LowProducts.Part026
+[33/70] LaverLowerBounds.LowProducts.Part027
+[34/70] LaverLowerBounds.LowProducts.Part028
+[35/70] LaverLowerBounds.LowProducts.Part029
+[36/70] LaverLowerBounds.LowProducts.Part030
+[37/70] LaverLowerBounds.LowProducts.Part031
+[38/70] LaverLowerBounds.LowProducts.Part032
+[39/70] LaverLowerBounds.LowProducts.Part033
+[40/70] LaverLowerBounds.LowProducts.Part034
+[41/70] LaverLowerBounds.LowProducts.Part035
+[42/70] LaverLowerBounds.LowProducts.Part036
+[43/70] LaverLowerBounds.LowProducts.Part037
+[44/70] LaverLowerBounds.LowProducts.Part038
+[45/70] LaverLowerBounds.LowProducts.Part039
+[46/70] LaverLowerBounds.LowProducts.Part040
+[47/70] LaverLowerBounds.LowProducts.Part041
+[48/70] LaverLowerBounds.LowProducts.Part042
+[49/70] LaverLowerBounds.LowProducts.Part043
+[50/70] LaverLowerBounds.LowProducts.Part044
+[51/70] LaverLowerBounds.LowProducts.Part045
+[52/70] LaverLowerBounds.LowProducts.Part046
+[53/70] LaverLowerBounds.LowProducts.Part047
+[54/70] LaverLowerBounds.LowProducts.Part048
+[55/70] LaverLowerBounds.LowProducts.Part049
+[56/70] LaverLowerBounds.LowProducts.Part050
+[57/70] LaverLowerBounds.LowProducts.Part051
+[58/70] LaverLowerBounds.LowProducts.Part052
+[59/70] LaverLowerBounds.LowProducts.Part053
+[60/70] LaverLowerBounds.LowProducts.Part054
+[61/70] LaverLowerBounds.LowProducts
+'LaverLowerBounds.FiniteTable.LowProducts.v1_1' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.LowProducts.v1_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v1_4' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v1_8' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v1_16' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v2_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v2_4' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v3_1' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.LowProducts.v3_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v3_4' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v4_4' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v4_8' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v5_1' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.LowProducts.v5_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v6_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v7_1' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.LowProducts.v7_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v7_4' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v8_1' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.LowProducts.v8_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v8_4' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v8_8' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v9_1' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.LowProducts.v9_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v10_1' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.LowProducts.v10_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v11_1' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.LowProducts.v11_2' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.LowProducts.v12_4' depends on axioms: [propext, Quot.sound]
+[62/70] LaverLowerBounds.LowConstants
+'LaverLowerBounds.FiniteTable.threshold_gt_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.lowData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.first_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.q5_upper_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+[63/70] LaverLowerBounds.FiniteLines
+'LaverLowerBounds.FiniteTable.Lined.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.Lined.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+[64/70] LaverLowerBounds.ShortInitialization
+'LaverLowerBounds.FiniteTable.k_four_unsaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.short_initial_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+[65/70] LaverLowerBounds.FiniteCongruence
+'LaverLowerBounds.FiniteTable.comp_projection' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.app_comp_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.flatten_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+[66/70] LaverLowerBounds.HigherConstants
+'LaverLowerBounds.FiniteTable.higherData' depends on axioms: [propext, Classical.choice, Quot.sound]
+[67/70] ProofLength.Base
+'LaverLowerBounds.FiniteTable.ProofSize.getBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.ProofSize.lowThree' depends on axioms: [propext, Quot.sound]
+[68/70] ProofLength.ShortAction
+'LaverLowerBounds.FiniteTable.ProofSize.makeBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+[69/70] ProofLength.LongLine
+'LaverLowerBounds.FiniteTable.ProofSize.bridgeLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+[70/70] ProofLength.Headroom
+'LaverLowerBounds.FiniteTable.ProofSize.headroom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.ProofSize.belowXi' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ProofLength.Headroom with --fresh
+Verified ProofLength.Headroom
