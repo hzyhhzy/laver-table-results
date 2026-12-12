@@ -1,0 +1,165 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+[1/109] CoreNames
+[2/109] Forcing
+[3/109] Signed
+[4/109] Hierarchy
+[5/109] Coherence
+[6/109] ZCells
+[7/109] ZRaw
+[8/109] ZBundle
+[9/109] ZLow
+'Zerm.low_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+[10/109] ZStore
+[11/109] ZGuard
+'Zerm.acquire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zerm.edgeGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+[12/109] BuildNames
+[13/109] Aligned
+'LaverCPS.unpack' depends on axioms: [propext, Quot.sound]
+[14/109] Transport
+[15/109] ZCompare
+[16/109] ZWrite
+[17/109] ZRead
+'Zerm.readAligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+[18/109] Comprehension
+'LaverCPS.comprehend' depends on axioms: [propext, Classical.choice, Quot.sound]
+[19/109] ZConvert
+'Zerm.realise' depends on axioms: [propext, Classical.choice, Quot.sound]
+[20/109] ZCertify
+'Zerm.comprehend' depends on axioms: [propext, Classical.choice, Quot.sound]
+[21/109] SyntaxO
+[22/109] Evaluation
+[23/109] Quotient
+[24/109] Exchange
+[25/109] Swap
+[26/109] ExtCollection
+[27/109] Extensional
+'FiniteTypes.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+[28/109] Language
+[29/109] ZDigit
+[30/109] ZSyntax
+[31/109] Hops
+[32/109] Columns
+[33/109] LaverLowerBounds.FiniteTable
+'LaverLowerBounds.FiniteTable.row_recurrence' depends on axioms: [propext]
+'LaverLowerBounds.FiniteTable.zero_mul' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.row_grows' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.mul_zero' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.op_unique' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.projection' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.firstZero_dvd_size' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.firstZero_is_period' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.comp_mul' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.mul_comp' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.firstZero_strict' depends on axioms: [propext, Quot.sound]
+[34/109] LaverLowerBounds.FinitePeriods
+'LaverLowerBounds.FiniteTable.period_stays_or_doubles' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.period_is_power_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.periodAtLeast32_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[35/109] LaverLowerBounds.Signature
+'LaverLowerBounds.FiniteTable.signature_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.act_application' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.act_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.act_strict_below_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+[36/109] LaverLowerBounds.CappedAlgebra
+'LaverLowerBounds.CappedAlgebra.guarded_double_action' does not depend on any axioms
+'LaverLowerBounds.CappedAlgebra.j9_four_below' depends on axioms: [propext, Quot.sound]
+[37/109] LaverLowerBounds.FiniteCapped
+'LaverLowerBounds.FiniteTable.cappedAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.guarded_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+[38/109] LaverLowerBounds.FiniteCongruence
+'LaverLowerBounds.FiniteTable.comp_projection' depends on axioms: [propext, Quot.sound]
+'LaverLowerBounds.FiniteTable.app_comp_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.flatten_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+[39/109] LaverLowerBounds.FiniteLines
+'LaverLowerBounds.FiniteTable.Lined.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.Lined.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+[40/109] LaverLowerBounds.SignatureMovement
+'LaverLowerBounds.FiniteTable.signature_lt_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+[41/109] Rows
+[42/109] Existence
+'LaverConstruction.exists_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+[43/109] Budget
+[44/109] Induct
+[45/109] Elementary
+[46/109] CappedWitness
+[47/109] Refutation
+[48/109] Standard
+[49/109] Diagonal
+[50/109] Obstruction
+[51/109] FiniteSystem
+'StableRows.noProof' depends on axioms: [propext, Classical.choice, Quot.sound]
+[52/109] ZRoom
+[53/109] ZFill
+[54/109] ZSeed
+'Zerm.Room.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+[55/109] Model
+[56/109] Arithmetic
+[57/109] Calculus
+[58/109] Bounded
+[59/109] Certificate
+[60/109] FirstRow
+'FiniteTypes.FirstRow.not_derivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+[61/109] Unprovable
+'ZOmega.LT.standard_meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZOmega.firstRow_unprovable' depends on axioms: [propext, Classical.choice, Quot.sound]
+[62/109] Reindex
+[63/109] Enumeration
+[64/109] Stages
+[65/109] Diagram
+[66/109] LocalEq
+[67/109] Limit
+[68/109] NamesOfTerms
+[69/109] Truth
+[70/109] NumericalModel
+[71/109] Countermodel
+'ZOmega.countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+[72/109] PiOne
+'ZOmega.countermodel_with_truePiOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+[73/109] ZCalc
+[74/109] ZInduction
+[75/109] ZCount
+[76/109] ZRoad
+[77/109] TableSemantics
+[78/109] CommonShift
+'ZOmega.common_period_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+[79/109] ZNum
+[80/109] ZTransfer
+[81/109] ZArith
+[82/109] ZTruth
+[83/109] ZLabels
+[84/109] ZRows
+[85/109] ZRepresent
+[86/109] ZDeck
+[87/109] ZStandard
+'Zerm.deckExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+[88/109] ZDef
+[89/109] ZUnary
+[90/109] ZPair
+[91/109] ZGraph
+[92/109] ZBis
+[93/109] ZAttach
+[94/109] ZPower
+[95/109] ZCopy
+[96/109] ZOmegaGraph
+[97/109] ZLang
+[98/109] ZSeparation
+'Zerm.zermeloWithNumbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+[99/109] ZBasics
+[100/109] ZRelations
+[101/109] ZLoop
+[102/109] ZPlus
+[103/109] ZDivisionLaw
+[104/109] ZOps
+[105/109] ZTerm
+[106/109] ZArithmeticSentence
+[107/109] ZAxioms
+[108/109] ZDeduction
+[109/109] ZConclusion
+'Zerm.standard_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zerm.full_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zerm.countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zerm.Z_truePiOne_not_proves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zerm.Z_not_proves' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker --fresh ZConclusion
+Verified ZConclusion (109 modules)

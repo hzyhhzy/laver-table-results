@@ -12,12 +12,7 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
   - Whenever row 11, column 16 is nonzero, its 2-adic valuation exceeds $F_{\lim(\mathrm{BMS})+1}(120)$. [Finite-table theorem in Lean](laver_table_lower_bounds/lower_endpoint_lean/README.md)
   - Under I3, the first order at which row 17 has period 16 satisfies $q(17,4)>q(q(q(5)))$. [Lean theorem](period-thresholds/row-17/Row17.lean#L251) · [Bounds for periods 16 and 32](period-thresholds/row-17/proof.md)
 
-- **First-row periods and finite-order arithmetic**
-
-  - **$Z_\omega$ cannot prove that first-row periods are unbounded.** [Direct proof and Lean formalization](finite-order/README.md)
-  - **Every $Z_\omega$ proof that $q(5)$ exists needs more than $2\uparrow\uparrow250$ symbols**, even with all true $\Pi^0_1$ axioms. [Proof-length bound for several endpoints](finite-order/proof-length/README.md)
-
-- **Full second-order arithmetic $Z_2$ cannot prove that the first-row periods of Laver tables are unbounded.** [Proof and Lean formalization](first-row-unprovability/README.md)
+- **Zermelo set theory cannot prove that the first-row periods of Laver tables are unbounded**, even with all true $\Pi^0_1$ sentences of arithmetic. [Proof and Lean formalization](zermelo/README.md)
 
 - **Exact values in Laver tables**
 
@@ -47,30 +42,17 @@ $$
 
 **Lean-checked, without I3.** Here $q(5)$ is the first order at which the first row of an ordinary binary Laver table reaches period 32. The table of order $m$ has $2^m$ elements. The function $F$ denotes the FGH (fast-growing hierarchy), and $\lim(\mathrm{BMS})$ is the limit of BMS (Bashicu matrix system). We chose this very weak bound for ease of formalization. Stronger bounds proved under I3 appear below. [Final theorem](laver_table_lower_bounds/lean/LaverLowerBounds/OriginalBMSBound.lean) · [Conventions and verification](laver_table_lower_bounds/lean/README.md)
 
-## Why $Z_\omega$ cannot prove that the first-row periods are unbounded
+## Zermelo set theory cannot prove that first-row periods are unbounded
 
-Let $Z_\omega=\bigcup_{n\ge1}Z_n$ be the union of all finite orders of arithmetic. Write $p_m$ for the least positive period of row 1 in the ordinary Laver table of size $2^m$. Then
+Let $p_m$ be the least positive period of row 1 in the classical Laver table of size $2^m$. Even after adding all true $\Pi^0_1$ sentences of arithmetic, we have
 
 $$
-\boxed{Z_\omega\nvdash \forall x\,\exists m\;(p_m>x).}
+\boxed{Z+\mathrm{Th}_{\Pi^0_1}(\mathbb N)\nvdash\forall x\,\exists m\;(p_m>x).}
 $$
 
-**Even adding every true $\Pi^0_1$ sentence of arithmetic does not suffice.** There is a model of this stronger theory in which every order has a Laver table and one positive period works for all first rows.
+Here $Z$ is Zermelo set theory with full Separation. In order of [consistency strength](zermelo/README.md#theory), $Z>Z_\omega>Z_2$.
 
-A hypothetical proof would give a search for larger periods. Applying induction twice would force at least $x^2$ iterations of an increasing map derived from the tables. Yet the same tables give a linear bound in $x$ for any fixed proof. The argument handles comprehension at every finite level without BMS or I3. [Proof guide](finite-order/README.md) · [Lean theorem](finite-order/lean/Main.lean#L51) · [Countermodel](finite-order/lean/CommonShift.lean#L155)
-
-### How long would a proof that $q(5)$ exists have to be?
-
-Even for the single target of period 32, any proof in $Z_\omega$ with all true arithmetic $\Pi^0_1$ sentences needs **more than $2\uparrow\uparrow250$ symbols** in the specified calculus. The same bound already holds for the existence of the smaller endpoint $\xi=((J_{11}\ast J_3)\ast J_7)(\gamma_2)$ that carries the 25-row BLP. The proof works in finite tables without I3. [Paper proof and length convention](finite-order/proof-length/README.md) · [Lean checks of the finite-table construction](finite-order/lean/ProofLength/Headroom.lean)
-
-## Why $Z_2$ cannot prove that the first-row periods are unbounded
-
-1. The Bashicu Matrix System (BMS) is a classic ordinal notation in googology. BashicuHyudora created it, and its present rules took shape around 2018 with contributions from koteitan and other googologists. Its extraordinary strength led to a longstanding conjecture that its limit is the proof-theoretic ordinal of $Z_2$. [History of BMS](https://googology.fandom.com/wiki/User_blog:P%E9%80%B2%E5%A4%A7%E5%A5%BD%E3%81%8Dbot/Summary_on_historical_background_of_BMS)
-2. `@test_alpha0` introduced Basic Laver Patterns (BLP) to obtain lower bounds for Laver tables. [*Notes on Laver Tables*](https://arxiv.org/abs/2501.06733)
-3. `@test_alpha0` and other googologists recognized that BLP reaches beyond BMS. The proofs collected here establish tower bounds above the BMS limit and show how finite-table periods bound BMS descent lengths. [BLP tower bound](laver_table_lower_bounds/01-blp-tower.md) · [Finite-table estimate](first-row-unprovability/lean/UniformBMS.lean#L631)
-4. Adam P. Goucher proved that $\lim(\mathrm{BMS})=\mathrm{PTO}(Z_2)$, building on Rachel Hunter’s proof that BMS is well-ordered. [Goucher’s MathOverflow answer](https://mathoverflow.net/questions/518288/is-the-order-type-of-the-bashicu-matrix-system-the-proof-theoretic-ordinal-of-z#answers) · [Hunter’s paper](https://arxiv.org/abs/2307.04606)
-
-Together these results show that $Z_2$ cannot prove that the first-row periods of Laver tables are unbounded. [Detailed proof](first-row-unprovability/proof.md)
+The proof constructs a model in which **one positive period works for every first row**. It uses finite Laver tables to control the model’s arithmetic and well-founded graphs to interpret sets, including power sets. The proof requires neither I3 nor a comparison with BMS. [Proof guide](zermelo/README.md) · [Lean theorems](zermelo/lean/ZConclusion.lean) · [Kernel replay](zermelo/lean/verification.txt)
 
 ## BMS gives an extremely loose lower bound for $q(5)$. Long before the first row reaches period 32, $J_{13}(\gamma_{16})$ already supports growth far beyond BMS.
 

@@ -12,12 +12,7 @@
   - 若第 11 行第 16 列非零，其二进赋值大于 $F_{\lim(\mathrm{BMS})+1}(120)$。[有限表定理（Lean）](laver_table_lower_bounds/lower_endpoint_lean/README.zh-CN.md)
   - 在 I3 下，第 17 行周期首次达到 16 的阶数满足 $q(17,4)>q(q(q(5)))$。[Lean 定理](period-thresholds/row-17/Row17.lean#L251) · [周期 16 和 32 的上下界（英文证明）](period-thresholds/row-17/proof.md)
 
-- **首行周期与有限阶算术**
-
-  - **所有有限阶算术的并 $Z_\omega$ 不能证明 Laver 表的首行周期无界。** [直接证明与 Lean 形式化](finite-order/README.zh-CN.md)
-  - **用 $Z_\omega$ 证明 $q(5)$ 存在需要超过 $2\uparrow\uparrow250$ 个符号**，即使加入所有真的 $\Pi^0_1$ 算术句也一样。[多个端点的证明长度下界](finite-order/proof-length/README.zh-CN.md)
-
-- **全二阶算术 $Z_2$ 不能证明 Laver 表的首行周期无界。** [证明与 Lean 形式化](first-row-unprovability/README.zh-CN.md)
+- **Zermelo 集合论不能证明 Laver 表的首行周期无界**，即使加入所有真的 $\Pi^0_1$ 算术句也一样。[证明与 Lean 形式化](zermelo/README.zh-CN.md)
 
 - **Laver 表的精确值**
 
@@ -47,30 +42,17 @@ $$
 
 **无需 I3，已经 Lean 核验。** $q(5)$ 是普通二元 Laver 表的首行周期第一次达到 32 的阶数，第 $m$ 阶表有 $2^m$ 个元素。$F$ 是 FGH（fast-growing hierarchy，快速增长层级），$\lim(\mathrm{BMS})$ 是 BMS（Bashicu matrix system）的极限。为便于形式化，这里只取了一个极弱的下界。在 I3 下已经证明的更大下界见下文。[有限表陈述与证明导读](q5/README.zh-CN.md) · [Lean 定理](laver_table_lower_bounds/lean/LaverLowerBounds/OriginalBMSBound.lean)
 
-## 为什么 $Z_\omega$ 不能证明 Laver 表的首行周期无界
+## Zermelo 集合论不能证明 Laver 表的首行周期无界
 
-令 $Z_\omega=\bigcup_{n\ge1}Z_n$ 为所有有限阶算术的并，记 $p_m$ 为 $2^m$ 元普通 Laver 表中第 1 行的最小正周期。则
+记 $p_m$ 为 $2^m$ 元普通 Laver 表中第 1 行的最小正周期。即使加入所有真的 $\Pi^0_1$ 算术句，仍有
 
 $$
-\boxed{Z_\omega\nvdash \forall x\,\exists m\;(p_m>x).}
+\boxed{Z+\mathrm{Th}_{\Pi^0_1}(\mathbb N)\nvdash\forall x\,\exists m\;(p_m>x).}
 $$
 
-**即使加入所有真的 $\Pi^0_1$ 算术句，仍然无法证明首行周期无界。** 在这个加强理论的一个模型中，每个阶数都有 Laver 表，而且所有表的首行都有同一个正周期。
+这里的 $Z$ 是带完整分离模式的 Zermelo 集合论。按[一致性强度](zermelo/README.zh-CN.md#公理体系)排列，$Z>Z_\omega>Z_2$。
 
-假如有这样的证明，就能用它寻找周期更大的表。连续两次使用数归纳，就需要把从有限表得到的一个递增映射迭代至少 $x^2$ 次。但对任意一份固定的证明，同一批有限表给出的迭代次数上界只随输入 $x$ 线性增长，由此产生矛盾。这个论证直接处理任意有限阶的概括，不依赖 BMS 或 I3。[证明导读](finite-order/README.zh-CN.md) · [Lean 主定理](finite-order/lean/Main.lean#L51) · [反模型](finite-order/lean/CommonShift.lean#L155)
-
-### 只证明 $q(5)$ 存在，需要多长的证明？
-
-即使只要求首行周期达到 32，在本文采用的演算中，$Z_\omega$ 加上所有真的 $\Pi^0_1$ 算术句，也需要**超过 $2\uparrow\uparrow250$ 个符号**才能证明它。对承载 25 行 BLP 的更小端点 $\xi=((J_{11}\ast J_3)\ast J_7)(\gamma_2)$，证明其存在也有相同的篇幅下界。论证只用有限表，无需 I3。[纸面证明与篇幅约定](finite-order/proof-length/README.zh-CN.md) · [有限表构造的 Lean 核验](finite-order/lean/ProofLength/Headroom.lean)
-
-## 为什么 $Z_2$ 不能证明 Laver 表的首行周期无界
-
-1. Bashicu 矩阵（BMS）是大数研究（googology）中的经典序数记号，由 BashicuHyudora 首创，约在 2018 年由他和 koteitan 等人定型。它的强度极高，人们长期猜想其极限就是 $Z_2$ 的证明论序数。[BMS 的发展经过](https://googology.fandom.com/wiki/User_blog:P%E9%80%B2%E5%A4%A7%E5%A5%BD%E3%81%8Dbot/Summary_on_historical_background_of_BMS)
-2. `@test_alpha0` 提出 Basic Laver Pattern（BLP），给出了 Laver 表的下界。[《Notes on Laver Tables》](https://arxiv.org/abs/2501.06733)
-3. `@test_alpha0` 和许多大数研究者很早就看出 BLP 能超出 BMS。本仓库收录的证明把这一直觉严格化，给出了 BMS 极限之上的指数塔下界，也说明了如何用有限表周期限制 BMS 的下降长度。[BLP 指数塔下界](laver_table_lower_bounds/01-blp-tower.zh-CN.md) · [有限表估计](first-row-unprovability/lean/UniformBMS.lean#L631)
-4. Adam P. Goucher 在 Rachel Hunter 的 BMS 良序证明基础上，证明了 $\lim(\mathrm{BMS})=\mathrm{PTO}(Z_2)$。[Goucher 在 MathOverflow 的回答](https://mathoverflow.net/questions/518288/is-the-order-type-of-the-bashicu-matrix-system-the-proof-theoretic-ordinal-of-z#answers) · [Hunter 的论文](https://arxiv.org/abs/2307.04606)
-
-这些结果合在一起，说明 $Z_2$ 不能证明 Laver 表的首行周期无界。[详细证明（英文）](first-row-unprovability/proof.md)
+证明构造了一个模型，其中**所有阶数的 Laver 表首行都有同一个正周期**。有限表本身提供了控制模型内算术的递增映射，内部良基图则用来构造集合及其幂集。论证无需 I3，也不依赖与 BMS 的比较。[证明导读](zermelo/README.zh-CN.md) · [Lean 定理](zermelo/lean/ZConclusion.lean) · [内核复核记录](zermelo/lean/verification.txt)
 
 ## BMS 给 $q(5)$ 的下界极为宽松，远在首行周期达到 32 之前，端点 $J_{13}(\gamma_{16})$ 就已容纳远超 BMS 的结构
 
