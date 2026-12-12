@@ -256,23 +256,6 @@ def replay(table, c):
     return starts,positive
 
 
-def check_earlier_machines():
-    expected = {"kappa16.txt": (32, 16, -1), "kappa32.txt": (33, 32, 1)}
-    certificates = json.loads((HERE / "machines.json").read_text(encoding="utf-8"))
-    assert sorted(cert["file"] for cert in certificates) == sorted(expected)
-    for cert in certificates:
-        machine = read_table((HERE / cert['file']).read_text(encoding="ascii"))
-        assert len(machine) == cert['states']
-        bias = cert['shift'] + cert['copy_seed'] + cert['extra_trial_bit'] - cert['left_trim']
-        assert cert['initial_bank'] == 0 and bias == 2
-        offset = 1 - bias + sum(cert['front']) - int(cert['erase_marker'])
-        assert (len(machine), cert['kappa'], offset) == expected[cert['file']]
-        controller(machine, cert)
-        starts, positive = replay(machine, cert)
-        print(f"{cert['file']}: {len(machine)} states, {cert['kappa']-3} iterations of q, "
-              f"{positive} positive short-gap controls, blank (p, step) = {starts}")
-
-
 def check_extended_machines(extras):
     base_dir = HERE / "bb34"
     base = (base_dir / "transitions.txt").read_text(encoding="ascii")
@@ -312,8 +295,6 @@ def main():
     selection = parser.parse_args().selection
     depth = 7 if selection == "bb34" else 39
     print(f"{check_squaring_identity(depth)} even-input squaring checks through depth {depth}")
-    if selection == "all":
-        check_earlier_machines()
     extras = range(1) if selection == "bb34" else range(33)
     check_extended_machines(extras)
     print(f"Controller checks passed for {34 + extras.start} through {33 + extras.stop} states.")

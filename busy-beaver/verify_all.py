@@ -11,8 +11,10 @@ SUITES = (
     ("row6-25x2", (("transitions.txt", 25, 2),)),
     ("q5-15x3", (("transitions.txt", 15, 3),)),
     ("q5-10x4", (("transitions.txt", 10, 4),)),
-    ("critical-sequence-iterates", (
-        ("kappa16.txt", 32, 2), ("kappa32.txt", 33, 2), ("bb34/transitions.txt", 34, 2),
+    ("critical-sequence-iterates", (("bb34/transitions.txt", 34, 2),)),
+    ("critical-sequence-iterates/markerless", (
+        ("R5-27.txt", 27, 2), ("R9-27.txt", 27, 2),
+        ("R17-29.txt", 29, 2), ("R33-30.txt", 30, 2),
     )),
     ("critical-sequence-iterates/bb37", (("transitions.txt", 37, 2),)),
 )

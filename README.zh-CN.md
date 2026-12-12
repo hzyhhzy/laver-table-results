@@ -23,8 +23,9 @@
   - **$BB(37)>q^{\circ q(5)}(5)$**。从 5 开始，迭代次数本身就超过 $q(5)$。[37 态机及更强的下界](busy-beaver/critical-sequence-iterates/bb37/README.zh-CN.md) · [转移表](busy-beaver/critical-sequence-iterates/bb37/transitions.txt)
   - $`BB(34)>\#\{i\in\omega\mid\gamma_i\le\kappa_{128}\}=q^{\circ125}(5)`$ [34 态独立词条](busy-beaver/critical-sequence-iterates/bb34/README.zh-CN.md) · [转移表](busy-beaver/critical-sequence-iterates/bb34/transitions.txt)
   - $BB(34+n)>q^{\circ(2^{7+n}-3)}(5)$，对每个整数 $n\ge0$ 成立。[通项及证明](busy-beaver/critical-sequence-iterates/family/README.zh-CN.md) · [转移表生成器](busy-beaver/critical-sequence-iterates/family/generate.py)
-  - $`BB(33)>\#\{i\in\omega\mid\gamma_i<\kappa_{32}\}=q^{\circ29}(5)-1`$ [33 态转移表](busy-beaver/critical-sequence-iterates/kappa32.txt) · [证明](busy-beaver/critical-sequence-iterates/README.zh-CN.md)
-  - $`BB(32)>\#\{i\in\omega\mid\gamma_i<\kappa_{16}\}=q^{\circ13}(5)-1`$ [32 态转移表](busy-beaver/critical-sequence-iterates/kappa16.txt) · [证明](busy-beaver/critical-sequence-iterates/README.zh-CN.md)
+  - $`BB(30)>\#\{i\in\omega\mid\gamma_i\le\kappa_{32}\}=q^{\circ29}(5)`$ [30 态转移表](busy-beaver/critical-sequence-iterates/markerless/R33-30.txt) · [证明](busy-beaver/critical-sequence-iterates/markerless/README.zh-CN.md)
+  - $`BB(29)>\#\{i\in\omega\mid\gamma_i\le\kappa_{16}\}=q^{\circ13}(5)`$ [29 态转移表](busy-beaver/critical-sequence-iterates/markerless/R17-29.txt) · [证明](busy-beaver/critical-sequence-iterates/markerless/README.zh-CN.md)
+  - $`BB(27)>\#\{i\in\omega\mid\gamma_i\le\kappa_{8}\}=q^{\circ5}(5)`$ [27 态转移表](busy-beaver/critical-sequence-iterates/markerless/R9-27.txt) · [证明](busy-beaver/critical-sequence-iterates/markerless/README.zh-CN.md)
   - $BB(26)>q(17,5)=1+\mathrm{idx}(J_{17}(\gamma_4))\in\bigl(q^{\circ3}(16),q^{\circ3}(257)\bigr)$
   - $BB(25)>q(6,3)>\mathrm{idx}(J_6(\gamma_2))>F_C(6)$
   - $BB(15,3)>q(5)>F_C(6)$

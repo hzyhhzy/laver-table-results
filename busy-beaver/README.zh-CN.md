@@ -25,16 +25,17 @@ $BB(s,k)$ 是 $s$ 个工作状态、$k$ 种带符号的单带图灵机从空带�
 
 **$34+n$ 态通项。** 对每个 $n\ge0$，有 $BB(34+n)>q^{\circ(2^{7+n}-3)}(5)$。例如 47 态给出从 5 开始的 1,048,573 次迭代。[构造与证明](critical-sequence-iterates/family/README.zh-CN.md) · [通项生成器](critical-sequence-iterates/family/generate.py)
 
-在 I3 下，32 态和 33 态二色机给出
+**27、29、30 态。** 这三台二色机用两段之间的空格数记录剩余平方次数，省去备用段末尾的标记。在 I3 下得到以下三个界。
 
 ```math
 \begin{aligned}
-BB(32)&>\#\{i\in\omega\mid\gamma_i<\kappa_{16}\}=q^{\circ13}(5)-1,\\
-BB(33)&>\#\{i\in\omega\mid\gamma_i<\kappa_{32}\}=q^{\circ29}(5)-1 .
+BB(27)&>\#\{i\in\omega\mid\gamma_i\le\kappa_{8}\}=q^{\circ5}(5),\\
+BB(29)&>\#\{i\in\omega\mid\gamma_i\le\kappa_{16}\}=q^{\circ13}(5),\\
+BB(30)&>\#\{i\in\omega\mid\gamma_i\le\kappa_{32}\}=q^{\circ29}(5).
 \end{aligned}
 ```
 
-在有限 Laver 表中连续做四次或五次平方，就能分别检测临界序列下标 16 或 32。对应表阶是从 5 开始迭代 13 次或 29 次 $q$ 的结果。只数严格小于相应 $\kappa$ 的临界点时，再减一。[证明](critical-sequence-iterates/README.zh-CN.md) · [32 态转移表](critical-sequence-iterates/kappa16.txt) · [33 态转移表](critical-sequence-iterates/kappa32.txt) · [核验程序](critical-sequence-iterates/verify.py)
+三台机器分别做 3、4、5 次平方。[证明](critical-sequence-iterates/markerless/README.zh-CN.md) · [27 态](critical-sequence-iterates/markerless/R9-27.txt) · [29 态](critical-sequence-iterates/markerless/R17-29.txt) · [30 态](critical-sequence-iterates/markerless/R33-30.txt) · [复核](critical-sequence-iterates/markerless/verify.py)
 
 ## 单行周期阈值
 
@@ -77,17 +78,19 @@ BMS 下界给出 $q(13,17)-1>F_C(6)$。将临界点下标换成表阶，右端�
 python -B verify_all.py
 ~~~
 
-程序只用标准库，依次检查八张已收录的转移表和参数 $0\le n\le32$ 的生成表，验证指令格式和目标状态，重放局部复制与栈改写，再把小输入同直接构造的正向 Laver 表对照。以下是实机从全零带到达所列试验输入的累计步数。对所有表阶的结论见各机器的归纳证明。[统一复核入口](verify_all.py)
+程序只用标准库，依次检查十张已收录的转移表和参数 $0\le n\le32$ 的生成表，验证指令格式和目标状态，重放局部复制与栈改写，再把小输入同直接构造的正向 Laver 表对照。以下是实机从全零带到达所列试验输入的累计步数。对所有表阶的结论见各机器的归纳证明。[统一复核入口](verify_all.py)
 
 | 机器 | 前两轮在制备程序中的规模 | 从空带起算的步数 |
 |---|---|---|
 | 37 态二色（计数） | $p=4,6$ | 182、632 |
 | 34 态二色 | $p=2,4$ | 109、347 |
-| 32 态二色 | $p=2,4$ | 73、249 |
-| 33 态二色 | $p=2,4$ | 84、273 |
+| 30 态二色 ($R_{33}$) | $p=2,6$ | 112、421 |
+| 29 态二色 ($R_{17}$) | $p=2,6$ | 81、344 |
+| 27 态二色 ($R_{9}$) | $p=2,4$ | 54、205 |
+| 27 态二色 ($R_{5}$) | $p=2,4$ | 37、164 |
 | 26 态二色 | $W=32,64$ | 1,757、17,359 |
 | 25 态二色 | $N=12,24$ | 352、2,929 |
 | 15 态三色 | $N=12,24$ | 290、2,553 |
 | 10 态四色 | $N=16,32$ | 676、5,265 |
 
-较早的 27 态二色机构造给出了有限表递推和第 5 行检测首行阈值的详细推导。这两个引理也用于本目录的构造。[27 态机和公共算术引理](q5-27/proof.zh-CN.md) · [返回仓库首页](../README.zh-CN.md)
+[行周期与一元算术引理](q5-27/proof.zh-CN.md) · [返回仓库首页](../README.zh-CN.md)

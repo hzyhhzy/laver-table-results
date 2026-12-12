@@ -25,16 +25,17 @@ $BB(s,k)$ counts the greatest number of steps taken by a halting $s$-state, $k$-
 
 **The $34+n$ state family.** For every $n\ge0$, $BB(34+n)>q^{\circ(2^{7+n}-3)}(5)$. For example, 47 states give 1,048,573 iterations starting at 5. [Construction and proof](critical-sequence-iterates/family/README.md) · [Table generator](critical-sequence-iterates/family/generate.py)
 
-Under I3 the 32-state and 33-state binary machines give
+**27, 29 and 30 states.** The gap between two blocks counts the remaining squarings. This removes the marker at the end of the reserve. Under I3 the three binary machines give the following bounds.
 
 ```math
 \begin{aligned}
-BB(32)&>\#\{i\in\omega\mid\gamma_i<\kappa_{16}\}=q^{\circ13}(5)-1,\\
-BB(33)&>\#\{i\in\omega\mid\gamma_i<\kappa_{32}\}=q^{\circ29}(5)-1 .
+BB(27)&>\#\{i\in\omega\mid\gamma_i\le\kappa_{8}\}=q^{\circ5}(5),\\
+BB(29)&>\#\{i\in\omega\mid\gamma_i\le\kappa_{16}\}=q^{\circ13}(5),\\
+BB(30)&>\#\{i\in\omega\mid\gamma_i\le\kappa_{32}\}=q^{\circ29}(5).
 \end{aligned}
 ```
 
-Four or five successive squarings in a finite Laver table detect the critical-sequence index 16 or 32, respectively. The table orders are the 13th and 29th iterates of $q$ starting at 5. Counting points strictly below the corresponding $\kappa$ subtracts one. [Proof](critical-sequence-iterates/README.md) · [32-state table](critical-sequence-iterates/kappa16.txt) · [33-state table](critical-sequence-iterates/kappa32.txt) · [Verifier](critical-sequence-iterates/verify.py)
+The three machines use three, four and five squarings respectively. [Proof](critical-sequence-iterates/markerless/README.md) · [27 states](critical-sequence-iterates/markerless/R9-27.txt) · [29 states](critical-sequence-iterates/markerless/R17-29.txt) · [30 states](critical-sequence-iterates/markerless/R33-30.txt) · [Verifier](critical-sequence-iterates/markerless/verify.py)
 
 ## Single-row period thresholds
 
@@ -77,17 +78,19 @@ From this directory, run the following with Python 3.10 or later.
 python -B verify_all.py
 ~~~
 
-The standard-library verifier checks eight stored tables and the generated family for $0\le n\le32$ in sequence. It validates every instruction, replays local copies and stack operations, and compares small products with independently generated forward Laver tables. The following checkpoints are cumulative steps from a blank tape to the indicated trial inputs. The proofs linked above establish the invariants at arbitrary widths. [Verification entry point](verify_all.py)
+The standard-library verifier checks ten stored tables and the generated family for $0\le n\le32$ in sequence. It validates every instruction, replays local copies and stack operations, and compares small products with independently generated forward Laver tables. The following checkpoints are cumulative steps from a blank tape to the indicated trial inputs. The proofs linked above establish the invariants at arbitrary widths. [Verification entry point](verify_all.py)
 
 | Machine | First two preparation sizes | Steps from a blank tape |
 |---|---|---|
 | 37 states, two symbols (counter) | $p=4,6$ | 182 and 632 |
 | 34 states, two symbols | $p=2,4$ | 109 and 347 |
-| 32 states, two symbols | $p=2,4$ | 73 and 249 |
-| 33 states, two symbols | $p=2,4$ | 84 and 273 |
+| 30 states, two symbols ($R_{33}$) | $p=2,6$ | 112 and 421 |
+| 29 states, two symbols ($R_{17}$) | $p=2,6$ | 81 and 344 |
+| 27 states, two symbols ($R_{9}$) | $p=2,4$ | 54 and 205 |
+| 27 states, two symbols ($R_{5}$) | $p=2,4$ | 37 and 164 |
 | 26 states, two symbols | $W=32,64$ | 1,757 and 17,359 |
 | 25 states, two symbols | $N=12,24$ | 352 and 2,929 |
 | 15 states, three symbols | $N=12,24$ | 290 and 2,553 |
 | 10 states, four symbols | $N=16,32$ | 676 and 5,265 |
 
-The earlier 27-state binary construction supplies the finite-table recursion and the proof that row 5 detects the first-row threshold used here. [27-state machine and shared arithmetic lemmas](q5-27/proof.md) · [Repository home](../README.md)
+[Row periods and unary arithmetic](q5-27/proof.md) · [Repository home](../README.md)
