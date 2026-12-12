@@ -234,7 +234,7 @@ The last formula only uses F_C(6)=F_(C[6])(6). No assumption is made regarding t
      8-line, general low control and sequential front-end insertion; source materials can be found in two papers by Dougherty.
 [D2] scratch/k11-bound-20261109/k11-six-type-strict-cap.zh-CN.md，§2-7：
      This paper revisits the parameterized interface and the strict supremum chain.
-[D3] ../../laver_table_lower_bounds/proofs/scratch/iblp030-8h-20261015/
+[D3] ../../iblp/proofs/scratch/iblp030-8h-20261015/
      lift-low-open-fan-and-typed-gap.txt，§1-3; 
      hardy-root-C7-q5-single-file.txt, §3, 5 (actual relative replication and full object contracts).
      The old unresolved type gaps in the previous document §5 should not be considered theorems. This document is presented through tables and (5.1) payments.

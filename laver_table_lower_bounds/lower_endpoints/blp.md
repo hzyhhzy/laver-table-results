@@ -220,7 +220,7 @@ The quantitative theorem covers the entire ordinary $f$ recursion, not just the 
 
 ## 7. A separate marked-completion corollary
 
-The precise version in the repository's [finite-parameter marked-BLP quantitative bridge](../proofs/output/iblp-laver-bms-20261013/marked-BLP-quantitative-transfer.md) gives an independent bound at the same $\xi$. Its rules are ordinary row types, short copying, the correct paper guard, natural-cutoff mark semantics, a left-to-right frozen scan, and the paper's auxiliary three-point $E(m)$.
+The precise version in the repository's [finite-parameter marked-BLP quantitative bridge](../../iblp/proofs/output/iblp-laver-bms-20261013/marked-BLP-quantitative-transfer.md) gives an independent bound at the same $\xi$. Its rules are ordinary row types, short copying, the correct paper guard, natural-cutoff mark semantics, a left-to-right frozen scan, and the paper's auxiliary three-point $E(m)$.
 
 In each local $p_{\rm init}$ block, mark 3 in row 4, mark 5 in row 6, and mark 5 and 6 in row 7. Renumber with the same $\varphi_i$, obtaining $\widehat P_{25}$ with 16 marks. The local traces are $(3,1)$, $(5,1)$, $(5,1)$, and $(6,2)$: proper one-factor traces with positive sources. Carrier and unique factor are the same actual $H_i$ or $L_i$, so global equality supplies the mark semantics.
 

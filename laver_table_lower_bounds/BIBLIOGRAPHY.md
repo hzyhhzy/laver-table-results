@@ -18,6 +18,6 @@ Steel's bounded-application theorem is used through the formulation cited in Qi'
 
 Selected research manuscripts retain their original Chinese or English mathematical exposition. The three main papers identify the actual interfaces and derive the natural-input versions.
 
-The user-supplied original Python kernel is retained byte for byte as [iblp_original.py](code/iblp_original.py) to pin the rule version and reproduce bounded identities. Original contact text is retained; this collection assigns no new authorship or license. Its hashes are recorded in [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json). The third paper defines its paper-guard transition mathematically; the legacy kernel is not relabelled as that transition engine.
+The user-supplied original Python kernel is retained byte for byte as [iblp_original.py](../iblp/code/iblp_original.py) to pin the rule version and reproduce bounded identities. Original contact text is retained; this collection assigns no new authorship or license. Its hashes are recorded in [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json). The third paper defines its paper-guard transition mathematically; the legacy kernel is not relabelled as that transition engine.
 
 No external PDFs, Lean projects, private chat exports or large experiment outputs are bundled.

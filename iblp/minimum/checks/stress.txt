@@ -1,0 +1,2 @@
+orbits {'checked': 8150, 'rows': 440068, 'max height': 173, 'max active': 2, 'views': 16634, 'exceptions': 14, 'J controls': 57, 'native': 11240, 'marked': 45860, 'J native': 277, 'J marked': 230, 'orbit positions': 4075, 'ordinary controls': 4018, 'J marked B': 71}
+trials 4000 65031 140 {'checked': 58928, 'rows': 5274908, 'max height': 1343, 'max active': 26, 'views': 163039, 'exceptions': 217, 'ordinary controls': 22048, 'native': 195824, 'marked': 1125745, 'J controls': 913, 'J native': 7850, 'J marked': 5161, 'J marked B': 1456}

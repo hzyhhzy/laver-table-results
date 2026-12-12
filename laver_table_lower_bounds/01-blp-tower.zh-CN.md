@@ -33,7 +33,7 @@ $$
 
 因此 $C[6]$ 有 24 行，$C[7]$ 有 28 行；它们不是另造的替代记号。
 
-为定义自然输入，先定义快 BMS 的各有限类型算子。$K_M^{(r,u)}$ 的零下标值为底对象 $u$；后继列将较低对象迭代 $2^x$ 次，极限列采用原 BM4 的 $M[2^x]$。$x$ 始终是最后的整数实参。$r=0$ 时对象是数值函数，升一类型后迭代的是整个低类型对象。精确定义、全参数量词和尾序见[类型比较](<proofs/scratch/iblp030-8h-20261015/hardy-root-typed-bms-bound.zh-CN.md>)及[尾局部性](<proofs/scratch/iblp030-8h-20261015/hardy-root-tail-locality.zh-CN.md>)。
+为定义自然输入，先定义快 BMS 的各有限类型算子。$K_M^{(r,u)}$ 的零下标值为底对象 $u$；后继列将较低对象迭代 $2^x$ 次，极限列采用原 BM4 的 $M[2^x]$。$x$ 始终是最后的整数实参。$r=0$ 时对象是数值函数，升一类型后迭代的是整个低类型对象。精确定义、全参数量词和尾序见[类型比较](<../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-typed-bms-bound.zh-CN.md>)及[尾局部性](<../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-tail-locality.zh-CN.md>)。
 
 置
 
@@ -99,7 +99,7 @@ $$
 
 全部子项在这个有限语法类中闭合。用标准 BMS 的覆盖秩、有限串接及 $J$ 的递增指数秩，得到其展开树良基，因而本篇出现的 Hardy、FGH 和类型归纳都有终止基础。
 
-完整输入证明包括[安全类无补全](proofs/output/iblp-01-equality-20260923/IBLP-01-no-completion-proof.reading.zh-CN.md)、[安全类 BMS 上覆盖](proofs/output/iblp-01-equality-20260923/IBLP-01-BMS-upper-bound.zh-CN.md)、[第一根代入恒等式](<proofs/scratch/iblp030-8h-20261015/hardy-root-continuation-interface.zh-CN.md>)和[闭语法及下降树秩](<proofs/scratch/iblp030-8h-20261015/hardy-root-first-root-tower.zh-CN.md>)。
+完整输入证明包括[安全类无补全](../iblp/proofs/output/iblp-01-equality-20260923/IBLP-01-no-completion-proof.reading.zh-CN.md)、[安全类 BMS 上覆盖](../iblp/proofs/output/iblp-01-equality-20260923/IBLP-01-BMS-upper-bound.zh-CN.md)、[第一根代入恒等式](<../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-continuation-interface.zh-CN.md>)和[闭语法及下降树秩](<../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-first-root-tower.zh-CN.md>)。
 
 ## 3. 数值比较所需的全类型余量
 
@@ -170,7 +170,7 @@ $$
 
 ## 5. 六层算子的实际几何
 
-这部分将 (13) 接回 $q(5)$。详细代数在[C7 合成证明](<proofs/scratch/iblp030-8h-20261015/hardy-root-C7-q5-single-file.zh-CN.md>)第 3–5 节；本篇使用它们，下面列出全部关键端点条件。
+这部分将 (13) 接回 $q(5)$。详细代数在[C7 合成证明](<../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-C7-q5-single-file.zh-CN.md>)第 3–5 节；本篇使用它们，下面列出全部关键端点条件。
 
 取 $K=j_{(11)}$，以及 application 项
 
@@ -213,7 +213,7 @@ $$
 
 于是仅将实际初始一段链输入 $\mathsf W(\mathsf S)(f_0)$，便得到端点低于 $\theta_8<\kappa_4$ 的实际 $Y$-line。$\mathsf U,\mathcal Q$ 只用于数值比较，无须另行把它们塞入几何合同。共同临界计数给 $q(5)>2^Y$，与 (13) 合并得到 (6)。
 
-相对 BMS 编译使用已知 BMS 良序上的归纳和实际复制树；不需要给 oracle 的虚拟端点伪造 owner。[自然相对 BMS 引理，第 4 节](<proofs/scratch/iblp030-8h-20261015/lift-natural-relative-bms-oracle.zh-CN.md>)
+相对 BMS 编译使用已知 BMS 良序上的归纳和实际复制树；不需要给 oracle 的虚拟端点伪造 owner。[自然相对 BMS 引理，第 4 节](<../iblp/proofs/scratch/iblp030-8h-20261015/lift-natural-relative-bms-oracle.zh-CN.md>)
 
 ## 6. Hardy 到标准后继约定 FGH：自然地牺牲一层
 
@@ -233,7 +233,7 @@ $$
 H_{C[7]}(M)=G_{C[6]}^h(M),
 $$
 
-在 (15) 取 $x=M-1,y=M$ 即得 (7)。[完整逐项证明](<proofs/scratch/iblp-I-to-I0-20261016/port-FGH-existing-bound-C6.zh-CN.md>)第 2–4 节给出这一普遍引理，本篇重新给出其自然输入应用。
+在 (15) 取 $x=M-1,y=M$ 即得 (7)。[完整逐项证明](<../iblp/proofs/scratch/iblp-I-to-I0-20261016/port-FGH-existing-bound-C6.zh-CN.md>)第 2–4 节给出这一普遍引理，本篇重新给出其自然输入应用。
 
 ## 7. “几层 BMS 指数塔”的准确含义
 

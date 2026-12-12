@@ -224,7 +224,7 @@ $$
 
 ## 7. 单独的标记补全推论
 
-若使用仓库[有限参数标记 BLP 定量桥](../proofs/output/iblp-laver-bms-20261013/marked-BLP-quantitative-transfer.zh-CN.md)的准确版本，还可得到同一 $\xi$ 上的独立下界。这一版本是：普通行型、短复制、正确的 paper guard、自然截断 mark 语义、从左到右的冻结扫描，以及论文的辅助三点行 $E(m)$。
+若使用仓库[有限参数标记 BLP 定量桥](../../iblp/proofs/output/iblp-laver-bms-20261013/marked-BLP-quantitative-transfer.zh-CN.md)的准确版本，还可得到同一 $\xi$ 上的独立下界。这一版本是：普通行型、短复制、正确的 paper guard、自然截断 mark 语义、从左到右的冻结扫描，以及论文的辅助三点行 $E(m)$。
 
 在每份 $p_{\rm init}$ 的局部行号中，第 4 行标 3，第 6 行标 5，第 7 行标 5 和 6；用同一 $\varphi_i$ 重编号，得到带 16 枚 marks 的 $\widehat P_{25}$。相应局部 trace 为 $(3,1)$、$(5,1)$、$(5,1)$、$(6,2)$，都是一因子、正源、proper trace；carrier 与该唯一因子分别是同一个 $H_i$ 或 $L_i$，故标记语义由实际全局相等成立。
 

@@ -112,7 +112,7 @@ $$
 
 “自然”表示整个有限背景同时取允许的环境像后，同一构造适用于该环境中任意合法入口 fan；不要求入口是旧 fan 的像。这个量词保证后续调用合法。
 
-初始长链整体取 $L_3(K)$ 像，再前端插入，提供 $3\le h\le C_{\rm line}+2$ 的入口。所有隐含边、membership 截断和闭合 owner 在[单文件基础证明](proofs/output/iblp-030-laver-20261014/q5-BMS-successor-single-file-proof.zh-CN.md)第 3–8 节；[递归 corridor](proofs/output/iblp-030-laver-20261014/small-period-recursive-corridor.reading.zh-CN.md)给出整背景自然性。
+初始长链整体取 $L_3(K)$ 像，再前端插入，提供 $3\le h\le C_{\rm line}+2$ 的入口。所有隐含边、membership 截断和闭合 owner 在[单文件基础证明](../iblp/proofs/output/iblp-030-laver-20261014/q5-BMS-successor-single-file-proof.zh-CN.md)第 3–8 节；[递归 corridor](../iblp/proofs/output/iblp-030-laver-20261014/small-period-recursive-corridor.reading.zh-CN.md)给出整背景自然性。
 
 ## 3. 动态选择有限深度，保留统一出口
 
@@ -150,7 +150,7 @@ W(h)=V^{\circ(D(V(h))+1)}(h),\qquad q(5)>D(W(h)).
 \tag{10}
 $$
 
-每次调用 $V$ 都按当时高度重选深度；最后实际出口为 $H(c)<\kappa_4$。[动态深度完整证明](proofs/output/q5-further-bound-20261014/dynamic-depth-Lambda-omega-successor.zh-CN.md)逐项检查端点、守卫和自然性。
+每次调用 $V$ 都按当时高度重选深度；最后实际出口为 $H(c)<\kappa_4$。[动态深度完整证明](../iblp/proofs/output/q5-further-bound-20261014/dynamic-depth-Lambda-omega-successor.zh-CN.md)逐项检查端点、守卫和自然性。
 
 ## 4. 逐轮比较到 FGH
 
@@ -212,7 +212,7 @@ $$
 
 第一式经两轮纯 E 的有限 FGH 比较给 $h_*\ge\rho(X)$，证明 (3)；第二式给 $h_*\ge\rho(2^{\widehat J})$，证明 (5)。$\widehat J$ 来自共享 0、1、2 端口 graft 的逐行参数化代入。
 
-完整输入依次为[九行种子](proofs/output/iblp-030-laver-20261014/same-owner-L3-sat-closure.zh-CN.md)、[父包定量桥](proofs/output/iblp-030-laver-20261014/parent-packet-quantitative-transfer.reading.zh-CN.md)、[纯 E 归约](proofs/output/piblp-external-FGH-20261014/P4-pure-E-collapse.zh-CN.md)、[有限 FGH 初始化](proofs/output/q5-further-bound-20261014/P5-uniform-and-large-input.zh-CN.md)和[共享端口强化](proofs/output/q5-further-bound-20261014/active-port-stronger-initialization.zh-CN.md)。
+完整输入依次为[九行种子](../iblp/proofs/output/iblp-030-laver-20261014/same-owner-L3-sat-closure.zh-CN.md)、[父包定量桥](../iblp/proofs/output/iblp-030-laver-20261014/parent-packet-quantitative-transfer.reading.zh-CN.md)、[纯 E 归约](../iblp/proofs/output/piblp-external-FGH-20261014/P4-pure-E-collapse.zh-CN.md)、[有限 FGH 初始化](../iblp/proofs/output/q5-further-bound-20261014/P5-uniform-and-large-input.zh-CN.md)和[共享端口强化](../iblp/proofs/output/q5-further-bound-20261014/active-port-stronger-initialization.zh-CN.md)。
 
 ## 6. 依赖范围
 

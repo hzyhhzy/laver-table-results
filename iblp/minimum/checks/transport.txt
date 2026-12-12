@@ -1,0 +1,2 @@
+transport orbits 6501 {'states': 7833, 'views': 17618, 'exceptions': 40, 'max active': 2, 'steps': 4075, 'prior': 2460, 'partial': 3833, 'low': 3492, 're-entered inactive': 1857, 'stretched': 5307, 'J high stretch': 188, 'alternate choices': 2844}
+transport paths 1000 6501 108 {'alternate choices': 4172, 'low': 12607, 'states': 12709, 'views': 35392, 'exceptions': 38, 'max active': 19, 'steps': 6544, 'partial': 4683, 're-entered inactive': 1478, 'prior': 5393, 'stretched': 17650, 'J high stretch': 1508}

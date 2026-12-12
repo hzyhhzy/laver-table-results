@@ -49,12 +49,12 @@ The other steps of the finite scan use the following lemmas.
 
 ## 4. Quantification over a finite parameter
 
-The quantitative lemma combines these local results into a growth computation at the current finite parameter $m$ of linedness. Extraction at a successor preserves every factor and its natural cutoff. The actual output of the first half-block may supply the next parameter. The proof does not require joint witnesses for arbitrarily large parameters at the original triple. [Finite-parameter quantitative lemma](../proofs/output/iblp-laver-bms-20261013/marked-BLP-quantitative-transfer.md)
+The quantitative lemma combines these local results into a growth computation at the current finite parameter $m$ of linedness. Extraction at a successor preserves every factor and its natural cutoff. The actual output of the first half-block may supply the next parameter. The proof does not require joint witnesses for arbitrarily large parameters at the original triple. [Finite-parameter quantitative lemma](../../iblp/proofs/output/iblp-laver-bms-20261013/marked-BLP-quantitative-transfer.md)
 
-The parent-packet variant uses the new family of the direct parent row to ensure packet transport. Its scan therefore has a different rule from the ordinary scan. [Parent-packet selector](../proofs/output/iblp-030-laver-20261014/parent-packet-propagation-selector.md) · [Finite-parameter parent-packet lemma](../proofs/output/iblp-030-laver-20261014/parent-packet-quantitative-transfer.md)
+The parent-packet variant uses the new family of the direct parent row to ensure packet transport. Its scan therefore has a different rule from the ordinary scan. [Parent-packet selector](../../iblp/proofs/output/iblp-030-laver-20261014/parent-packet-propagation-selector.md) · [Finite-parameter parent-packet lemma](../../iblp/proofs/output/iblp-030-laver-20261014/parent-packet-quantitative-transfer.md)
 
 ## 5. Scope of the local results
 
 An archived synthesis also argues for well-ordering of the full standard domain using I2 and witnesses for every finite linedness parameter at one endpoint. Here the three principal theorems use only the proved local row edges, scan properties and Sat interfaces, together with finite realized certificates in ZFC + I3.
 
-The third paper spells out the extraction closed under physical successors of factors and the finite-table potential. Semantic closure and a numerical bound on the running time require separate arguments. [Marked-step proof](../03-iblp-modify.md)
+The third paper spells out the extraction closed under physical successors of factors and the finite-table potential. Semantic closure and a numerical bound on the running time require separate arguments. [Marked-step proof](../../iblp/03-iblp-modify.md)

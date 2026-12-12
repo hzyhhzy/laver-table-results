@@ -1,0 +1,12 @@
+h=1 words=1 nonterminal=0 candidates=1
+h=2 words=3 nonterminal=2 candidates=4
+h=3 words=13 nonterminal=10 candidates=22
+h=4 words=68 nonterminal=55 candidates=130
+h=5 words=403 nonterminal=335 candidates=832
+h=6 words=2629 nonterminal=2226 candidates=5838
+h=7 words=18607 nonterminal=15978 candidates=44308
+h=8 words=141688 nonterminal=123081 candidates=363000
+h=9 words=1153775 nonterminal=1012087 candidates=3195216
+h=10 words=9990707 nonterminal=8836932 candidates=30061279
+h=11 words=91460914 nonterminal=81470207 candidates=300441209
+checks=334111839 probes=91460913 emitted=1812689217 outputs=1812689217 max=154 truncated=0 extraMark=1844535 native=44576646 lows=0 mixed=666 seconds=1184.71

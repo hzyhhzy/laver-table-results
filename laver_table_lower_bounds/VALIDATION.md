@@ -8,8 +8,8 @@ The validation record covers the files in this edition. The publication manifest
 
 A passing run checks the following.
 
-- Every imported proof/kernel file matches its collected SHA-256.
-- Local Markdown links resolve within this directory; no obsolete prescribed-input statement or machine-specific user path remains in the collected text.
+- Every imported proof/kernel file matches its SHA-256 for the current layout.
+- Local Markdown links resolve within the lower-bound and [IBLP](../iblp/README.md) directories. The checker verifies that no obsolete prescribed-input statement or machine-specific user path remains in the collected text.
 - The pinned original IBLP code gives the exact six-row $R$, five-row $C$, and $C[n]=J^{n-1}(A)$ for $2\le n\le7$.
 - Twenty-five small original $R[k][n]$ examples have the inspected Sat/direct-positive-mark invariants.
 - Small one-row parent-table BMS examples agree with finite-forest evaluation and the original-BM4 / parent-display index shift.
@@ -33,3 +33,5 @@ The untouched original IBLP kernel has SHA-256:
     b8ffa27818ba6104dbb8fd110581c9898930ebf29e00b2c50065b0bbf7a137a3
 
 The code files have scoped Git attributes preserving their bytes across checkout platforms. Supporting Markdown uses GitHub dollar-delimited mathematics; original plaintext proof notes retain their textual mathematical notation.
+
+The original IBLP kernel and related manuscripts now live under [iblp](../iblp/README.md). Package paths in the manifests are relative to this directory. Source paths and source digests are preserved. The new results have [separate checks](../iblp/README.md#verification).

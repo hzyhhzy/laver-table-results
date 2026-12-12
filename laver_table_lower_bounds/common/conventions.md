@@ -57,7 +57,7 @@ L(a,b,d;m2^n).
 \tag{3}
 $$
 
-The first $m$ segments of the original chain can be retained verbatim. [Chain calculation, Section 3](../proofs/scratch/iblp-I-to-I0-20261016/local-budget-algebra.en.md)
+The first $m$ segments of the original chain can be retained verbatim. [Chain calculation, Section 3](../../iblp/proofs/scratch/iblp-I-to-I0-20261016/local-budget-algebra.en.md)
 
 The critical-point count gives
 
@@ -124,7 +124,7 @@ The first paper's $F,H$ use the actual fundamental sequences of the pinned origi
 
 ## 5. Two guards for marks
 
-The pinned original `iblp.py` defines full expansion and the exceptional `[1]`. Its filter for mixed marks is called the **legacy guard**. [Original code](../code/iblp_original.py) · [Source hashes](../SOURCE_MANIFEST.json)
+The pinned original `iblp.py` defines full expansion and the exceptional `[1]`. Its filter for mixed marks is called the **legacy guard**. [Original code](../../iblp/code/iblp_original.py) · [Source hashes](../SOURCE_MANIFEST.json)
 
 The **paper guard** tests the next source in a mixed word, one position away from the legacy test. The initial terms in the third paper come from full original expansions. The subsequent count is for short $M_\star$ with the paper guard, the full frozen scan and cuts. The guards agree during both entrance expansions by a separate argument. Agreement for subsequent orbits remains open.
 

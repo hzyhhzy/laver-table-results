@@ -1,0 +1,4 @@
+uncapped steps 174 peak 65 smaller choices 133 positive 10
+strict prefixes 65 hole (5, 4) for both copies longest trace read 3
+OK finite replay compared with original
+orbit positions 4075 comparisons 12225 longest trace read 4

@@ -20,7 +20,7 @@ import sys
 import time
 
 
-SOURCE = Path(__file__).resolve().parents[2] / "laver_table_lower_bounds/code/iblp_original.py"
+SOURCE = Path(__file__).resolve().parents[2] / "iblp/code/iblp_original.py"
 
 
 class BudgetExceeded(BaseException):

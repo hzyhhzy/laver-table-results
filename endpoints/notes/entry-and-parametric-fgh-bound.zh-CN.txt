@@ -234,7 +234,7 @@ FGH 采用 F0(n)=n+1、F_(alpha+1)(n)=F_alpha^[n+1](n)，
      8-line、一般低控制与逐次前端插入；源资料见两篇 Dougherty 论文。
 [D2] scratch/k11-bound-20261109/k11-six-type-strict-cap.zh-CN.md，§2-7：
      本篇重新核查的参数化接口与严格上确界链。
-[D3] ../../laver_table_lower_bounds/proofs/scratch/iblp030-8h-20261015/
+[D3] ../../iblp/proofs/scratch/iblp030-8h-20261015/
      lift-low-open-fan-and-typed-gap.txt，§1-3；
      hardy-root-C7-q5-single-file.txt，§3、5（实际相对复制和全对象合同）。
      前一文件 §5 的旧未决类型缺口不能当成定理；本篇通过表格和 (5.1) 支付。

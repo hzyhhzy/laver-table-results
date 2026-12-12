@@ -1,0 +1,103 @@
+frontier C 12 27 29 3 1 505 505 (exit 0)
+prefix=12 nodes=30818492 terminal=753830138 multi=0 reversed=0 maxdepth=177 ms=18471
+prefix=13 nodes=66816492 terminal=1677538676 multi=0 reversed=0 maxdepth=187 ms=41646
+prefix=14 nodes=72478812 terminal=1773888257 multi=0 reversed=0 maxdepth=187 ms=43983
+prefix=15 nodes=78304114 terminal=1869433875 multi=0 reversed=0 maxdepth=187 ms=46267
+prefix=16 nodes=84156440 terminal=1963378628 multi=0 reversed=0 maxdepth=187 ms=48441
+prefix=17 nodes=90790795 terminal=2073216750 multi=0 reversed=0 maxdepth=187 ms=50989
+prefix=18 nodes=97835035 terminal=2193288204 multi=0 reversed=0 maxdepth=187 ms=53850
+prefix=19 nodes=104919822 terminal=2316900571 multi=0 reversed=0 maxdepth=187 ms=58003
+prefix=20 nodes=111666134 terminal=2435679536 multi=0 reversed=0 maxdepth=187 ms=62381
+prefix=21 nodes=113332800 terminal=2456031707 multi=0 reversed=0 maxdepth=187 ms=63215
+prefix=22 nodes=114829594 terminal=2473524855 multi=0 reversed=0 maxdepth=187 ms=63943
+prefix=23 nodes=115916799 terminal=2484987470 multi=0 reversed=0 maxdepth=187 ms=64408
+prefix=24 nodes=116718510 terminal=2492476398 multi=0 reversed=0 maxdepth=187 ms=64601
+prefix=25 nodes=117225554 terminal=2496320681 multi=0 reversed=0 maxdepth=187 ms=64703
+prefix=26 nodes=117479378 terminal=2497527950 multi=0 reversed=0 maxdepth=187 ms=64742
+prefix=27 nodes=117559767 terminal=2497527950 multi=0 reversed=0 maxdepth=187 ms=64746
+
+frontier E 8 27 29 3 1 505 505 (exit 0)
+prefix=8 nodes=6928028 terminal=117499818 multi=0 reversed=0 maxdepth=179 ms=2746
+prefix=9 nodes=18644590 terminal=348056539 multi=67 reversed=0 maxdepth=179 ms=8254
+prefix=10 nodes=29783033 terminal=554303725 multi=96 reversed=0 maxdepth=179 ms=13137
+prefix=11 nodes=43221008 terminal=810530487 multi=111 reversed=0 maxdepth=179 ms=19112
+prefix=12 nodes=58725036 terminal=1115717320 multi=118 reversed=0 maxdepth=179 ms=26214
+prefix=13 nodes=78565460 terminal=1533830165 multi=121 reversed=0 maxdepth=179 ms=36202
+prefix=14 nodes=101743744 terminal=2046624389 multi=121 reversed=0 maxdepth=179 ms=48621
+prefix=15 nodes=127136617 terminal=2629834018 multi=121 reversed=0 maxdepth=179 ms=67502
+prefix=16 nodes=153720665 terminal=3263351008 multi=121 reversed=0 maxdepth=179 ms=86057
+prefix=17 nodes=157075790 terminal=3312448812 multi=121 reversed=0 maxdepth=179 ms=87329
+prefix=18 nodes=160222286 terminal=3356436198 multi=121 reversed=0 maxdepth=179 ms=88402
+prefix=19 nodes=163106274 terminal=3395298684 multi=121 reversed=0 maxdepth=179 ms=89371
+prefix=20 nodes=166033288 terminal=3434961930 multi=121 reversed=0 maxdepth=179 ms=90305
+prefix=21 nodes=168815710 terminal=3472789078 multi=121 reversed=0 maxdepth=179 ms=91197
+prefix=22 nodes=171278233 terminal=3505791400 multi=121 reversed=0 maxdepth=179 ms=92030
+prefix=23 nodes=173271812 terminal=3531045294 multi=121 reversed=0 maxdepth=179 ms=92659
+prefix=24 nodes=174825957 terminal=3548986377 multi=121 reversed=0 maxdepth=179 ms=93217
+prefix=25 nodes=175839512 terminal=3558675414 multi=121 reversed=0 maxdepth=179 ms=93499
+prefix=26 nodes=176357972 terminal=3561856013 multi=121 reversed=0 maxdepth=179 ms=93593
+prefix=27 nodes=176513674 terminal=3561856013 multi=121 reversed=0 maxdepth=179 ms=93600
+
+frontier C 12 27 52 2 1 4090 4090 (exit 0)
+prefix=12 nodes=1532459 terminal=98604998 multi=0 reversed=0 maxdepth=485 ms=3027
+prefix=13 nodes=3407280 terminal=227344191 multi=0 reversed=0 maxdepth=543 ms=7096
+prefix=14 nodes=3861183 terminal=243736566 multi=0 reversed=0 maxdepth=543 ms=7542
+prefix=15 nodes=4414654 terminal=264670815 multi=0 reversed=0 maxdepth=543 ms=8101
+prefix=16 nodes=5072152 terminal=290863853 multi=0 reversed=0 maxdepth=543 ms=8770
+prefix=17 nodes=5935141 terminal=329437077 multi=0 reversed=0 maxdepth=543 ms=9792
+prefix=18 nodes=6998434 terminal=380818262 multi=0 reversed=0 maxdepth=543 ms=11230
+prefix=19 nodes=8258023 terminal=445494078 multi=0 reversed=0 maxdepth=543 ms=13046
+prefix=20 nodes=9706699 terminal=523804463 multi=0 reversed=0 maxdepth=543 ms=15353
+prefix=21 nodes=10383266 terminal=552085209 multi=0 reversed=0 maxdepth=543 ms=16103
+prefix=22 nodes=11186542 terminal=587209151 multi=0 reversed=0 maxdepth=543 ms=17045
+prefix=23 nodes=12047075 terminal=625375884 multi=0 reversed=0 maxdepth=543 ms=18058
+prefix=24 nodes=13033227 terminal=671381998 multi=0 reversed=0 maxdepth=543 ms=19325
+prefix=25 nodes=14133686 terminal=724951786 multi=0 reversed=0 maxdepth=543 ms=20881
+prefix=26 nodes=15338061 terminal=785774034 multi=0 reversed=0 maxdepth=543 ms=23523
+prefix=27 nodes=16633066 terminal=853252592 multi=0 reversed=0 maxdepth=543 ms=25994
+
+frontier E 8 27 52 2 1 4090 4090 (exit 0)
+prefix=8 nodes=344461 terminal=10368687 multi=0 reversed=0 maxdepth=464 ms=249
+prefix=9 nodes=921111 terminal=35455791 multi=0 reversed=0 maxdepth=495 ms=963
+prefix=10 nodes=1509247 terminal=57608458 multi=0 reversed=0 maxdepth=495 ms=1546
+prefix=11 nodes=2239219 terminal=86417628 multi=22 reversed=0 maxdepth=495 ms=2275
+prefix=12 nodes=3132568 terminal=125306216 multi=85 reversed=0 maxdepth=495 ms=3272
+prefix=13 nodes=4337985 terminal=187524478 multi=174 reversed=0 maxdepth=495 ms=5004
+prefix=14 nodes=5847371 terminal=273756351 multi=275 reversed=0 maxdepth=495 ms=7560
+prefix=15 nodes=7656956 terminal=384763477 multi=365 reversed=0 maxdepth=507 ms=10860
+prefix=16 nodes=9768997 terminal=524408227 multi=523 reversed=0 maxdepth=507 ms=15218
+prefix=17 nodes=10296603 terminal=545252164 multi=817 reversed=0 maxdepth=507 ms=15783
+prefix=18 nodes=10904070 terminal=569622421 multi=1082 reversed=0 maxdepth=507 ms=16430
+prefix=19 nodes=11592675 terminal=598029727 multi=1322 reversed=0 maxdepth=507 ms=17181
+prefix=20 nodes=12444927 terminal=636053618 multi=1541 reversed=0 maxdepth=507 ms=18199
+prefix=21 nodes=13456020 terminal=684094091 multi=1739 reversed=0 maxdepth=507 ms=19497
+prefix=22 nodes=14621230 terminal=742367826 multi=1908 reversed=0 maxdepth=507 ms=21152
+prefix=23 nodes=15934205 terminal=811222317 multi=2050 reversed=0 maxdepth=507 ms=23884
+prefix=24 nodes=17480862 terminal=899009495 multi=19878 reversed=0 maxdepth=507 ms=27598
+prefix=25 nodes=19239360 terminal=1004888923 multi=75355 reversed=0 maxdepth=507 ms=31467
+prefix=26 nodes=21191413 terminal=1128341785 multi=182023 reversed=0 maxdepth=507 ms=36380
+prefix=27 nodes=23219220 terminal=1258933440 multi=328881 reversed=0 maxdepth=507 ms=41748
+
+explore C 600000 20261212 94 (exit 0)
+C walks=600000 checks=386841047 gap=19605876 >=2gaps=107473 edges=0 reverse=0 gains=5689719 longest=34
+
+explore E 600000 20261212 94 (exit 0)
+E walks=600000 checks=405655759 gap=19357534 >=2gaps=109684 edges=65436 reverse=5 gains=6033255 longest=36
+
+around 26 75 2 -60 3 -6 (exit 0)
+N=29 prefix=26 nodes=1199085 terminal=60338454 multi=5287 reverse=4 maxdepth=579
+
+around 27 75 2 -66 3 -6 (exit 0)
+N=30 prefix=27 nodes=1171174 terminal=60354907 multi=9090 reverse=19 maxdepth=567
+
+around 27 81 2 18 -68 (exit 0)
+N=45 prefix=27 nodes=3949296 terminal=347917730 multi=573813 reverse=25 maxdepth=603
+
+around 26 76 2 -1 2 -8 6 -40 26 -28 (exit 0)
+N=60 prefix=26 nodes=3640791 terminal=351452044 multi=576330 reverse=1201 maxdepth=490
+
+around 26 94 2 -60 3 -6 26 -57 (exit 0)
+N=55 prefix=26 nodes=4131849 terminal=290129121 multi=160256 reverse=1676 maxdepth=661
+
+around 27 94 2 18 -68 36 -30 (exit 0)
+N=81 prefix=27 nodes=5245359 terminal=648185485 multi=2411214 reverse=11898 maxdepth=592

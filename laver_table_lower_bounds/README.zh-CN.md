@@ -44,7 +44,7 @@ $$
 |---|---|---|---|
 | 1．BLP 实现的有限类型塔 | $q(5)>2^Y>Y\ge H_{C[7]}(M)$，且 $q(5)>F_{C[6]}(M-1)+1$ | $M=\mathcal Q(1)$，$\mathcal Q,Y$ 由六层快 BMS 算子定义 | [完整整理](01-blp-tower.zh-CN.md) |
 | 2．BMS 动态深度反馈 | $q(5)>F_{\Lambda+\omega+1}(K(g(g(z))))$ | 直接长链输入 $z_{\rm dir}$；强化输入 $X=F_{2^{C_{\rm line}}+1}(C_{\rm line})$；另保留辅助递归输入 $X_*$ | [完整整理](02-bms-feedback.zh-CN.md) |
-| 3．原版巨大初值的 modify/cut | $\delta(S_*)<q(5)$，$\mu(S_*)\le\tau(S_*)<2^{q(5)}$ | $S_*=R[2^L][2^{2^L-1}]$，$L=C_{\rm line}$ | [完整整理](03-iblp-modify.zh-CN.md) |
+| 3．原版巨大初值的 modify/cut | $\delta(S_*)<q(5)$，$\mu(S_*)\le\tau(S_*)<2^{q(5)}$ | $S_*=R[2^L][2^{2^L-1}]$，$L=C_{\rm line}$ | [完整整理](../iblp/03-iblp-modify.zh-CN.md) |
 
 这里 $\Lambda=\lim(\mathrm{BMS})$、$g=F_\Lambda$、$K=F_{\Lambda+\omega}$，
 $R=I[0][3][0]$、$C=R[0][1]^8$。$[1]^8$ 是连续八次原版操作。

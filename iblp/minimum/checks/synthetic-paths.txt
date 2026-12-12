@@ -1,0 +1,9 @@
+through 4 inputs 147 outputs 390
+through 9 inputs 304 outputs 833
+through 14 inputs 463 outputs 1286
+through 19 inputs 623 outputs 1755
+through 24 inputs 783 outputs 2225
+through 29 inputs 943 outputs 2696
+through 34 inputs 1102 outputs 3154
+through 38 inputs 1228 outputs 3521
+OK synthetic {'module': WindowsPath('../code/iblp_original.py'), 'start': 0, 'stop': 39, 'k': 3, 'allcuts': False, 'seed': 6514, 'mode': 1, 'walks': 4, 'depth': 8} {'inputs': 1228, 'type2': 122, 'ordinary controls': 906, 'native': 9711, 'marked': 19380, 'outputs': 3521, 'type3': 428, 'type4': 131, 'type5': 160, 'type6': 322, 'J controls': 322, 'J native': 3321, 'J marked': 2238, 'type1': 65, 'J marked B': 702}

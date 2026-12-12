@@ -112,7 +112,7 @@ $$
 
 Here naturality means that after applying an allowed environmental embedding to the whole finite background, the construction works for every valid entrance fan in its image environment. The entrance need not itself be an image of the old fan. This quantifier allows repeated use.
 
-The initial long chain is taken as $L_3(K)$, and then an insertion is made at the front end to provide an entrance for $3\le h\le C_{\rm line}+2$. All implicit edges, membership truncations, and closed owners are located in the [Self-contained base proof](proofs/output/iblp-030-laver-20261014/q5-BMS-successor-single-file-proof.md) section on the 3–8 side; the [Recursive corridor](proofs/output/iblp-030-laver-20261014/small-period-recursive-corridor.md) provides the naturalness of the overall background.
+The initial long chain is taken as $L_3(K)$, and then an insertion is made at the front end to provide an entrance for $3\le h\le C_{\rm line}+2$. All implicit edges, membership truncations, and closed owners are located in the [Self-contained base proof](../iblp/proofs/output/iblp-030-laver-20261014/q5-BMS-successor-single-file-proof.md) section on the 3–8 side; the [Recursive corridor](../iblp/proofs/output/iblp-030-laver-20261014/small-period-recursive-corridor.md) provides the naturalness of the overall background.
 
 ## 3. Choosing a finite depth dynamically under a common cap
 
@@ -150,7 +150,7 @@ W(h)=V^{\circ(D(V(h))+1)}(h),\qquad q(5)>D(W(h)).
 \tag{10}
 $$
 
-Each call to $V$ chooses the depth afresh from the current height. The final realized output is $H(c)<\kappa_4$. The endpoints, guards and naturality are checked in [Proof of the dynamic depth bound](proofs/output/q5-further-bound-20261014/dynamic-depth-Lambda-omega-successor.md).
+Each call to $V$ chooses the depth afresh from the current height. The final realized output is $H(c)<\kappa_4$. The endpoints, guards and naturality are checked in [Proof of the dynamic depth bound](../iblp/proofs/output/q5-further-bound-20261014/dynamic-depth-Lambda-omega-successor.md).
 
 ## 4. Comparing successive rounds with the FGH
 
@@ -212,7 +212,7 @@ $$
 
 The first equation is given as $h_*\ge\rho(X)$ after two rounds of purely E finite FGH comparisons, with the proof (3); the second equation is given as $h_*\ge\rho(2^{\widehat J})$, with the proof (5). The result $\widehat J$ comes from the line-by-line parametric substitution from the grafts at the shared 0, 1, and 2 ports.
 
-In order, the inputs are [Nine-row seed](proofs/output/iblp-030-laver-20261014/same-owner-L3-sat-closure.md), [Quantitative parent-packet lemma](proofs/output/iblp-030-laver-20261014/parent-packet-quantitative-transfer.md), [Pure E reduction](proofs/output/piblp-external-FGH-20261014/P4-pure-E-collapse.md), [Finite-level FGH initialization](proofs/output/q5-further-bound-20261014/P5-uniform-and-large-input.md) and [Strengthening through shared ports](proofs/output/q5-further-bound-20261014/active-port-stronger-initialization.md).
+In order, the inputs are [Nine-row seed](../iblp/proofs/output/iblp-030-laver-20261014/same-owner-L3-sat-closure.md), [Quantitative parent-packet lemma](../iblp/proofs/output/iblp-030-laver-20261014/parent-packet-quantitative-transfer.md), [Pure E reduction](../iblp/proofs/output/piblp-external-FGH-20261014/P4-pure-E-collapse.md), [Finite-level FGH initialization](../iblp/proofs/output/q5-further-bound-20261014/P5-uniform-and-large-input.md) and [Strengthening through shared ports](../iblp/proofs/output/q5-further-bound-20261014/active-port-stronger-initialization.md).
 
 ## 6. Dependencies
 

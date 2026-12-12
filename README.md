@@ -32,6 +32,8 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
   - $BB(15,3)>q(5)>F_C(6)$
   - $BB(10,4)>q(5)>F_C(6)$
 
+- See the [IBLP research guide](iblp/README.md).
+
 ## At what order does the first row reach period 32?
 
 **If $q(5)$ exists, then**

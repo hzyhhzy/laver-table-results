@@ -7,7 +7,7 @@ $$
 C=I[0][2][1]^8,
 $$
 
-其中 $I$ 及基本列固定为仓库的[原版 IBLP](../code/iblp_original.py)，$[1]^8$ 表示连续八次操作。本篇证明
+其中 $I$ 及基本列固定为仓库的[原版 IBLP](../../iblp/code/iblp_original.py)，$[1]^8$ 表示连续八次操作。本篇证明
 
 **式 (1)**
 
@@ -145,7 +145,7 @@ $$
 
 ### 3.1 标量层
 
-将[一般前端插入引理](../proofs/output/iblp-laver-bms-20261013/lined-front-insertion.reading.zh-CN.md)及[低开 fan 构造，第 1–3 节](<../proofs/scratch/iblp030-8h-20261015/lift-low-open-fan-and-typed-gap.zh-CN.md>)中的背景
+将[一般前端插入引理](../../iblp/proofs/output/iblp-laver-bms-20261013/lined-front-insertion.reading.zh-CN.md)及[低开 fan 构造，第 1–3 节](<../../iblp/proofs/scratch/iblp030-8h-20261015/lift-low-open-fan-and-typed-gap.zh-CN.md>)中的背景
 $(j,\kappa_2,\kappa_3,J_{10},J_{11},\gamma_3)$ 换为
 $(g,\mu,\chi,J,k,\delta)$。
 
@@ -161,9 +161,9 @@ $$
 B_m=(0^m)(1^m).
 $$
 
-标量实参出口 $\le\chi$，对象输出 $\le a$。每条备用连接均是带实际全局点像的普通复合词；下移后由共同 membership 截断读取全部中间点像，隐含边保持。具体搬运公式由上述低开 fan 第 2–3 节及[备用带证明，第 1–5 节](<../proofs/scratch/iblp030-8h-20261015/lift-participating-bms-spare.zh-CN.md>)给出。
+标量实参出口 $\le\chi$，对象输出 $\le a$。每条备用连接均是带实际全局点像的普通复合词；下移后由共同 membership 截断读取全部中间点像，隐含边保持。具体搬运公式由上述低开 fan 第 2–3 节及[备用带证明，第 1–5 节](<../../iblp/proofs/scratch/iblp030-8h-20261015/lift-participating-bms-spare.zh-CN.md>)给出。
 
-这正是[自然相对 BMS 编译引理，第 2–4 节](<../proofs/scratch/iblp030-8h-20261015/lift-natural-relative-bms-oracle.zh-CN.md>)的完整入口，提供
+这正是[自然相对 BMS 编译引理，第 2–4 节](<../../iblp/proofs/scratch/iblp030-8h-20261015/lift-natural-relative-bms-oracle.zh-CN.md>)的完整入口，提供
 $\mathsf S(u)(m)=K_{B_m}^{(0,u)}(m)$ 的全输入、全外环境合同。编译归纳使用 BMS 良序及实际复制树；不为虚拟 oracle 端点虚构 owner。
 
 ### 3.2 高类型接缝及最后一个开区间
@@ -209,13 +209,13 @@ $$
 
 没有将普通复合与上确界无条件交换为等号。
 
-每行的辅助点等于前一类型的入口，首实带点等于前一类型的出口。零副本 owner 固定所有更低域坐标，并把当前入口送到更新后的整个对象出口；非零副本 actors 的临界点又高于这些低坐标。因此[全对象相对复制归纳](<../proofs/scratch/iblp030-8h-20261015/hardy-root-C7-q5-single-file.zh-CN.md>)第 3、5 节逐层适用。
+每行的辅助点等于前一类型的入口，首实带点等于前一类型的出口。零副本 owner 固定所有更低域坐标，并把当前入口送到更新后的整个对象出口；非零副本 actors 的临界点又高于这些低坐标。因此[全对象相对复制归纳](<../../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-C7-q5-single-file.zh-CN.md>)第 3、5 节逐层适用。
 
 $g$ 的四点链提供预热 $f_0(m)=m2^m$，故第 $i$ 类型的实载荷为 $B_{m2^m}$。$m2^m\ge2$ 保证所需严格封口，得到 $\mathsf D_i$（$1\le i\le6$）的全部合同。旧稿的高端点已由 (6)、(7) 独立替换；低开 fan 草稿末节曾经未决的类型接缝不是这里的隐藏前提。
 
 ## 4. 自然输入及实际谱索引下界
 
-快 BMS 算子 $K_M^{(r,u)}$ 的零下标值为底对象 $u$，后继按最后整数输入 $m$ 迭代 $2^m$ 次，极限采用原 BM4 的 $M[2^m]$；高类型迭代整个低类型对象。准确的有限类型、对角操作及尾序见[类型比较](<../proofs/scratch/iblp030-8h-20261015/hardy-root-typed-bms-bound.zh-CN.md>)、[同输入快比较](<../proofs/scratch/iblp030-8h-20261015/hardy-root-fast-type1-C3.zh-CN.md>)和[原塔证明，第 1–4 节](../01-blp-tower.zh-CN.md)。
+快 BMS 算子 $K_M^{(r,u)}$ 的零下标值为底对象 $u$，后继按最后整数输入 $m$ 迭代 $2^m$ 次，极限采用原 BM4 的 $M[2^m]$；高类型迭代整个低类型对象。准确的有限类型、对角操作及尾序见[类型比较](<../../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-typed-bms-bound.zh-CN.md>)、[同输入快比较](<../../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-fast-type1-C3.zh-CN.md>)和[原塔证明，第 1–4 节](../01-blp-tower.zh-CN.md)。
 
 定义
 
@@ -249,7 +249,7 @@ $$
 \mathcal Q\ge_3 H_{C[7]}.
 $$
 
-$\ge_3$ 量化所有最终输入至少 3，以及所有适用的低类型实参。它来自安全类的准确 BMS 覆盖、尾局部性与实际种子下降路径，不是由序型大小猜测函数大小。整个对象的四倍余量及传递见[低层数值比较](<../proofs/scratch/iblp030-8h-20261015/hardy-root-low-stack-numeric.zh-CN.md>)。
+$\ge_3$ 量化所有最终输入至少 3，以及所有适用的低类型实参。它来自安全类的准确 BMS 覆盖、尾局部性与实际种子下降路径，不是由序型大小猜测函数大小。整个对象的四倍余量及传递见[低层数值比较](<../../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-low-stack-numeric.zh-CN.md>)。
 
 由 $\mathcal Q\ge f_0$，$M\ge f_0(8)=2048$。强前缀增长给
 
@@ -288,7 +288,7 @@ $$
 Hardy 使用空式值 $n$、后继时自变量加一、非后继时取同输入的原版基本列。记 $A_{\rm I}=I[0][1]$、$h=H_{A_{\rm I}}$。原版第一根代入恒等式给
 $H_{C[7]}(y)=G_{C[6]}^h(y)$，其中 $G$ 的后继迭代次数为 $y$。
 
-[跨输入比较，第 2–4 节](<../proofs/scratch/iblp-I-to-I0-20261016/port-FGH-existing-bound-C6.zh-CN.md>)对该闭语法类证明
+[跨输入比较，第 2–4 节](<../../iblp/proofs/scratch/iblp-I-to-I0-20261016/port-FGH-existing-bound-C6.zh-CN.md>)对该闭语法类证明
 
 **式 (12)**
 

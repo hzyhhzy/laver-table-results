@@ -50,7 +50,7 @@ $$
 
 关键是固定正指标的终止轨道会经过它所需的每个列前缀：每步保留删末列前缀，宽度至多减 1。准备中出现的 `[0]` 可以按实际固定指标轨道到达该前缀；源的每次后继删除占用至少一次目标后继删除。
 
-完整准备和接缝证明见[规范非标准矩阵的覆盖证明，第 2–5 节](../proofs/output/new-notation-20260918/BMS-nonstandard-row-bound.zh-CN.md)；固定计数及有限行宽交换见[定量祖先覆盖](../proofs/output/iblp-laver-bms-20261013/ancestor-cover-growth.zh-CN.md)。这些是本地引理，不能仅引用标准 BMS 良序定理来代替。
+完整准备和接缝证明见[规范非标准矩阵的覆盖证明，第 2–5 节](../proofs/output/new-notation-20260918/BMS-nonstandard-row-bound.zh-CN.md)；固定计数及有限行宽交换见[定量祖先覆盖](../../iblp/proofs/output/iblp-laver-bms-20261013/ancestor-cover-growth.zh-CN.md)。这些是本地引理，不能仅引用标准 BMS 良序定理来代替。
 
 ## 3. FGH 到 Hardy 的准确编译
 
@@ -69,7 +69,7 @@ H_{W(M)}(x)=F_M(x).
 \tag{5}
 $$
 
-后继时的 $x+1$ 份块从右到左求值，下一块接收上一块的实际输出，所以实现的是变参数迭代。[逐项证明](../proofs/output/iblp-laver-bms-20261013/fixed-index-growth-interface.md)
+后继时的 $x+1$ 份块从右到左求值，下一块接收上一块的实际输出，所以实现的是变参数迭代。[逐项证明](../../iblp/proofs/output/iblp-laver-bms-20261013/fixed-index-growth-interface.md)
 
 ## 4. 一行森林将变指标计算压入固定指标
 
@@ -102,7 +102,7 @@ K(M,x)\ge e_{H_M(x)}.
 \tag{7}
 $$
 
-完整根模板、两个局部步骤及副本父号见[森林控制器证明](../proofs/output/iblp-laver-bms-20261013/diagonal-forest-hardy-proof.zh-CN.md)。不能在式 (7) 丢掉 $e_y$，然后在反馈中无依据地加回来。
+完整根模板、两个局部步骤及副本父号见[森林控制器证明](../../iblp/proofs/output/iblp-laver-bms-20261013/diagonal-forest-hardy-proof.zh-CN.md)。不能在式 (7) 丢掉 $e_y$，然后在反馈中无依据地加回来。
 
 ## 5. 行数换宽度，支付全部尺寸
 
@@ -136,4 +136,4 @@ $$
 
 ## 6. 依赖与查阅次序
 
-完整源证明依次为：规范父表覆盖 → 定量祖先覆盖 → 精确 $W$ 变换 → 森林控制器。另附[原 BMS 端总结](../proofs/output/iblp-laver-bms-20261013/BMS-fixed-index-to-FGH-summary.zh-CN.md)和[最小依赖审计](../proofs/output/iblp-030-laver-20261014/FGH-standalone-dependency-audit.zh-CN.md)。原总结醒目公式只写较弱界；上面的 $e_{F}$ 强界来自森林终点式 (7)。
+完整源证明依次为：规范父表覆盖 → 定量祖先覆盖 → 精确 $W$ 变换 → 森林控制器。另附[原 BMS 端总结](../../iblp/proofs/output/iblp-laver-bms-20261013/BMS-fixed-index-to-FGH-summary.zh-CN.md)和[最小依赖审计](../../iblp/proofs/output/iblp-030-laver-20261014/FGH-standalone-dependency-audit.zh-CN.md)。原总结醒目公式只写较弱界；上面的 $e_{F}$ 强界来自森林终点式 (7)。

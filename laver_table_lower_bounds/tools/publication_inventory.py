@@ -5,6 +5,7 @@ pins the manifest hash separately. This script does not change any files.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,17 +17,17 @@ def sha_lf(path):
 
 def main():
     records = []
-    for path in sorted(ROOT.rglob("*.md")):
+    for path in sorted([*ROOT.rglob("*.md"), *(ROOT.parent / "iblp/proofs").rglob("*.md")]):
         partner = path.with_name(
             path.name.replace(".zh-CN.md", ".md")
             if path.name.endswith(".zh-CN.md") else path.stem + ".zh-CN.md")
         if partner.is_file():
             continue
-        rel = path.relative_to(ROOT).as_posix()
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
         records.append({
             "path": rel, "sha256_lf": sha_lf(path),
             "kind": "original-language-proof-reading-edition"
-            if rel.startswith("proofs/") else "research-publication-or-guide",
+            if "proofs/" in rel else "research-publication-or-guide",
         })
     print(json.dumps({
         "schema_version": 1, "collection": "laver-table-lower-bounds",

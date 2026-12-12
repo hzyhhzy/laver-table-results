@@ -15,6 +15,9 @@ from time import monotonic
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+IBLP = ROOT.parent / "iblp"
+PACKAGES = (ROOT, IBLP)
+REPO_GUIDES = {ROOT.parent / name for name in ("README.md", "README.zh-CN.md")}
 START = monotonic()
 DEADLINE_SECONDS = 15
 MAX_ROWS = 600
@@ -48,16 +51,17 @@ def check_package():
     manifest = json.loads((ROOT / "SOURCE_MANIFEST.json").read_text(encoding="utf-8"))
     for entry in manifest["items"]:
         budget()
-        path = ROOT / entry["package"]
+        path = (ROOT / entry["package"]).resolve()
+        assert any(folder in path.parents for folder in PACKAGES), path
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         assert actual == entry["package_sha256"], entry["package"]
         count("pinned_files")
     forbidden_input = re.compile(r"10\s*(?:\^\s*\{?\s*100\s*\}?|\*\*\s*100)|1[eE]\+?100")
     machine_path = re.compile(r"(?:/C:/|C:[/\\]Users[/\\])")
-    for path in sorted(ROOT.rglob("*")):
+    for path in sorted(path for package in PACKAGES for path in package.rglob("*")):
         budget()
         if any(part in {'.build', '.lake', '__pycache__', '.git'}
-               for part in path.relative_to(ROOT).parts):
+               for part in path.relative_to(ROOT.parent).parts):
             continue
         if path.suffix not in {".md", ".txt", ".py", ".json"}:
             continue
@@ -76,17 +80,18 @@ def check_package():
                 continue
             target = target.split("#", 1)[0]
             # Do not confuse fundamental-sequence formulas with Markdown links.
-            if not re.search(r"\.(?:md|txt|py|js|json|pdf|lean|toml|ps1)$", target, re.I):
+            if not re.search(r"\.(?:md|txt|py|js|json|pdf|lean|toml|ps1|cpp|hpp|cmd|in)$", target, re.I):
                 continue
             dest = (path.parent / unquote(target)).resolve()
-            assert ROOT.resolve() in (dest, *dest.parents), (path, target, "outside package")
-            assert dest.is_file(), (path.relative_to(ROOT), target)
+            assert dest in REPO_GUIDES or any(folder in dest.parents for folder in PACKAGES), (
+                path, target, "outside packages")
+            assert dest.is_file(), (path.relative_to(ROOT.parent), target)
             count("local_links")
     return manifest
 
 
 def syntax_checks():
-    ib = load("laver_bounds_original_iblp", ROOT / "code" / "iblp_original.py")
+    ib = load("laver_bounds_original_iblp", IBLP / "code" / "iblp_original.py")
 
     def bounded(p):
         global PEAK_ROWS, PEAK_FIELDS
@@ -226,14 +231,14 @@ def main():
     bms_checks()
     print(json.dumps({
         "status": "PASS", "proof_certification": False,
-        "edition": "2026-11-06-laver-lean",
+        "edition": "2026-12-12-iblp",
         "scope": "hashes, portable links, literal source identities, bounded mark invariants, one-row index convention",
         "checks": CHECKS, "basic_steps": STEPS, "peak_rows": PEAK_ROWS,
         "peak_fields": PEAK_FIELDS, "seconds": round(monotonic() - START, 6),
         "limits": {"seconds": DEADLINE_SECONDS, "basic_steps": MAX_STEPS,
                    "rows": MAX_ROWS, "fields": MAX_FIELDS, "largest_index": MAX_INPUT_INDEX,
                    "bms_steps_per_small_case": 300, "forest_integer_bits": 128},
-        "proof_manuscripts": sum(e["package"].startswith("proofs/") for e in manifest["items"]),
+        "proof_manuscripts": sum("proofs/" in e["package"] for e in manifest["items"]),
         "large_hierarchy_evaluations": 0, "laver_tables_constructed": 0,
         "lean_receipt_integrity": lean_receipt,
     }, ensure_ascii=False, indent=2))

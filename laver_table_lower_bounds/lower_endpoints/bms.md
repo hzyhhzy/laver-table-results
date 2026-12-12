@@ -7,7 +7,7 @@ $$
 C=I[0][2][1]^8,
 $$
 
-where $I$ and its fundamental sequences are the repository's fixed [original IBLP](../code/iblp_original.py), and $[1]^8$ means eight successive operations. We prove
+where $I$ and its fundamental sequences are the repository's fixed [original IBLP](../../iblp/code/iblp_original.py), and $[1]^8$ means eight successive operations. We prove
 
 **Equation (1)**
 
@@ -144,7 +144,7 @@ This uniformly controls every $z<a$. It assumes neither $A(a)<\Sigma$ nor global
 
 ### 3.1 Scalar level
 
-In the [general front-insertion lemma](../proofs/output/iblp-laver-bms-20261013/lined-front-insertion.md) and the [low open-fan construction, Sections 1–3](../proofs/scratch/iblp030-8h-20261015/lift-low-open-fan-and-typed-gap.en.md), replace
+In the [general front-insertion lemma](../../iblp/proofs/output/iblp-laver-bms-20261013/lined-front-insertion.md) and the [low open-fan construction, Sections 1–3](../../iblp/proofs/scratch/iblp030-8h-20261015/lift-low-open-fan-and-typed-gap.en.md), replace
 $(j,\kappa_2,\kappa_3,J_{10},J_{11},\gamma_3)$ by
 $(g,\mu,\chi,J,k,\delta)$.
 
@@ -160,9 +160,9 @@ $$
 B_m=(0^m)(1^m).
 $$
 
-The scalar argument exits at most at $\chi$, and the object output at most at $a$. Every spare connector is an ordinary composition with actual global images. The shared membership cutoff reads all middle images after lowering the ports, preserving the implicit edges. The transport formulas are in Sections 2–3 of the open-fan manuscript and [Sections 1–5 of the spare-band proof](../proofs/scratch/iblp030-8h-20261015/lift-participating-bms-spare.en.md).
+The scalar argument exits at most at $\chi$, and the object output at most at $a$. Every spare connector is an ordinary composition with actual global images. The shared membership cutoff reads all middle images after lowering the ports, preserving the implicit edges. The transport formulas are in Sections 2–3 of the open-fan manuscript and [Sections 1–5 of the spare-band proof](../../iblp/proofs/scratch/iblp030-8h-20261015/lift-participating-bms-spare.en.md).
 
-This is the complete entrance of the [natural relative BMS compiler, Sections 2–4](../proofs/scratch/iblp030-8h-20261015/lift-natural-relative-bms-oracle.en.md), supplying the all-input, all-external-environment contract for
+This is the complete entrance of the [natural relative BMS compiler, Sections 2–4](../../iblp/proofs/scratch/iblp030-8h-20261015/lift-natural-relative-bms-oracle.en.md), supplying the all-input, all-external-environment contract for
 $\mathsf S(u)(m)=K_{B_m}^{(0,u)}(m)$. Its induction uses BMS well-ordering and actual copying trees, not fictitious owners of virtual oracle endpoints.
 
 ### 3.2 Higher-type seams and the final open interval
@@ -208,13 +208,13 @@ $$
 
 Ordinary composition is not unconditionally interchanged with a supremum.
 
-Each auxiliary point equals the preceding type's entrance, and each first-band point equals its output. A zero-copy owner fixes all lower-domain coordinates and sends the current entrance to the updated whole-object output; nonzero-copy actors have critical points above those coordinates. Thus the [whole-object relative copying induction](../proofs/scratch/iblp030-8h-20261015/hardy-root-C7-q5-single-file.en.md), Sections 3 and 5, applies successively.
+Each auxiliary point equals the preceding type's entrance, and each first-band point equals its output. A zero-copy owner fixes all lower-domain coordinates and sends the current entrance to the updated whole-object output; nonzero-copy actors have critical points above those coordinates. Thus the [whole-object relative copying induction](../../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-C7-q5-single-file.en.md), Sections 3 and 5, applies successively.
 
 The four-point chain of $g$ supplies preheating $f_0(m)=m2^m$, so type $i$ uses actual payload $B_{m2^m}$. Since $m2^m\ge2$, the strict closure is available and all contracts for $\mathsf D_i$ ($1\le i\le6$) follow. Equations (6), (7) independently replace the old high endpoint. The once-unresolved type seam at the end of the open-fan draft is not an unmentioned premise.
 
 ## 4. Natural input and the actual spectrum-index bound
 
-The fast BMS operator $K_M^{(r,u)}$ has zero-index value $u$, iterates $2^m$ times at a successor with final integer input $m$, and uses original BM4 $M[2^m]$ at a limit. Higher types iterate whole lower-type objects. Exact finite types, diagonals and tail order are given in the [type comparison](../proofs/scratch/iblp030-8h-20261015/hardy-root-typed-bms-bound.en.md), [same-input fast comparison](../proofs/scratch/iblp030-8h-20261015/hardy-root-fast-type1-C3.en.md), and [original tower paper, Sections 1–4](../01-blp-tower.md).
+The fast BMS operator $K_M^{(r,u)}$ has zero-index value $u$, iterates $2^m$ times at a successor with final integer input $m$, and uses original BM4 $M[2^m]$ at a limit. Higher types iterate whole lower-type objects. Exact finite types, diagonals and tail order are given in the [type comparison](../../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-typed-bms-bound.en.md), [same-input fast comparison](../../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-fast-type1-C3.en.md), and [original tower paper, Sections 1–4](../01-blp-tower.md).
 
 Define
 
@@ -248,7 +248,7 @@ $$
 \mathcal Q\ge_3 H_{C[7]}.
 $$
 
-Here $\ge_3$ quantifies over all final inputs at least 3 and all applicable lower-type arguments. It follows from exact safe-class BMS covers, tail locality, and explicit seed descent paths, not an inference from ordinal size. Whole-object fourfold slack and its propagation are proved in the [low-stack numerical comparison](../proofs/scratch/iblp030-8h-20261015/hardy-root-low-stack-numeric.en.md).
+Here $\ge_3$ quantifies over all final inputs at least 3 and all applicable lower-type arguments. It follows from exact safe-class BMS covers, tail locality, and explicit seed descent paths, not an inference from ordinal size. Whole-object fourfold slack and its propagation are proved in the [low-stack numerical comparison](../../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-low-stack-numeric.en.md).
 
 Since $\mathcal Q\ge f_0$, we have $M\ge f_0(8)=2048$. Strong prefix growth gives
 
@@ -286,7 +286,7 @@ $$
 
 Hardy has empty value $n$, increments the argument at successors, and takes the original fundamental-sequence child at the same input otherwise. Write $A_{\rm I}=I[0][1]$ and $h=H_{A_{\rm I}}$. The exact original first-root substitution identity gives $H_{C[7]}(y)=G_{C[6]}^h(y)$, where $G$ uses $y$ successor iterations.
 
-The [cross-input comparison, Sections 2–4](../proofs/scratch/iblp-I-to-I0-20261016/port-FGH-existing-bound-C6.en.md) proves for this closed grammar that
+The [cross-input comparison, Sections 2–4](../../iblp/proofs/scratch/iblp-I-to-I0-20261016/port-FGH-existing-bound-C6.en.md) proves for this closed grammar that
 
 **Equation (12)**
 

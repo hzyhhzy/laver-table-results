@@ -1,0 +1,25 @@
+module SHA256 b8ffa27818ba6104dbb8fd110581c9898930ebf29e00b2c50065b0bbf7a137a3
+I[0][3] outside invariant ('B left', 6, 5)
+I[0][3][1] outside invariant ('B left', 6, 5)
+R outside invariant ('B left', 6, 5)
+HAND7 outside invariant ('staircase stars', 7)
+NONSTANDARD HAND7[3][0]^11 height 13 holes [(12, 9), (12, 10), (12, 11)]
+HAND18 outside invariant ('staircase return', 9)
+HAND21 outside invariant ('staircase return', 9)
+standard 24 operations 19 raw 5 completed 0 height after [2] 50
+standard 31 operations 35 raw 0 completed 0 height after [2] 46
+standard 56 operations 81 raw 5 completed 0 height after [2] 117
+standard 63 operations 65 raw 2 completed 0 height after [2] 98
+standard 77 operations 40 raw 0 completed 0 height after [2] 140
+standard 95 operations 78 raw 2 completed 0 height after [2] 294
+HAND95 outside invariant ('primary interval', 95)
+standard 100 operations 290 raw 6 completed 0 height after [2] 205
+standard 115 operations 12 raw 0 completed 0 height after [2] 140
+standard 164 operations 248 raw 29 completed 0 height after [2] 384
+standard 166 operations 136 raw 12 completed 0 height after [2] 212
+standard 362 operations 1608 raw 16 completed 0 height after [2] 965
+standard 524 operations 408 raw 50 completed 0 height after [2] 1095
+standard 766 operations 4140 raw 4 completed 0 height after [2] 1498
+HAND55 outside invariant ('child of hot row', 55, 52)
+OK stress tests 13 raw endpoints 131
+Transport OK {'blocks': 13, 'middle': 65, 'families': 2155, 'rewired': 65, 'native': 201, 'inserted': 559, 'source_edges': 12011, 'B': 375, 'filled': 1268, 'red': 5400, 'lost_blue': 8, 'red_low': 9, 'red_mixed': 9}

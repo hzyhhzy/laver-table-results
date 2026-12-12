@@ -49,12 +49,12 @@ $$
 
 ## 4. 只需要有限参数的地方
 
-[有限参数定量桥](../proofs/output/iblp-laver-bms-20261013/marked-BLP-quantitative-transfer.zh-CN.md)把上述局部引理合成为当前有限 $m$-linedness 的增长计算。后继新块抽取保留全部因子及自然界，允许换成前半块产生的实际新参数；不假设原三元组有任意大参数的共同见证。
+[有限参数定量桥](../../iblp/proofs/output/iblp-laver-bms-20261013/marked-BLP-quantitative-transfer.zh-CN.md)把上述局部引理合成为当前有限 $m$-linedness 的增长计算。后继新块抽取保留全部因子及自然界，允许换成前半块产生的实际新参数；不假设原三元组有任意大参数的共同见证。
 
-父包版另见[父包选择器](../proofs/output/iblp-030-laver-20261014/parent-packet-propagation-selector.reading.zh-CN.md)与[父包有限参数桥](../proofs/output/iblp-030-laver-20261014/parent-packet-quantitative-transfer.reading.zh-CN.md)。它们用直接父行的新 family 保证包传送，不能替代原版 ordinary 扫描而不说明规则已变。
+父包版另见[父包选择器](../../iblp/proofs/output/iblp-030-laver-20261014/parent-packet-propagation-selector.reading.zh-CN.md)与[父包有限参数桥](../../iblp/proofs/output/iblp-030-laver-20261014/parent-packet-quantitative-transfer.reading.zh-CN.md)。它们用直接父行的新 family 保证包传送，不能替代原版 ordinary 扫描而不说明规则已变。
 
 ## 5. 本目录不调用的更强结论
 
 随附历史合成稿中还有借助 I2 和“同一端点全部有限 linedness”证明整个标准域良序的论证。本目录只取它明确证明的局部行边、扫描和 Sat 接口。三个主定理均沿用 ZFC + I3 的有限实际证书，不把那条 I2 全局定理作为隐藏前提。
 
-第三组的因子后继闭合抽取及有限表势函数在其[主文](../03-iblp-modify.zh-CN.md)中重新完整给出。语义闭包证明和整数计数证明是两个独立义务；良序性本身不会自动提供 modify 次数界。
+第三组的因子后继闭合抽取及有限表势函数在其[主文](../../iblp/03-iblp-modify.zh-CN.md)中重新完整给出。语义闭包证明和整数计数证明是两个独立义务；良序性本身不会自动提供 modify 次数界。

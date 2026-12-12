@@ -1,0 +1,7 @@
+module SHA256 b8ffa27818ba6104dbb8fd110581c9898930ebf29e00b2c50065b0bbf7a137a3
+Q29 BELOW R copy defined operations 60 broken relays [('Q', 29, 27, 28)]
+P33 BELOW R copy defined operations 99 broken relays [('Q', 30, 28, 29), ('P', 33, 31, 31, 28, 29), ('Q', 33, 31, 32)]
+Above64 ABOVE R BAD first missing (row, point) (59, 58)
+Above65 ABOVE R BAD first missing (row, point) (5, 4)
+OK {'checked': 308840, 'rows': 13000028, 'stars': 28016710, 'max_height': 969} random paths 20000 seed 20261212
+Transport OK {'blocks': 243826, 'middle': 404150, 'families': 2012630, 'rewired': 9417, 'native': 71122, 'inserted': 494721, 'source_edges': 5406693, 'B': 919770, 'red': 1401057, 'red_low': 110078, 'lost_blue': 13708, 'filled': 54575, 'red_mixed': 75964}

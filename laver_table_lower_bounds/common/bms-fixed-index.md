@@ -50,7 +50,7 @@ $$
 
 A terminating descent at a fixed positive index visits each prefix it needs. Every step retains the prefix obtained by deleting the final column, and the width drops by at most one. Thus every `[0]` used in preparation can be realized by following the fixed-index descent to that prefix. Each successor deletion in the source accounts for at least one successor deletion in the target.
 
-The preparation and copy-boundary arguments are proved in Sections 2–5 of the cover proof. The quantitative version proves the fixed-count and row-for-width inequalities. [Covers of nonstandard matrices](../proofs/output/new-notation-20260918/BMS-nonstandard-row-bound.md) · [Quantitative ancestor covers](../proofs/output/iblp-laver-bms-20261013/ancestor-cover-growth.md)
+The preparation and copy-boundary arguments are proved in Sections 2–5 of the cover proof. The quantitative version proves the fixed-count and row-for-width inequalities. [Covers of nonstandard matrices](../proofs/output/new-notation-20260918/BMS-nonstandard-row-bound.md) · [Quantitative ancestor covers](../../iblp/proofs/output/iblp-laver-bms-20261013/ancestor-cover-growth.md)
 
 ## 3. An exact translation from FGH to Hardy
 
@@ -69,7 +69,7 @@ H_{W(M)}(x)=F_M(x).
 \tag{5}
 $$
 
-At a successor the $x+1$ blocks are evaluated from right to left. The next block receives the actual output of its predecessor, which realizes iteration at a changing input. [Proof of the identity](../proofs/output/iblp-laver-bms-20261013/fixed-index-growth-interface.en.md)
+At a successor the $x+1$ blocks are evaluated from right to left. The next block receives the actual output of its predecessor, which realizes iteration at a changing input. [Proof of the identity](../../iblp/proofs/output/iblp-laver-bms-20261013/fixed-index-growth-interface.en.md)
 
 ## 4. A one-row forest simulates changing indices by a fixed index
 
@@ -102,7 +102,7 @@ K(M,x)\ge e_{H_M(x)}.
 \tag{7}
 $$
 
-The forest proof gives the root template, the two local steps and the exact parent of every copy. The tower $e_y$ used in later feedback comes from this terminal forest calculation. [Forest construction](../proofs/output/iblp-laver-bms-20261013/diagonal-forest-hardy-proof.md)
+The forest proof gives the root template, the two local steps and the exact parent of every copy. The tower $e_y$ used in later feedback comes from this terminal forest calculation. [Forest construction](../../iblp/proofs/output/iblp-laver-bms-20261013/diagonal-forest-hardy-proof.md)
 
 ## 5. Trading rows for width
 
@@ -136,4 +136,4 @@ which proves (1). Standard diagonal matrices cover all the auxiliary expressions
 
 ## 6. Sources for the proof
 
-The proof first constructs the parent-table cover, then bounds the fixed-index count by ancestor coverage, establishes the exact $W$ identity and uses the forest computation. The original summary foregrounds the weaker inequality. Its stronger tower estimate comes from (7). [Original BMS summary](../proofs/output/iblp-laver-bms-20261013/BMS-fixed-index-to-FGH-summary.md) · [Dependency audit](../proofs/output/iblp-030-laver-20261014/FGH-standalone-dependency-audit.md)
+The proof first constructs the parent-table cover, then bounds the fixed-index count by ancestor coverage, establishes the exact $W$ identity and uses the forest computation. The original summary foregrounds the weaker inequality. Its stronger tower estimate comes from (7). [Original BMS summary](../../iblp/proofs/output/iblp-laver-bms-20261013/BMS-fixed-index-to-FGH-summary.md) · [Dependency audit](../../iblp/proofs/output/iblp-030-laver-20261014/FGH-standalone-dependency-audit.md)

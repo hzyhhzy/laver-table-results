@@ -33,7 +33,7 @@ $$
 
 Thus $C[6]$ has 24 rows and $C[7]$ has 28 rows, as expressions of the original system.
 
-To define the input, first introduce the fast BMS operators at finite types. At index zero, $K_M^{(r,u)}$ takes the base object $u$. A successor column iterates the lower-type object $2^x$ times. A limit column uses $M[2^x]$ of the original BM4. The last integer argument is always $x$. At $r=0$ the object is a numerical function. One type higher, iteration acts on the entire lower-type object. For the definitions, quantifiers over arguments, and tail comparison see [Typed comparison](proofs/scratch/iblp030-8h-20261015/hardy-root-typed-bms-bound.en.md) and [Tail locality](proofs/scratch/iblp030-8h-20261015/hardy-root-tail-locality.en.md).
+To define the input, first introduce the fast BMS operators at finite types. At index zero, $K_M^{(r,u)}$ takes the base object $u$. A successor column iterates the lower-type object $2^x$ times. A limit column uses $M[2^x]$ of the original BM4. The last integer argument is always $x$. At $r=0$ the object is a numerical function. One type higher, iteration acts on the entire lower-type object. For the definitions, quantifiers over arguments, and tail comparison see [Typed comparison](../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-typed-bms-bound.en.md) and [Tail locality](../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-tail-locality.en.md).
 
 Put
 
@@ -99,7 +99,7 @@ The exceptional original $[1]$ gives $J(Q)\frown1$. The full-copy identity does 
 
 All descendants stay in this class. The rank from a standard BMS cover, together with ranks for finite concatenation and an increasing index rank for $J$, makes the expansion tree well founded. This justifies the Hardy, FGH and type inductions below.
 
-The four ingredients are [No completion in the safe class](proofs/output/iblp-01-equality-20260923/IBLP-01-no-completion-proof.md), [BMS upper cover of the safe class](proofs/output/iblp-01-equality-20260923/IBLP-01-BMS-upper-bound.md), [First-root substitution identity](proofs/scratch/iblp030-8h-20261015/hardy-root-continuation-interface.en.md) and [Closed syntax and a decreasing tree rank](proofs/scratch/iblp030-8h-20261015/hardy-root-first-root-tower.en.md).
+The four ingredients are [No completion in the safe class](../iblp/proofs/output/iblp-01-equality-20260923/IBLP-01-no-completion-proof.md), [BMS upper cover of the safe class](../iblp/proofs/output/iblp-01-equality-20260923/IBLP-01-BMS-upper-bound.md), [First-root substitution identity](../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-continuation-interface.en.md) and [Closed syntax and a decreasing tree rank](../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-first-root-tower.en.md).
 
 ## 3. Uniform bounds at finite types
 
@@ -168,7 +168,7 @@ Only the last step invokes tail comparison, at the input $M\ge3$ actually produc
 
 ## 5. Realizing the six levels by embeddings
 
-We now relate (13) to $q(5)$. Sections 3–5 of [C7 composition proof](proofs/scratch/iblp030-8h-20261015/hardy-root-C7-q5-single-file.en.md) give the algebra. The endpoint conditions used here are as follows.
+We now relate (13) to $q(5)$. Sections 3–5 of [C7 composition proof](../iblp/proofs/scratch/iblp030-8h-20261015/hardy-root-C7-q5-single-file.en.md) give the algebra. The endpoint conditions used here are as follows.
 
 Take $K=j_{(11)}$ and the following application terms.
 
@@ -210,7 +210,7 @@ Do not equate the ordinary compound with the supremum, nor claim that $A_*(a)<\k
 
 Thus, by simply inputting the actual initial segment into $\mathsf W(\mathsf S)(f_0)$, we obtain an actual $Y$-line whose endpoints are below $\theta_8<\kappa_4$. $\mathsf U,\mathcal Q$ is only used for numerical comparisons and does not need to be inserted into geometric congruences. The common critical count is given as $q(5)>2^Y$, which, when combined with (13), results in (6).
 
-Using known BMS well-orderings and practical replication trees for BMS compilation is necessary; there is no need to forge owner for the virtual endpoints of the oracle. [Natural Relative BMS Lemma, Section 4](proofs/scratch/iblp030-8h-20261015/lift-natural-relative-bms-oracle.en.md)
+Using known BMS well-orderings and practical replication trees for BMS compilation is necessary; there is no need to forge owner for the virtual endpoints of the oracle. [Natural Relative BMS Lemma, Section 4](../iblp/proofs/scratch/iblp030-8h-20261015/lift-natural-relative-bms-oracle.en.md)
 
 ## 6. Hardy to standard successor convention FGH: Naturally sacrifices a layer
 
@@ -229,7 +229,7 @@ $$
 H_{C[7]}(M)=G_{C[6]}^h(M),
 $$
 
-In (15), taking $x=M-1,y=M$ gives (7). In the 2–4 section of [Complete item-by-item proof](proofs/scratch/iblp-I-to-I0-20261016/port-FGH-existing-bound-C6.en.md), this universal lemma is presented. This article provides a rework of its natural applications.
+In (15), taking $x=M-1,y=M$ gives (7). In the 2–4 section of [Complete item-by-item proof](../iblp/proofs/scratch/iblp-I-to-I0-20261016/port-FGH-existing-bound-C6.en.md), this universal lemma is presented. This article provides a rework of its natural applications.
 
 ## The exact meaning of "several layers of BMS exponential tower" is marked as 7..
 

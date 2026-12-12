@@ -1,0 +1,9 @@
+module SHA256 b8ffa27818ba6104dbb8fd110581c9898930ebf29e00b2c50065b0bbf7a137a3
+R (1,0)1(2,1,0)1(3,2,1,0)2(4,3,2)1(5,4,3,2)2(6,5,4)1
+S (1,0)1(2,1,0)1(3,2,1,0)2(4,3,2)1(5,4,3,2)2(6,5,4)1(7,6,2,1,0)3
+seventh row keys [[7, 6, 4], [7, 6, 2], [7, 6, 0]]
+Above65, last controller [4, 5, 31] 3,4 -> 3 5 first hole (5, 4)
+Above64 S < example < 031, first failure of decomposition ('cross reference', 33, 34, [0, 1, 2, 33, 34])
+Above65 S < example < 031, first failure of decomposition ('cross reference', 33, 34, [0, 1, 2, 33, 34])
+OK 1000 random paths, seed 311 {'inputs': 19432, 'max_height': 1079, 'max_depth': 16, 'attachments': 86667, 'nonempty': 30056, 'long_host': 28915, 'ordinary': 990611}
+historical paths and their [2] outputs OK 33 peak 5760 attachment occurrences 1349 deepest 13

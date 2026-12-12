@@ -1,0 +1,19 @@
+U height 65 ops 174 vs U 0 first hole (5, 4) passed deterministic check 0
+V 16 n 16 first failure ('A image barrier', 5, 16, 15)
+V 34 n 23 first failure ('B/J start', 5, 23, 15)
+V 35 n 30 first failure ('A source barrier', 5, 30, 15)
+V 36 n 30 first failure ('red missing', 5, 30, 2, 29)
+V 37 n 30 first failure ('red missing', 5, 30, 4, 29)
+V 38 n 57 first failure ('red missing', 5, 30, 4, 29)
+V 64 n 31 first failure ('red missing', 5, 30, 4, 29)
+V 172 n 31 first failure ('red missing', 5, 30, 4, 29)
+V 173 n 31 first failure ('red missing', 5, 30, 4, 29)
+V 174 n 65 first failure ('gap', 65, 3, 5)
+best_bad_0312_101_20260905.txt height 101 ops 533 vs U 1 first hole (5, 4) passed deterministic check 0
+best_bad_0312_75_20260905.txt height 75 ops 280 vs U 1 first hole (5, 4) passed deterministic check 0
+best_bad_0312_76_20260905.txt height 76 ops 296 vs U 1 first hole (56, 55) passed deterministic check 0
+best_bad_0312_82_20260905.txt height 82 ops 278 vs U 1 first hole (62, 61) passed deterministic check 0
+best_bad_sequence.txt height 64 ops 174 vs U 1 first hole (59, 58) passed deterministic check 0
+campaign_below101_R240_s90532_j29d2_hit.txt height 75 ops 262 vs U 1 first hole (5, 4) passed deterministic check 0
+campaign_below75b_v3_s90542_j29d0_hit.txt height 116 ops 484 vs U 1 first hole (5, 4) passed deterministic check 0
+candidate_bad_analysis.txt height 3715 ops 175 vs U 1 first hole (3711, 3700) passed deterministic check 0

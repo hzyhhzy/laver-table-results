@@ -1,0 +1,34 @@
+guard=0 walk=0
+step=1 op=0 n=4 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=2 op=3 n=7 filter_over=0 scan_over=0 tr=2 max_len=2 links=2 invalid=0 native=0 mark=0
+step=3 op=0 n=6 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=4 op=1 n=6 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=1 mark=0
+step=5 op=2 n=11 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=1 mark=0
+step=6 op=0 n=10 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=7 op=0 n=9 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=8 op=1 n=9 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=9 op=3 n=10 filter_over=0 scan_over=0 tr=5 max_len=2 links=5 invalid=0 native=0 mark=0
+step=10 op=2 n=20 filter_over=0 scan_over=0 tr=9 max_len=2 links=9 invalid=0 native=2 mark=3
+step=11 op=0 n=19 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=12 op=0 n=18 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=13 op=0 n=17 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=14 op=0 n=16 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=15 op=0 n=15 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=16 op=0 n=14 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=17 op=0 n=13 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=18 op=0 n=12 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=19 op=0 n=11 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=20 op=200000 n=800006 filter_over=0 scan_over=0 tr=1799991 max_len=200001 links=120000599994 invalid=0 native=0 mark=0
+step=21 op=0 n=800005 filter_over=0 scan_over=0 tr=0 max_len=0 links=0 invalid=0 native=0 mark=0
+step=22 op=2 n=1800007 filter_over=0 scan_over=0 tr=1599999 max_len=200001 links=120000800000 invalid=0 native=200001 mark=599999
+compare=-1 first_missing=-1 row=-1
+last=(1800007,*1800006,*1800005,*1800004,1800003,800007,800005,800004,800003,800002,800001)6
+seconds=1.12637
+
+C++ direct from I, byte comparison with decompressed closed formula: OK
+C++ guard raised by one and guard removed, byte comparison: OK
+original 97915687 577dd8681ec5a1b985a1e4c9ff8c0114c5fe04897b5796ea98de6472bb70eba9 rows 1800007
+unbounded 97915721 e061ae9165b9149f230db8791ed4c4a920fbec1c8fd63714d7fb3e772f836711 rows 1800007
+common full rows 1800005
+guarded (1800006,1800004,1800003,800005,800004,800002,800001)4(1800007,*1800006,1800004,1800003,800007,800005,800004,800002,800001)5
+unbounded (1800006,*1800005,*1800004,1800003,800005,800004,800003,800002,800001)5(1800007,*1800006,*1800005,*1800004,1800003,800007,800005,800004,800003,800002,800001)6

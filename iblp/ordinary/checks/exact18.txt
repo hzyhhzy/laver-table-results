@@ -1,0 +1,31 @@
+worker 2 nodes 381592183816 split 652869 elapsed 7129.87
+worker 1 nodes 401632307050 split 652869 elapsed 7430.89
+worker 3 nodes 403781269803 split 652869 elapsed 7498.99
+worker 0 nodes 415929751605 split 652869 elapsed 7677.22
+H=18 workers=4 minRoot=0 split=10 audit=0 total=1602935512274 terminal=224270172544 depth=89 mark=303552 native=8469731375 elapsed=7677.2205
+start=6 total=908585907440
+start=5 total=504478524524
+start=4 total=188807143381
+start=3 total=1056515782
+start=2 total=7421145
+start=1 total=1
+start=0 total=1
+h=0 total=1
+h=1 total=1
+h=2 total=3
+h=3 total=9
+h=4 total=33
+h=5 total=128
+h=6 total=564
+h=7 total=2653
+h=8 total=13486
+h=9 total=72541
+h=10 total=410006
+h=11 total=2414484
+h=12 total=14737486
+h=13 total=92852172
+h=14 total=602180665
+h=15 total=4012047237
+h=16 total=27423289570
+h=17 total=192122151505
+h=18 total=1378665339730

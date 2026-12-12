@@ -42,7 +42,7 @@ The main papers replace the old arbitrarily prescribed large input with the inte
 |---|---|---|
 | Finite-type BMS towers, realized by BLP operations | $q(5)>2^Y>Y\ge H_{C[7]}(M)$ and $q(5)>F_{C[6]}(M-1)+1$ | $M=\mathcal Q(1)$ from six actual typed operators; [paper](01-blp-tower.md) |
 | Dynamic BMS feedback | $q(5)>F_{\Lambda+\omega+1}(K(g(g(z))))$ | Direct Qi-line input, finite-FGH input, and a stronger auxiliary-recursion input; [paper](02-bms-feedback.md) |
-| Mark-preserving short modify/cut from an original IBLP initial value | $\delta(S_*)<q(5)$ and $\mu(S_*)\le\tau(S_*)<2^{q(5)}$ | $S_*=R[2^L][2^{2^L-1}]$, $L=C_{\rm line}$; [paper](03-iblp-modify.md) |
+| Mark-preserving short modify/cut from an original IBLP initial value | $\delta(S_*)<q(5)$ and $\mu(S_*)\le\tau(S_*)<2^{q(5)}$ | $S_*=R[2^L][2^{2^L-1}]$, $L=C_{\rm line}$; [paper](../iblp/03-iblp-modify.md) |
 
 Here $\Lambda=\lim(\mathrm{BMS})$, $g=F_\Lambda$, $K=F_{\Lambda+\omega}$, $R=I[0][3][0]$, and $C=R[0][1]^8$. The last exponent means eight consecutive original operations.
 

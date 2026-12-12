@@ -57,7 +57,7 @@ L(a,b,d;m2^n).
 \tag{3}
 $$
 
-原来的前 $m$ 段可以逐字保留。其具体证明在[预算代数](../proofs/scratch/iblp-I-to-I0-20261016/local-budget-algebra.txt)第三节。
+原来的前 $m$ 段可以逐字保留。其具体证明在[预算代数](../../iblp/proofs/scratch/iblp-I-to-I0-20261016/local-budget-algebra.txt)第三节。
 
 临界计数接口为
 
@@ -124,7 +124,7 @@ $$
 
 ## 5. 两种 mark guard
 
-原版 `iblp.py` 的完整展开及特殊 `[1]` 固定为[随附代码](../code/iblp_original.py)；版本哈希见[来源清单](../SOURCE_MANIFEST.json)。这里称其混合 mark 筛选为 **legacy guard**。
+原版 `iblp.py` 的完整展开及特殊 `[1]` 固定为[随附代码](../../iblp/code/iblp_original.py)；版本哈希见[来源清单](../SOURCE_MANIFEST.json)。这里称其混合 mark 筛选为 **legacy guard**。
 
 论文的 **paper guard** 会检查混合词的下一来源，和 legacy guard 有一个位置的差异。第三组的初值是原版完整展开产生的准确式子；之后计数的是 paper-guard 短 $M_\star$ 加完整冻结扫描及 cut。两次入口展开中两种 guard 的一致性另有证明，不能外推至全部后续轨道。
 
