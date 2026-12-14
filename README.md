@@ -31,7 +31,7 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
   - $BB(15,3)>q(5)>F_C(6)$
   - $BB(10,4)>q(5)>F_C(6)$
 
-- See the [IBLP research guide](iblp/README.md).
+- **IBLP at $D=I[0][3][0]$.** Lean proves that the standard patterns through $D$ form a well-order without assuming large cardinals. A separate paper identifies the order type strictly below $D$ with the proof-theoretic ordinal of $Z_3$. [Paper and Lean proofs](iblp/030/README.md) · [IBLP research guide](iblp/README.md)
 
 ## At what order does the first row reach period 32?
 

@@ -2,9 +2,9 @@
 
 [Back to Laver Table Results](../README.md) · [Original implementation](code/iblp_original.py) · [Verification](#verification)
 
-**A paper proof identifies a 65-row pattern as the first bad standard pattern.** For cubic, quartic and exponential row growth, we know the first branches that contain examples. The least witness within each branch remains open.
+**Lean proves that the standard patterns through $I[0][3][0]$ form a well-order without any large-cardinal hypothesis.** A [separate paper](030/paper/IBLP-030-Z3-equality.zh-CN.pdf) identifies the order type of the strict initial segment with the proof-theoretic ordinal of third-order arithmetic $Z_3$. The equality has not been formalized. [Proof guide and Lean verification](030/README.md)
 
-The links below lead to the detailed proofs in Chinese, the actual patterns and executable checks. The unbounded arguments have not been formalized. The Lean results elsewhere in the repository cover separate Laver table bounds.
+Two further questions concern the first bad pattern and the growth of the number of rows. A paper proof identifies a 65-row pattern as the first bad standard pattern. For cubic, quartic and exponential growth, we know the first branches containing examples. The least witness within each branch remains open. The minimality and growth arguments have finite checks but no full formalization.
 
 ## Conventions
 

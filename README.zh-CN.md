@@ -31,7 +31,7 @@
   - $BB(15,3)>q(5)>F_C(6)$
   - $BB(10,4)>q(5)>F_C(6)$
 
-- IBLP 相关的研究见 [IBLP 目录](iblp/README.zh-CN.md)。
+- **IBLP 的 $D=I[0][3][0]$ 初段。** Lean 已证明不超过 $D$ 的标准图案构成良序，无需大基数公理。另有纸面证明给出严格低于 $D$ 的序型等于 $Z_3$ 的证明论序数。[论文与 Lean 证明](iblp/030/README.zh-CN.md) · [IBLP 目录](iblp/README.zh-CN.md)
 
 ## 首行周期达到 32 需要多高的阶数？
 

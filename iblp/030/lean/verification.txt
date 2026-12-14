@@ -1,0 +1,83 @@
+IBLP030.lean 15363 lines
+SHA256 28b8869f9dbaaa5b11a345910c929b152cf422ac64396d96023313d407ccc146
+Imports ['Std']
+Successor.lean 59 lines
+SHA256 d37859f083c495b03eefccb4489d39bb311e7dc0b40ee77f18f4c9809209d96c
+Imports ['IBLP030']
+
+> lean.exe --version
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+> lean.exe -j1 -M4096 -DwarningAsError=true -o IBLP030.olean IBLP030.lean
+IBLP.WF030.iblp030 :
+  WellFounded
+    fun
+      (x y :
+        { X : IBLP.Diagram //
+          IBLP.WF030.Standard X ∧ IBLP.WF030.toShort X ≤ IBLP.WF030.toShort (IBLP.WF030.fromLimit 0 [3, 0]) }) =>
+    IBLP.WF030.toShort x.val < IBLP.WF030.toShort y.val
+IBLP.WF030.iblp030_strict :
+  WellFounded
+    fun
+      (x y :
+        { X : IBLP.Diagram //
+          IBLP.WF030.Standard X ∧ IBLP.WF030.toShort X < IBLP.WF030.toShort (IBLP.WF030.fromLimit 0 [3, 0]) }) =>
+    IBLP.WF030.toShort x.val < IBLP.WF030.toShort y.val
+IBLP.WF030.initial030 (X : IBLP.Diagram) : IBLP.WF030.Standard X ∧ IBLP.keys X ≤ IBLP.keys IBLP.D ↔ IBLP.Path IBLP.D X
+IBLP.WF030.leastStandard030 (P : IBLP.Diagram → Prop)
+  (h : ∃ X, IBLP.WF030.Standard X ∧ IBLP.WF030.toShort X ≤ IBLP.WF030.toShort IBLP.D ∧ P X) :
+  ∃ X,
+    IBLP.WF030.Standard X ∧
+      IBLP.WF030.toShort X ≤ IBLP.WF030.toShort IBLP.D ∧
+        P X ∧
+          ∀ (Y : IBLP.Diagram),
+            IBLP.WF030.Standard Y →
+              IBLP.WF030.toShort Y ≤ IBLP.WF030.toShort IBLP.D →
+                P Y → X = Y ∨ IBLP.WF030.toShort X < IBLP.WF030.toShort Y
+IBLP.WF030.noInfiniteDescending030 :
+  ¬∃ f,
+      (∀ (n : Nat), IBLP.WF030.Standard (f n)) ∧
+        IBLP.WF030.toShort (f 0) ≤ IBLP.WF030.toShort IBLP.D ∧
+          ∀ (n : Nat), IBLP.WF030.toShort (f (n + 1)) < IBLP.WF030.toShort (f n)
+IBLP.WF030.finiteTermination030 (f : Nat → Nat) :
+  ∃ n, IBLP.WF030.run IBLP.op (IBLP.WF030.fromLimit 0 [3, 0]) (List.map f (List.range n)) = []
+'IBLP.WF030.at030' depends on axioms: [propext, Quot.sound]
+'IBLP.WF030.sound030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.acc030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.wf030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.admissible030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.starTrace030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.noFallback030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.reachable030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.order030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.initial030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.initialFS030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.fallbackInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.initialWellOrder030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.strictlyBelow030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.wellOrderWords030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.fs030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.variants030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.iblp030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.iblp030_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.leastStandard030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.noInfiniteDescending030' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IBLP.WF030.finiteTermination030' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom checks passed 22
+
+> lean.exe -j1 -M4096 -DwarningAsError=true -o Successor.olean Successor.lean
+IBLP.WF030.successor030 :
+  IBLP.WF030.StrictWO IBLP.WF030.OpenLt ∧
+    IBLP.WF030.StrictWO IBLP.WF030.InitialLt ∧
+      Function.Injective IBLP.WF030.include030 ∧
+        (∀ (x y : IBLP.WF030.Open030),
+            IBLP.WF030.OpenLt x y ↔ IBLP.WF030.InitialLt (IBLP.WF030.include030 x) (IBLP.WF030.include030 y)) ∧
+          (∀ (x : IBLP.WF030.Open030), IBLP.WF030.InitialLt (IBLP.WF030.include030 x) IBLP.WF030.endpoint030) ∧
+            (∀ (y : IBLP.WF030.Initial030), y = IBLP.WF030.endpoint030 ∨ ∃ x, IBLP.WF030.include030 x = y) ∧
+              ¬∃ g, ∀ (x y : IBLP.WF030.Initial030), IBLP.WF030.InitialLt x y → IBLP.WF030.OpenLt (g x) (g y)
+'IBLP.WF030.successor030' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom checks passed 1
+
+> leanchecker.exe --fresh --verbose Successor
+replaying Successor with --fresh
+Fresh kernel replay passed.
