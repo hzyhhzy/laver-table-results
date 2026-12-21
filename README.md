@@ -4,6 +4,8 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 ## Results at a glance
 
+- **A 3-huge cardinal suffices for $q(5)$ to exist.** Some finite Laver table has first-row period exactly 32. [Proof and Lean formalization](three-huge/README.md)
+
 - **Lower bounds in Laver tables**
 
   - If $q(5)$ exists, then **$q(5)>F_{\lim(\mathrm{BMS})+\omega+1}(3)$**. [Finite-table proof in Lean](q5/README.md)
@@ -42,6 +44,8 @@ $$
 $$
 
 **Lean-checked, without I3.** Here $q(5)$ is the first order at which the first row of an ordinary binary Laver table reaches period 32. The table of order $m$ has $2^m$ elements. The function $F$ denotes the FGH (fast-growing hierarchy), and $\lim(\mathrm{BMS})$ is the limit of BMS (Bashicu matrix system). We chose this very weak bound for ease of formalization. Stronger bounds proved under I3 appear below. [Final theorem](laver_table_lower_bounds/lean/LaverLowerBounds/OriginalBMSBound.lean) · [Conventions and verification](laver_table_lower_bounds/lean/README.md)
+
+**Existence of $q(5)$.** A single 3-huge cardinal suffices. A normal fine measure gives four successive moves of a critical point. They force $A_m(1,16)\ne 0$ in some ordinary finite table. Since the first-row period can only stay the same or double, it first crosses 16 at exactly 32. [Argument](three-huge/proof.md) · [Measure hypothesis](three-huge/lean/ThreeHuge/Standard.lean) · [Lean theorem](three-huge/lean/ThreeHuge.lean)
 
 ## Zermelo set theory cannot prove that first-row periods are unbounded
 

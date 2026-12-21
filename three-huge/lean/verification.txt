@@ -1,0 +1,25 @@
+ThreeHuge | 2026-12-21 (UTC)
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6), Windows x86-64
+Mathlib eba3d887fc52c98627f4b81507c0efc3096e91b9
+
+Checked the source dependency closure one module at a time, starting with
+an empty output directory for the proof and the two finite-table imports.
+Prebuilt Mathlib and its dependencies were supplied on the Lean path.
+Lake's project configuration was read with local dependency overrides.
+The two finite-table sources were checked against the sibling project.
+
+28 ThreeHuge modules + LaverLowerBounds.FiniteTable and .FinitePeriods
+lean -j1 -M 1850 -s 16384 -DautoImplicit=false -DElab.async=false
+     -DmaxRecDepth=16000 -DmaxHeartbeats=1000000 -R <root> -o <olean> <source>
+All 30 modules passed.
+
+'ThreeHuge.q5_of_H3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHuge.three_huge_q5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeHuge.three_huge_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+leanchecker --fresh -v ThreeHuge
+replaying ThreeHuge with --fresh
+Exit code 0
+
+The last check replays the full import closure in a fresh environment of
+the same Lean kernel. H3 is a premise of the theorems.

@@ -1,0 +1,22 @@
+name = "ThreeHuge"
+version = "0.1.0"
+defaultTargets = ["ThreeHuge"]
+moreLeanArgs = ["-s", "16384"]
+
+[leanOptions]
+autoImplicit = false
+"Elab.async" = false
+maxRecDepth = 16000
+maxHeartbeats = 1000000
+
+[[require]]
+name = "LaverLowerBounds"
+path = "../../laver_table_lower_bounds/lean"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "eba3d887fc52c98627f4b81507c0efc3096e91b9"
+
+[[lean_lib]]
+name = "ThreeHuge"

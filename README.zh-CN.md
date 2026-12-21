@@ -4,6 +4,8 @@
 
 ## 主要结果
 
+- **一个 3-huge 基数足以推出 $q(5)$ 存在。** 某张有限 Laver 表的首行最小正周期恰好是 32。[证明与 Lean 形式化](three-huge/README.zh-CN.md)
+
 - **Laver 表的下界**
 
   - 只要 $q(5)$ 存在，就有 **$q(5)>F_{\lim(\mathrm{BMS})+\omega+1}(3)$**。[有限表证明（Lean）](q5/README.zh-CN.md)
@@ -42,6 +44,8 @@ $$
 $$
 
 **无需 I3，已经 Lean 核验。** $q(5)$ 是普通二元 Laver 表的首行周期第一次达到 32 的阶数，第 $m$ 阶表有 $2^m$ 个元素。$F$ 是 FGH（fast-growing hierarchy，快速增长层级），$\lim(\mathrm{BMS})$ 是 BMS（Bashicu matrix system）的极限。为便于形式化，这里只取了一个极弱的下界。在 I3 下已经证明的更大下界见下文。[有限表陈述与证明导读](q5/README.zh-CN.md) · [Lean 定理](laver_table_lower_bounds/lean/LaverLowerBounds/OriginalBMSBound.lean)
+
+**$q(5)$ 的存在性。** 只需一个 3-huge 基数。从正规细超滤子构造出能连续移动临界点四次的作用，由此推出某张普通有限表满足 $A_m(1,16)\ne 0$。首行周期每次只能保持或翻倍，所以第一次超过 16 时恰好等于 32。[证明](three-huge/proof.zh-CN.md) · [测度假设](three-huge/lean/ThreeHuge/Standard.lean) · [Lean 定理](three-huge/lean/ThreeHuge.lean)
 
 ## Zermelo 集合论不能证明 Laver 表的首行周期无界
 
