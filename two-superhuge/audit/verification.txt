@@ -1,0 +1,45 @@
+Lean source check, Windows x86_64
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib eba3d887fc52c98627f4b81507c0efc3096e91b9
+Local modules in Combined: 595
+Successful Lean logs: 595
+Printed axiom reports: 187
+Lint warnings: 20
+Errors: 0
+Project modules with unverified dependencies: 0
+
+Verified transitive source digests for 595 modules.
+Checked 605 SHA-256 digests (LF-normalized text).
+Combined imports the full 595-module project.
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Local modules 595 | declarations 64374 | theorem declarations 46026 | local axioms 0
+Finite-table lower bound | verified 8 inclusions and 5 exclusions
+Finite-table lower bound | roots 1 | dependencies including roots 56324 | theorems 42279 | axioms #[propext, Classical.choice, Quot.sound]
+Semantic identification | verified 6 inclusions and 2 exclusions
+Semantic identification | roots 1 | dependencies including roots 7766 | theorems 4354 | axioms #[propext, Classical.choice, Quot.sound]
+Combined result | verified 4 inclusions and 1 exclusions
+Combined result | roots 1 | dependencies including roots 61062 | theorems 45520 | axioms #[propext, Classical.choice, Quot.sound]
+Entry points | roots 43 | dependencies including roots 61595 | theorems 45985 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 46026 | dependencies including roots 68446 | theorems 51294 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.
+
+Full kernel replay:
+Installed 595 pending 0 for ['Combined']
+Successful 595 of 595 elapsed 0.5 errors [] waiting 0
+Start leanchecker --fresh -v Combined
+Elapsed 181s  CPU 180s  peak RSS 2564.2 MiB
+Elapsed 361s  CPU 358s  peak RSS 2990.1 MiB
+Elapsed 540s  CPU 538s  peak RSS 2990.1 MiB
+Elapsed 720s  CPU 717s  peak RSS 4613.3 MiB
+Elapsed 900s  CPU 896s  peak RSS 4680.6 MiB
+Elapsed 1081s  CPU 1076s  peak RSS 4680.6 MiB
+Elapsed 1261s  CPU 1255s  peak RSS 4680.6 MiB
+Elapsed 1440s  CPU 1434s  peak RSS 4680.6 MiB
+Elapsed 1620s  CPU 1614s  peak RSS 4810.4 MiB
+Elapsed 1800s  CPU 1793s  peak RSS 4874.6 MiB
+Elapsed 1981s  CPU 1973s  peak RSS 4932.3 MiB
+Elapsed 2161s  CPU 2152s  peak RSS 4948.5 MiB
+Elapsed 2341s  CPU 2332s  peak RSS 4960.7 MiB
+Elapsed 2520s  CPU 2511s  peak RSS 5105.4 MiB
+replaying Combined with --fresh
+independent kernel replay Combined exit 0 peak MB 5302.2 elapsed 2618.5

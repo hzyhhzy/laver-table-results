@@ -1,0 +1,174 @@
+name = "LaverSuperTwo"
+version = "0.1.0"
+defaultTargets = ["Combined"]
+moreLeanArgs = ["-s", "16384"]
+
+[leanOptions]
+autoImplicit = false
+"Elab.async" = false
+maxRecDepth = 16000
+maxHeartbeats = 1300000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "eba3d887fc52c98627f4b81507c0efc3096e91b9"
+
+[[lean_lib]]
+name = "Q5Bounds"
+
+[[lean_lib]]
+name = "Two"
+
+[[lean_lib]]
+name = "Hub"
+
+[[lean_lib]]
+name = "LaverLowerBounds"
+
+[[lean_lib]]
+name = "ThreeHuge"
+
+[[lean_lib]]
+name = "MeasurePresentation"
+
+[[lean_lib]]
+name = "AxiomReading"
+
+[[lean_lib]]
+name = "CertSyntax"
+
+[[lean_lib]]
+name = "CertFinite"
+
+[[lean_lib]]
+name = "CertCheck"
+
+[[lean_lib]]
+name = "CertCases"
+
+[[lean_lib]]
+name = "CertPrices"
+
+[[lean_lib]]
+name = "CertCosts"
+
+[[lean_lib]]
+name = "CertObstruction"
+
+[[lean_lib]]
+name = "CertResults"
+
+[[lean_lib]]
+name = "StandardNumbers"
+
+[[lean_lib]]
+name = "StandardOps"
+
+[[lean_lib]]
+name = "StandardGraph"
+
+[[lean_lib]]
+name = "StandardTranslation"
+
+[[lean_lib]]
+name = "StandardCodes"
+
+[[lean_lib]]
+name = "StandardCardinals"
+
+[[lean_lib]]
+name = "StandardSeed"
+
+[[lean_lib]]
+name = "StandardUltra"
+
+[[lean_lib]]
+name = "StandardMeasure"
+
+[[lean_lib]]
+name = "CertShared"
+
+[[lean_lib]]
+name = "StandardLogic"
+
+[[lean_lib]]
+name = "StandardCore"
+
+[[lean_lib]]
+name = "StandardSchemes"
+
+[[lean_lib]]
+name = "StandardProjection"
+
+[[lean_lib]]
+name = "CertSound"
+
+[[lean_lib]]
+name = "CertGrowth"
+
+[[lean_lib]]
+name = "CertEndpoints"
+
+[[lean_lib]]
+name = "CertMaxima"
+
+[[lean_lib]]
+name = "CertMembership"
+
+[[lean_lib]]
+name = "CertMembershipCost"
+
+[[lean_lib]]
+name = "CertMembershipTheory"
+
+[[lean_lib]]
+name = "CertMembershipLines"
+
+[[lean_lib]]
+name = "CertMembershipResult"
+
+[[lean_lib]]
+name = "CertMembershipSemantics"
+
+[[lean_lib]]
+name = "CombinedBase"
+
+[[lean_lib]]
+name = "SuperData"
+
+[[lean_lib]]
+name = "SuperDuo"
+
+[[lean_lib]]
+name = "SuperLocal"
+
+[[lean_lib]]
+name = "SuperRank"
+
+[[lean_lib]]
+name = "SuperReading"
+
+[[lean_lib]]
+name = "SuperReflect"
+
+[[lean_lib]]
+name = "SuperTransfer"
+
+[[lean_lib]]
+name = "SuperTwo"
+
+[[lean_lib]]
+name = "SuperView"
+
+[[lean_lib]]
+name = "SuperWindow"
+
+[[lean_lib]]
+name = "CertNatural"
+
+[[lean_lib]]
+name = "SuperConclusion"
+
+[[lean_lib]]
+name = "Combined"

@@ -1,0 +1,20 @@
+CertNatural.lean:133:9: warning: exponent 2046 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Hub/CodeInitialExclusionPathMember.lean:704:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Hub/CodeInitialExclusionPathMember.lean:704:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Hub/CodeJointLowCut.lean:1496:13: warning: This simp argument is unused:
+Hub/CodeSiteNumericBinderRows.lean:1070:5: warning: Variable name `nj` is not explicitly referenced.
+Hub/CodeSiteNumericBinderRows.lean:1070:46: warning: Variable name `ns` is not explicitly referenced.
+Hub/CodeSitePowerCommonRead.lean:847:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Hub/CodeSitePowerCommonRead.lean:847:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Hub/CodeSiteWalkSupport.lean:75:5: warning: Variable name `scope` is not explicitly referenced.
+Hub/CodeSiteWalkSupport.lean:358:38: warning: Variable name `ready` is not explicitly referenced.
+Q5Bounds/Q5/Lower/Frontend/CodeTermArithmetic.lean:98:13: warning: This simp argument is unused:
+Q5Bounds/Q5/Lower/Frontend/CodeTermArithmetic.lean:104:13: warning: This simp argument is unused:
+Q5Bounds/Q5/Lower/Frontend/CodeTermArithmetic.lean:109:13: warning: This simp argument is unused:
+Q5Bounds/Q5/Lower/Frontend/CodeTermMulRules.lean:74:13: warning: This simp argument is unused:
+Q5Bounds/Q5/Lower/Frontend/CodeTermMulRules.lean:75:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Q5Bounds/Q5/Lower/Frontend/CodeTermMulRules.lean:82:13: warning: This simp argument is unused:
+Q5Bounds/Q5/Lower/Frontend/CodeTermMulRules.lean:83:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Q5Bounds/Q5/Lower/Frontend/CodeTermMulRules.lean:88:13: warning: This simp argument is unused:
+Q5Bounds/Q5/Lower/Frontend/CodeTermMulRules.lean:89:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+SuperConclusion.lean:57:4: warning: exponent 2046 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold

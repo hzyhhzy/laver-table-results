@@ -6,7 +6,7 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 - **A 3-huge cardinal suffices for $q(5)$ to exist.** Some finite Laver table has first-row period exactly 32. [Proof and Lean formalization](three-huge/README.md)
 
-- **If $q(5)$ exists, even ZFC plus a 2-huge cardinal has no short proof of its existence.** Every proof in the specified calculus costs more than $f_{\varepsilon_0}(2^{2046})$. [Witness bound and Lean proof](two-huge/README.md)
+- **If $q(5)$ exists, even ZFC plus a proper class of super-2-huge cardinals has no short proof of its existence.** Every proof in the specified calculus costs more than $f_{\varepsilon_0}(2^{2046})$. [Witness bound and Lean proof](two-superhuge/README.md)
 
 - **Lower bounds in Laver tables**
 
@@ -40,13 +40,14 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 Write $q_a(k)$ for the first order at which row $a$ of a classical binary Laver table has period $2^k$. The table of order $d$ has $2^d$ elements, and $q(5)=q_1(5)$.
 
-**The 2-huge lower bound.** Let $T$ be ZFC plus the existence of one 2-huge cardinal. For each arithmetic sentence $\exists n\,\delta(n)$ with bounded $\delta$ and a $T$-proof of cost at most $L$, take its least witness. Write $W_T(L)$ for the maximum of these witnesses. If $q(5)$ exists, then
+**The super-2-huge lower bound.** Let $T$ be ZFC plus a proper class of super-2-huge cardinals. For each arithmetic sentence $\exists n\,\delta(n)$ with bounded $\delta$ and a $T$-proof of cost at most $L$, take its least witness. Write $W_T(L)$ for the maximum of these witnesses and zero. If $q(5)$ exists, then
 
 $$
-\boxed{W_T(d_4)<d_{64}-1<d_{64}<q_{13}(17)<q_{11}(5)<q(5).}
+\max\{W_T(d_4),W_T(f_{\varepsilon_0}(2^{2046}))\}
+<d_{64}-1<d_{64}<q_{13}(17)<q_{11}(5)<q(5).
 $$
 
-Both $d_4$ and $d_{64}$ come from the same row. Put $B_d=((13\ast_d14)\ast_d12)\ast_d7$ and let $d_j$ be the first order $d$ with $B_d\ast_d j\ne0$. Any $T$-proof of the encoded period-32 assertion must cost more than **both** $d_4$ and $f_{\varepsilon_0}(2^{2046})$. Lean verifies this for proof trees and for proofs with reusable lines. [Definitions](two-huge/README.md) · [Proof](two-huge/PROOF.md) · [Lean theorems](two-huge/lean/CertNatural.lean) · [Verification](two-huge/VERIFICATION.md)
+Both $d_4$ and $d_{64}$ come from the same row. Put $B_d=((13\ast_d14)\ast_d12)\ast_d7$ and let $d_j$ be the first order $d$ with $B_d\ast_d j\ne0$. Any $T$-proof of the encoded period-32 assertion must cost more than **both** $d_4$ and $f_{\varepsilon_0}(2^{2046})$. Lean verifies this for proof trees and for proofs with reusable lines. [Definitions](two-superhuge/README.md) · [Proof](two-superhuge/PROOF.md) · [Lean theorems](two-superhuge/lean/SuperConclusion.lean) · [Verification](two-superhuge/VERIFICATION.md) · [Earlier result for one 2-huge cardinal](two-huge/README.md)
 
 **Existence of $q(5)$.** A single 3-huge cardinal suffices. A normal fine measure gives four successive moves of a critical point. They force $A_m(1,16)\ne 0$ in some ordinary finite table. Since the first-row period can only stay the same or double, it first crosses 16 at exactly 32. [Argument](three-huge/proof.md) · [Measure hypothesis](three-huge/lean/ThreeHuge/Standard.lean) · [Lean theorem](three-huge/lean/ThreeHuge.lean)
 

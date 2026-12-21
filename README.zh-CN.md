@@ -6,7 +6,7 @@
 
 - **一个 3-huge 基数足以推出 $q(5)$ 存在。** 某张有限 Laver 表的首行最小正周期恰好是 32。[证明与 Lean 形式化](three-huge/README.zh-CN.md)
 
-- **若 $q(5)$ 存在，即使给 ZFC 加上一个 2-huge 基数，也无法用短证明推出它存在。** 在指定演算中，每份证明的成本都超过 $f_{\varepsilon_0}(2^{2046})$。[见证下界与 Lean 证明](two-huge/README.zh-CN.md)
+- **若 $q(5)$ 存在，即使给 ZFC 加上真类多个 2-superhuge 基数，也无法用短证明推出它存在。** 在指定演算中，每份证明的成本都超过 $f_{\varepsilon_0}(2^{2046})$。[见证下界与 Lean 证明](two-superhuge/README.zh-CN.md)
 
 - **Laver 表的下界**
 
@@ -40,13 +40,14 @@
 
 记 $q_a(k)$ 为普通二元 Laver 表中第 $a$ 行的周期首次达到 $2^k$ 的阶数。第 $d$ 阶表有 $2^d$ 个元素，$q(5)=q_1(5)$。
 
-**2-huge 下界。** 令 $T$ 为 ZFC 加上存在一个 2-huge 基数。考虑有界算术公式 $\delta$ 构成的句子 $\exists n\,\delta(n)$。对每条有成本不超过 $L$ 的 $T$ 证明的句子取最小见证，再取这些见证的最大值，记为 $W_T(L)$。若 $q(5)$ 存在，则
+**2-superhuge 下界。** 令 $T$ 为 ZFC 加上存在真类多个 2-superhuge 基数。考虑有界算术公式 $\delta$ 构成的句子 $\exists n\,\delta(n)$。对每条有成本不超过 $L$ 的 $T$ 证明的句子取最小见证，再取这些见证与零的最大值，记为 $W_T(L)$。若 $q(5)$ 存在，则
 
 $$
-\boxed{W_T(d_4)<d_{64}-1<d_{64}<q_{13}(17)<q_{11}(5)<q(5).}
+\max\{W_T(d_4),W_T(f_{\varepsilon_0}(2^{2046}))\}
+<d_{64}-1<d_{64}<q_{13}(17)<q_{11}(5)<q(5).
 $$
 
-$d_4$ 和 $d_{64}$ 都取自同一行。令 $B_d=((13\ast_d14)\ast_d12)\ast_d7$，记 $d_j$ 为 $B_d\ast_d j\ne0$ 首次成立的阶数。在指定演算中，首行周期达到 32 这一编码命题的每份 $T$ 证明，成本都必须**同时超过** $d_4$ 和 $f_{\varepsilon_0}(2^{2046})$。Lean 已核验树形证明和允许复用旧行的逐行证明。[定义](two-huge/README.zh-CN.md) · [证明](two-huge/PROOF.zh-CN.md) · [Lean 定理](two-huge/lean/CertNatural.lean) · [核验记录](two-huge/VERIFICATION.md)
+$d_4$ 和 $d_{64}$ 都取自同一行。令 $B_d=((13\ast_d14)\ast_d12)\ast_d7$，记 $d_j$ 为 $B_d\ast_d j\ne0$ 首次成立的阶数。在指定演算中，首行周期达到 32 这一编码命题的每份 $T$ 证明，成本都必须**同时超过** $d_4$ 和 $f_{\varepsilon_0}(2^{2046})$。Lean 已核验树形证明和允许复用旧行的逐行证明。[定义](two-superhuge/README.zh-CN.md) · [证明](two-superhuge/PROOF.zh-CN.md) · [Lean 定理](two-superhuge/lean/SuperConclusion.lean) · [核验记录](two-superhuge/VERIFICATION.md) · [单个 2-huge 基数的旧版结果](two-huge/README.zh-CN.md)
 
 **$q(5)$ 的存在性。** 只需一个 3-huge 基数。从正规细超滤子构造出能连续移动临界点四次的作用，由此推出某张普通有限表满足 $A_m(1,16)\ne 0$。首行周期每次只能保持或翻倍，所以第一次超过 16 时恰好等于 32。[证明](three-huge/proof.zh-CN.md) · [测度假设](three-huge/lean/ThreeHuge/Standard.lean) · [Lean 定理](three-huge/lean/ThreeHuge.lean)
 

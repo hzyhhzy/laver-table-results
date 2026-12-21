@@ -1,0 +1,5 @@
+Installed 67 pending 0 for ['SuperTwo']
+Successful 67 of 67 elapsed 0.1 errors [] waiting 0
+Start leanchecker --fresh -v SuperTwo
+replaying SuperTwo with --fresh
+independent kernel replay SuperTwo exit 0 peak MB 1503.7 elapsed 160.7

@@ -1,0 +1,14 @@
+Verified transitive source digests for 595 modules.
+Checked 605 SHA-256 digests (LF-normalized text).
+Combined imports the full 595-module project.
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Local modules 595 | declarations 64374 | theorem declarations 46026 | local axioms 0
+Finite-table lower bound | verified 8 inclusions and 5 exclusions
+Finite-table lower bound | roots 1 | dependencies including roots 56324 | theorems 42279 | axioms #[propext, Classical.choice, Quot.sound]
+Semantic identification | verified 6 inclusions and 2 exclusions
+Semantic identification | roots 1 | dependencies including roots 7766 | theorems 4354 | axioms #[propext, Classical.choice, Quot.sound]
+Combined result | verified 4 inclusions and 1 exclusions
+Combined result | roots 1 | dependencies including roots 61062 | theorems 45520 | axioms #[propext, Classical.choice, Quot.sound]
+Entry points | roots 43 | dependencies including roots 61595 | theorems 45985 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 46026 | dependencies including roots 68446 | theorems 51294 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.
