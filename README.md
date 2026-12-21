@@ -6,9 +6,10 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 - **A 3-huge cardinal suffices for $q(5)$ to exist.** Some finite Laver table has first-row period exactly 32. [Proof and Lean formalization](three-huge/README.md)
 
+- **If $q(5)$ exists, even ZFC plus a 2-huge cardinal has no short proof of its existence.** Every proof in the specified calculus costs more than $f_{\varepsilon_0}(2^{2046})$. [Witness bound and Lean proof](two-huge/README.md)
+
 - **Lower bounds in Laver tables**
 
-  - If $q(5)$ exists, then **$q(5)>F_{\lim(\mathrm{BMS})+\omega+1}(3)$**. [Finite-table proof in Lean](q5/README.md)
   - Under I3, writing $J_{13}(\gamma_{16})=\gamma_N$, we have $q(5)>N>F_{\varepsilon_{\lim(\mathrm{BMS})+1}}(6)$. [BMS tower and endpoint comparisons](endpoints/README.md)
   - Under I3, the 25-row BLP $P_{25}$ is realized below $J_{13}(\gamma_{16})$, giving $q(5)>2^{f(P_{25},8)}$. [25-row BLP proof](laver_table_lower_bounds/lower_endpoints/blp.md)
   - Whenever row 11, column 16 is nonzero, its 2-adic valuation exceeds $F_{\lim(\mathrm{BMS})+1}(120)$. [Finite-table theorem in Lean](laver_table_lower_bounds/lower_endpoint_lean/README.md)
@@ -37,13 +38,15 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 ## At what order does the first row reach period 32?
 
-**If $q(5)$ exists, then**
+Write $q_a(k)$ for the first order at which row $a$ of a classical binary Laver table has period $2^k$. The table of order $d$ has $2^d$ elements, and $q(5)=q_1(5)$.
+
+**The 2-huge lower bound.** Let $T$ be ZFC plus the existence of one 2-huge cardinal. For each arithmetic sentence $\exists n\,\delta(n)$ with bounded $\delta$ and a $T$-proof of cost at most $L$, take its least witness. Write $W_T(L)$ for the maximum of these witnesses. If $q(5)$ exists, then
 
 $$
-\boxed{\displaystyle q(5)>F_{\lim(\mathrm{BMS})+\omega+1}(3).}
+\boxed{W_T(d_4)<d_{64}-1<d_{64}<q_{13}(17)<q_{11}(5)<q(5).}
 $$
 
-**Lean-checked, without I3.** Here $q(5)$ is the first order at which the first row of an ordinary binary Laver table reaches period 32. The table of order $m$ has $2^m$ elements. The function $F$ denotes the FGH (fast-growing hierarchy), and $\lim(\mathrm{BMS})$ is the limit of BMS (Bashicu matrix system). We chose this very weak bound for ease of formalization. Stronger bounds proved under I3 appear below. [Final theorem](laver_table_lower_bounds/lean/LaverLowerBounds/OriginalBMSBound.lean) · [Conventions and verification](laver_table_lower_bounds/lean/README.md)
+Both $d_4$ and $d_{64}$ come from the same row. Put $B_d=((13\ast_d14)\ast_d12)\ast_d7$ and let $d_j$ be the first order $d$ with $B_d\ast_d j\ne0$. Any $T$-proof of the encoded period-32 assertion must cost more than **both** $d_4$ and $f_{\varepsilon_0}(2^{2046})$. Lean verifies this for proof trees and for proofs with reusable lines. [Definitions](two-huge/README.md) · [Proof](two-huge/PROOF.md) · [Lean theorems](two-huge/lean/CertNatural.lean) · [Verification](two-huge/VERIFICATION.md)
 
 **Existence of $q(5)$.** A single 3-huge cardinal suffices. A normal fine measure gives four successive moves of a critical point. They force $A_m(1,16)\ne 0$ in some ordinary finite table. Since the first-row period can only stay the same or double, it first crosses 16 at exactly 32. [Argument](three-huge/proof.md) · [Measure hypothesis](three-huge/lean/ThreeHuge/Standard.lean) · [Lean theorem](three-huge/lean/ThreeHuge.lean)
 
@@ -61,7 +64,7 @@ The proof constructs a model in which **one positive period works for every firs
 
 ## BMS gives an extremely loose lower bound for $q(5)$. Long before the first row reaches period 32, $J_{13}(\gamma_{16})$ already supports growth far beyond BMS.
 
-Enumerate the generated critical points in increasing order as $\gamma_0,\gamma_1,\ldots$ and write $J_a$ for the $a$-th left power of $j$. Put $J_{13}(\gamma_{16})=\gamma_N$. In ZFC + I3,
+Here $F$ denotes the FGH (fast-growing hierarchy) and $\lim(\mathrm{BMS})$ is the limit of BMS (Bashicu matrix system). Enumerate the generated critical points in increasing order as $\gamma_0,\gamma_1,\ldots$ and write $J_a$ for the $a$-th left power of $j$. Put $J_{13}(\gamma_{16})=\gamma_N$. In ZFC + I3,
 
 $$
 \boxed{\displaystyle q(5)>N>F_C(6),\qquad C=\varepsilon_{\lim(\mathrm{BMS})+1}.}

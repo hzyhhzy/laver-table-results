@@ -1,0 +1,39 @@
+Lean source check, Windows x86_64
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib eba3d887fc52c98627f4b81507c0efc3096e91b9
+Local modules in Combined: 584
+Successful Lean logs: 584
+Printed axiom reports: 163
+Lint warnings: 19
+Errors: 0
+Project modules with unverified dependencies: 0
+
+Verified transitive source digests for 584 modules.
+Checked 594 SHA-256 digests (LF-normalized text).
+Combined imports the full 584-module project.
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Local modules 584 | declarations 64116 | theorem declarations 45861 | local axioms 0
+Entry points | roots 29 | dependencies including roots 61363 | theorems 45811 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 45861 | dependencies including roots 68205 | theorems 51122 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.
+
+Full kernel replay:
+Installed 584 pending 0 for ['Combined']
+Successful 584 of 584 elapsed 0.6 errors [] waiting 0
+Start leanchecker --fresh -v Combined
+Elapsed 181s  CPU 180s  peak RSS 2551.7 MiB
+Elapsed 361s  CPU 359s  peak RSS 2895.0 MiB
+Elapsed 540s  CPU 538s  peak RSS 2991.0 MiB
+Elapsed 720s  CPU 716s  peak RSS 4611.2 MiB
+Elapsed 900s  CPU 895s  peak RSS 4648.9 MiB
+Elapsed 1080s  CPU 1074s  peak RSS 4679.5 MiB
+Elapsed 1261s  CPU 1254s  peak RSS 4679.5 MiB
+Elapsed 1441s  CPU 1433s  peak RSS 4679.5 MiB
+Elapsed 1621s  CPU 1612s  peak RSS 4679.5 MiB
+Elapsed 1800s  CPU 1791s  peak RSS 4866.2 MiB
+Elapsed 1980s  CPU 1969s  peak RSS 4873.3 MiB
+Elapsed 2161s  CPU 2150s  peak RSS 4920.7 MiB
+Elapsed 2341s  CPU 2329s  peak RSS 4920.7 MiB
+Elapsed 2521s  CPU 2508s  peak RSS 4920.7 MiB
+replaying Combined with --fresh
+independent kernel replay Combined exit 0 peak MB 5263.2 elapsed 2685.7
