@@ -4,7 +4,9 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 ## Results at a glance
 
-- **A 3-huge cardinal suffices for $q(5)$ to exist.** Some finite Laver table has first-row period exactly 32. [Proof and Lean formalization](three-huge/README.md)
+- **An almost 3-huge cardinal suffices for $q(5)$ to exist.** Below every 3-huge cardinal there are unboundedly many almost 3-huge cardinals. [Period 32](three-huge-boundary/ALMOST.md) · [Strict comparison](three-huge-boundary/DESCENT.md)
+
+- **Even 3-huge faces a proof-length barrier at $q(9)$.** Assume a 3-huge cardinal exists or a first row attains period 512. In the specified calculus for ZFC plus a 3-huge cardinal, every proof that $q(k)$ exists for any fixed $k\ge9$ exceeds the budgets below. [Proof and Lean formalization](three-huge-boundary/README.md)
 
 - **If $q(5)$ exists, even ZFC plus a proper class of super-2-huge cardinals has no short proof of its existence.** Every proof in the specified calculus costs more than $f_{\varepsilon_0}(2^{2046})$. [Witness bound and Lean proof](two-superhuge/README.md)
 
@@ -49,7 +51,9 @@ $$
 
 Both $d_4$ and $d_{64}$ come from the same row. Put $B_d=((13\ast_d14)\ast_d12)\ast_d7$ and let $d_j$ be the first order $d$ with $B_d\ast_d j\ne0$. Any $T$-proof of the encoded period-32 assertion must cost more than **both** $d_4$ and $f_{\varepsilon_0}(2^{2046})$. Lean verifies this for proof trees and for proofs with reusable lines. [Definitions](two-superhuge/README.md) · [Proof](two-superhuge/PROOF.md) · [Lean theorems](two-superhuge/lean/SuperConclusion.lean) · [Verification](two-superhuge/VERIFICATION.md) · [Earlier result for one 2-huge cardinal](two-huge/README.md)
 
-**Existence of $q(5)$.** A single 3-huge cardinal suffices. A normal fine measure gives four successive moves of a critical point. They force $A_m(1,16)\ne 0$ in some ordinary finite table. Since the first-row period can only stay the same or double, it first crosses 16 at exactly 32. [Argument](three-huge/proof.md) · [Measure hypothesis](three-huge/lean/ThreeHuge/Standard.lean) · [Lean theorem](three-huge/lean/ThreeHuge.lean)
+**From period 32 to period 512.** An almost 3-huge cardinal supplies a coherent tower of measures. This suffices to obtain $A_m(1,16)\ne0$ in some finite table. The first-row period can only stay the same or double, so it first exceeds 16 at exactly 32. A full 3-huge measure yields towers with strictly smaller critical points. [Tower proof](three-huge-boundary/ALMOST.md) · [Reflection to smaller cardinals](three-huge-boundary/DESCENT.md) · [Earlier full-measure proof](three-huge/README.md)
+
+Assume a 3-huge cardinal exists or a first row attains period 512. In ZFC plus a 3-huge cardinal, the designated sentence asserting the existence of $q(9)$ requires proof-tree cost greater than $f_{\varepsilon_0}(120)$ or written cost greater than $f_{\varepsilon_0}(119)>2\uparrow\uparrow10$ when earlier lines can be reused. Longer proofs remain possible. The short-proof questions at $q(6)$, $q(7)$ and $q(8)$ remain open here. [Finite diagram and proof lengths](three-huge-boundary/NINE.md) · [Joint Lean theorem](three-huge-boundary/lean/Boundary.lean) · [Verification](three-huge-boundary/VERIFICATION.md)
 
 ## Zermelo set theory cannot prove that first-row periods are unbounded
 

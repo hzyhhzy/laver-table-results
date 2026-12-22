@@ -1,0 +1,291 @@
+name = "LaverThreeHugeBoundary"
+version = "0.1.0"
+defaultTargets = ["Boundary"]
+moreLeanArgs = ["-s", "16384"]
+
+[leanOptions]
+autoImplicit = false
+"Elab.async" = false
+maxRecDepth = 16000
+maxHeartbeats = 1300000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "eba3d887fc52c98627f4b81507c0efc3096e91b9"
+
+[[lean_lib]]
+name = "Almost"
+
+[[lean_lib]]
+name = "AxiomReading"
+
+[[lean_lib]]
+name = "BlockCheck"
+
+[[lean_lib]]
+name = "BlockClass"
+
+[[lean_lib]]
+name = "Boundary"
+
+[[lean_lib]]
+name = "CertCases"
+
+[[lean_lib]]
+name = "CertCheck"
+
+[[lean_lib]]
+name = "CertCosts"
+
+[[lean_lib]]
+name = "CertFinite"
+
+[[lean_lib]]
+name = "CertGrowth"
+
+[[lean_lib]]
+name = "CertMaxima"
+
+[[lean_lib]]
+name = "CertMembership"
+
+[[lean_lib]]
+name = "CertMembershipCost"
+
+[[lean_lib]]
+name = "CertMembershipLines"
+
+[[lean_lib]]
+name = "CertMembershipResult"
+
+[[lean_lib]]
+name = "CertMembershipSemantics"
+
+[[lean_lib]]
+name = "CertMembershipTheory"
+
+[[lean_lib]]
+name = "CertObstruction"
+
+[[lean_lib]]
+name = "CertPrices"
+
+[[lean_lib]]
+name = "CertResults"
+
+[[lean_lib]]
+name = "CertShared"
+
+[[lean_lib]]
+name = "CertSound"
+
+[[lean_lib]]
+name = "CertSyntax"
+
+[[lean_lib]]
+name = "DeepCuts"
+
+[[lean_lib]]
+name = "DoubleFloor"
+
+[[lean_lib]]
+name = "DyadicNext"
+
+[[lean_lib]]
+name = "FinalNine"
+
+[[lean_lib]]
+name = "FineLocate"
+
+[[lean_lib]]
+name = "FiveBridge"
+
+[[lean_lib]]
+name = "FiveMoves"
+
+[[lean_lib]]
+name = "Flexible"
+
+[[lean_lib]]
+name = "Flip14"
+
+[[lean_lib]]
+name = "GapSix"
+
+[[lean_lib]]
+name = "GapThreshold"
+
+[[lean_lib]]
+name = "Hinge"
+
+[[lean_lib]]
+name = "HingeRows"
+
+[[lean_lib]]
+name = "Hub"
+
+[[lean_lib]]
+name = "IndexBarrier"
+
+[[lean_lib]]
+name = "IndexStretch"
+
+[[lean_lib]]
+name = "InitialRun"
+
+[[lean_lib]]
+name = "InnerStep"
+
+[[lean_lib]]
+name = "LaverLowerBounds"
+
+[[lean_lib]]
+name = "MeasurePresentation"
+
+[[lean_lib]]
+name = "MiddleRows"
+
+[[lean_lib]]
+name = "NSeed"
+
+[[lean_lib]]
+name = "NWindow"
+
+[[lean_lib]]
+name = "NineCert"
+
+[[lean_lib]]
+name = "NinePay"
+
+[[lean_lib]]
+name = "NineTilt"
+
+[[lean_lib]]
+name = "NineWrapper"
+
+[[lean_lib]]
+name = "PrefixEight"
+
+[[lean_lib]]
+name = "PureFive"
+
+[[lean_lib]]
+name = "PureNine"
+
+[[lean_lib]]
+name = "PurePivot"
+
+[[lean_lib]]
+name = "Q5Bounds"
+
+[[lean_lib]]
+name = "R7Relay"
+
+[[lean_lib]]
+name = "Rich"
+
+[[lean_lib]]
+name = "RowSixteen"
+
+[[lean_lib]]
+name = "SecondEight"
+
+[[lean_lib]]
+name = "SecondEleven"
+
+[[lean_lib]]
+name = "SecondGap"
+
+[[lean_lib]]
+name = "SecondTwelve"
+
+[[lean_lib]]
+name = "SecondWide"
+
+[[lean_lib]]
+name = "StandardCardinals"
+
+[[lean_lib]]
+name = "StandardCodes"
+
+[[lean_lib]]
+name = "StandardCore"
+
+[[lean_lib]]
+name = "StandardGraph"
+
+[[lean_lib]]
+name = "StandardLogic"
+
+[[lean_lib]]
+name = "StandardMeasure"
+
+[[lean_lib]]
+name = "StandardNumbers"
+
+[[lean_lib]]
+name = "StandardOps"
+
+[[lean_lib]]
+name = "StandardSchemes"
+
+[[lean_lib]]
+name = "StandardSeed"
+
+[[lean_lib]]
+name = "StandardTranslation"
+
+[[lean_lib]]
+name = "StandardUltra"
+
+[[lean_lib]]
+name = "StripBlock"
+
+[[lean_lib]]
+name = "StripCells"
+
+[[lean_lib]]
+name = "StripCut"
+
+[[lean_lib]]
+name = "StripExclude"
+
+[[lean_lib]]
+name = "StripRows"
+
+[[lean_lib]]
+name = "StripShift"
+
+[[lean_lib]]
+name = "StripWide"
+
+[[lean_lib]]
+name = "ThirdDiagram"
+
+[[lean_lib]]
+name = "ThirdDual"
+
+[[lean_lib]]
+name = "ThirdEntrance"
+
+[[lean_lib]]
+name = "ThirdPeriods"
+
+[[lean_lib]]
+name = "ThirdWord"
+
+[[lean_lib]]
+name = "ThreeHuge"
+
+[[lean_lib]]
+name = "Two"
+
+[[lean_lib]]
+name = "WindowLow"
+
+[[lean_lib]]
+name = "WindowZones"
+
+[[lean_lib]]
+name = "ZoneBan"

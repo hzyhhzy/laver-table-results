@@ -1,5 +1,7 @@
 # 一个 3-huge 基数足以推出 $q(5)$ 存在 · [English](README.md)
 
+**后续结果。** [一个 almost 3-huge 基数就足够了](../three-huge-boundary/ALMOST.zh-CN.md)。[联合定理](../three-huge-boundary/README.zh-CN.md)还比较了两类基数，并给出了周期 512 的证明长度下界。
+
 记 $A_m$ 为有 $2^m$ 个元素的普通二元 Laver 表，末项用余数 $0$ 表示。令 $p_m$ 为首行的**最小正周期**。
 
 $$

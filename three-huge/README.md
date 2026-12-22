@@ -1,5 +1,7 @@
 # A 3-huge cardinal suffices for the existence of $q(5)$ · [中文](README.zh-CN.md)
 
+**Update.** [An almost 3-huge cardinal suffices](../three-huge-boundary/ALMOST.md). The [joint theorem](../three-huge-boundary/README.md) also compares the two kinds of cardinals and bounds proof length at period 512.
+
 Let $A_m$ be the ordinary binary Laver table of size $2^m$, with zero as the last residue. Write $p_m$ for the **least positive period** of its first row.
 
 $$
