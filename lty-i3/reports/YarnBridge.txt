@@ -1,0 +1,493 @@
+YarnBridge.groundBase {X : Type} {A : F1PA.Sets.World X} (C : YarnI3.FiniteLift.Witness A) : LTF.CHOICE.Base C.mem
+'YarnBridge.groundBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.groundRegular {X : Type} {A : F1PA.Sets.World X} (C : YarnI3.FiniteLift.Witness A) (i : A.NatIn)
+  (x : F1PA.Sets.InSet A.rel C.v) : C.mem x (⋯.stage (C.height i)) → LTF.CHOICE.Collapse.RegularOn C.mem x (C.height i)
+'YarnBridge.groundRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.step {X : Type} {A : F1PA.Sets.World X} (C : YarnI3.FiniteLift.Witness A) (i : A.NatIn) :
+  LTF.CHOICE.Collapse.Step ⋯ ⋯ (YarnBridge.lower C i) (YarnBridge.inn C (LTF.A.Model.S i)) (YarnBridge.other C i)
+'YarnBridge.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.principle {X : Type} {A : F1PA.Sets.World X} (C : YarnI3.FiniteLift.Witness A)
+  (e : YarnI3.DescentModel.countable X) {R T : LTF.CHOICE.Syntax.Predicate}
+  (u : LTF.CHOICE.Syntax.Universal (fun {X} => LTF.CHOICE.Syntax.regularCode) fun {X} => R)
+  (v : LTF.CHOICE.Syntax.Universal (fun {X} => LTF.CHOICE.Syntax.jumpCode fun {X} => R) fun {X} => T) :
+  LTF.CHOICE.Syntax.Principle (fun {X} => R) (fun {X} => T) C.mem
+'YarnBridge.principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.keep {X : Type} {A : F1PA.Sets.World X} (C : YarnI3.FiniteLift.Witness A) {P : LTF.CHOICE.Poset C.mem}
+  {H : P.Cond → Prop} (J : P.Context H) (bad : YarnI3.ArrayRows.Model.BadReal A) :
+  ∃ q F,
+    F1PA.Sets.Maps J.mem F (J.check ⋯ (YarnBridge.omega C)) (J.check ⋯ (YarnBridge.omega C)) ∧
+      ∀ (i : A.NatIn),
+        F1PA.Sets.At J.mem F ((YarnBridge.extensionPA C J).bar i) ((YarnBridge.extensionPA C J).bar (q.f i))
+'YarnBridge.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.iteration {X : Type} {A : F1PA.Sets.World X} (C : YarnI3.FiniteLift.Witness A)
+  (e : YarnI3.DescentModel.countable X) : YarnBridge.Iteration C
+'YarnBridge.iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.direct {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  (I : YarnBridge.Iteration C) {i j : A.NatIn} (h : LTF.A.Model.le i j) : C.mem (C.height i) (I.part j).U.D.direct
+'YarnBridge.Iteration.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.stop {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  (I : YarnBridge.Iteration C) {i j : A.NatIn} (bad : YarnI3.ArrayRows.Model.BadReal A) (h : LTF.A.Model.le i j)
+  {H : (I.Q j).Cond → Prop} (J : (I.Q j).Context H) :
+  LTF.HUGE.Standard.PureZF (YarnBridge.Extension.R C J i) ∧
+    YarnI3.ChoiceIn (YarnBridge.Extension.R C J i) ∧ ¬YarnI3.I3 (YarnBridge.Extension.R C J i)
+'YarnBridge.Iteration.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.advance {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  (I : YarnBridge.Iteration C) {i : A.NatIn} {p : (I.Q (LTF.A.Model.S i)).Cond} (h : I.Good i p) :
+  ∃ q, (I.next (LTF.A.Model.S i)).down q = p ∧ I.Good (LTF.A.Model.S i) q
+'YarnBridge.Iteration.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.back {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  (I : YarnBridge.Iteration C) {i : A.NatIn} {p : (I.Q (LTF.A.Model.S (LTF.A.Model.S i))).Cond}
+  (h : I.Good (LTF.A.Model.S i) p) : I.Good i ((I.next (LTF.A.Model.S i)).down p)
+'YarnBridge.Iteration.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Extension.stable {X : Type} {A : F1PA.Sets.World X} (C : YarnI3.FiniteLift.Witness A) {q t₀ : C.Ground}
+  (U : LTF.CHOICE.Syntax.Build C.mem q t₀) (v : U.Valid ⋯) {H : U.L.Cond → Prop} (E : U.L.Context H)
+  {a : LTF.CHOICE.Lift.Sites C.mem U.D.tail} (m : C.mem a.val U.D.direct) {P : LTF.CHOICE.Poset C.mem}
+  (eq : P = U.F.side a) {π : LTF.CHOICE.Lift.Projection P.order U.L.order} (t : YarnBridge.Prefix a.val π)
+  (l : YarnChoice.Literal π) {G : P.Cond → Prop} (J : P.Context G) (pr : π.project H = G)
+  (e : YarnChoice.Inclusion ⋯ J E) : e.fn (⋯.stage (J.check ⋯ a.val)) = ⋯.stage (E.check ⋯ a.val)
+'YarnBridge.Extension.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Link.graph {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {G : (I.Q i).Cond → Prop} {H : (I.Q (LTF.A.Model.S i)).Cond → Prop}
+  {J : (I.Q i).Context G} {E : (I.Q (LTF.A.Model.S i)).Context H} (L : I.Link i J E) {k : A.NatIn} (M : I.Move i J E k)
+  (D : J.Universe) :
+  ∃ g,
+    F1PA.Sets.Maps E.mem g (L.inc.fn D) (M.f.fn D) ∧
+      ∀ (x : J.Universe), J.mem x D → F1PA.Sets.At E.mem g (L.inc.fn x) (M.f.fn x)
+'YarnBridge.Iteration.Link.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Link.fixed {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {G : (I.Q i).Cond → Prop} {H : (I.Q (LTF.A.Model.S i)).Cond → Prop}
+  {J : (I.Q i).Context G} {E : (I.Q (LTF.A.Model.S i)).Context H} (L : I.Link i J E) {x : J.Universe}
+  (m : J.mem x (YarnBridge.Extension.V C J i)) : L.K.f.fn x = L.inc.fn x
+'YarnBridge.Iteration.Link.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Link.square {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {G : (I.Q i).Cond → Prop} {H : (I.Q (LTF.A.Model.S i)).Cond → Prop}
+  {J : (I.Q i).Context G} {E : (I.Q (LTF.A.Model.S i)).Context H} (L : I.Link i J E)
+  {T : (I.Q (LTF.A.Model.S (LTF.A.Model.S i))).Cond → Prop} {D : (I.Q (LTF.A.Model.S (LTF.A.Model.S i))).Context T}
+  (U : I.Link (LTF.A.Model.S i) E D) (a : I.Move i J E (LTF.A.Model.num 0))
+  (b : I.Move (LTF.A.Model.S i) E D (LTF.A.Model.num 0)) (x : J.Universe) : b.f.fn (L.inc.fn x) = U.inc.fn (a.f.fn x)
+'YarnBridge.Iteration.Link.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Preserved.table {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop} {u : X → Y} {V n d l : X}
+  (P : YarnBridge.Preserved r s u V) (h : F1PA.Sets.NatSet r n) (k : F1PA.Sets.Lang r n l)
+  (v : F1PA.Sets.Table r n V l d) : F1PA.Sets.Table s (u n) (u V) (u l) (u d)
+'YarnBridge.Preserved.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Preserved.elementary {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop} {u : X → Y} {V : X} {g : Y}
+  (P : YarnBridge.Preserved r s u V) (M : YarnI3.SemanticMap r s) {B W : X} (F : F1PA.Sets.Frame r B)
+  (fixed : ∀ ⦃x : X⦄, r x B → M.fn x = u x) (R : F1PA.Sets.Frame r W) (low : r V W)
+  (m : F1PA.Sets.Maps s g (u V) (M.fn V)) (hit : ∀ (x : X), r x V → F1PA.Sets.At s g (u x) (M.fn x)) :
+  F1PA.Sets.Elem s g (u V) (M.fn V)
+'YarnBridge.Preserved.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Link.embedding {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {G : (I.Q i).Cond → Prop} {H : (I.Q (LTF.A.Model.S i)).Cond → Prop}
+  {J : (I.Q i).Context G} {E : (I.Q (LTF.A.Model.S i)).Context H} (L : I.Link i J E) {j k : A.NatIn}
+  (M : I.Move i J E k) (a : LTF.A.Model.le k j) (h : LTF.A.Model.le j i) :
+  ∃ f,
+    F1PA.Sets.Elem E.mem f (YarnBridge.Extension.V C E j) (YarnBridge.Extension.V C E (LTF.A.Model.S j)) ∧
+      ∀ (x : J.Universe), J.mem x (YarnBridge.Extension.V C J j) → F1PA.Sets.At E.mem f (L.inc.fn x) (M.f.fn x)
+'YarnBridge.Iteration.Link.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Preserved.upElem {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop} {u : X → Y} {V : X}
+  (P : YarnBridge.Preserved r s u V) {W f : X} (Q : YarnBridge.Preserved r s u W) (t : F1PA.Sets.Elem r f V W) :
+  F1PA.Sets.Elem s (u f) (u V) (u W)
+'YarnBridge.Preserved.upElem' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Tree.Node.up {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop} {a b f p : X} {u : X → Y}
+  (e : LTF.G.Initial r s u) (n : YarnBridge.Tree.Node r p a b f) : YarnBridge.Tree.Node s (u p) (u a) (u b) (u f)
+'YarnBridge.Tree.Node.up' does not depend on any axioms
+YarnBridge.Iteration.oldIdentity {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  (I : YarnBridge.Iteration C) (j : A.NatIn) {T : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Cond → Prop}
+  (D : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Context T) :
+  YarnBridge.Tree.Ident D.mem (YarnBridge.Extension.V C D j) (YarnBridge.Extension.V C D (LTF.A.Model.S j))
+'YarnBridge.Iteration.oldIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Link.Tracks.critical {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {G : (I.Q i).Cond → Prop} {H : (I.Q (LTF.A.Model.S i)).Cond → Prop}
+  {J : (I.Q i).Context G} {E : (I.Q (LTF.A.Model.S i)).Context H} {L : I.Link i J E}
+  {M : I.Move i J E (LTF.A.Model.num 0)} {j : A.NatIn} {f : E.Universe} (t : L.Tracks M j f)
+  (h : LTF.A.Model.lt (LTF.A.Model.num 0) j) :
+  F1PA.Sets.At E.mem f (YarnBridge.Extension.d C E (LTF.A.Model.num 0))
+    (YarnBridge.Extension.d C E (LTF.A.Model.S (LTF.A.Model.num 0)))
+'YarnBridge.Iteration.Link.Tracks.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Link.Tracks.continues {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {G : (I.Q i).Cond → Prop} {H : (I.Q (LTF.A.Model.S i)).Cond → Prop}
+  {J : (I.Q i).Context G} {E : (I.Q (LTF.A.Model.S i)).Context H} {L : I.Link i J E}
+  {T : (I.Q (LTF.A.Model.S (LTF.A.Model.S i))).Cond → Prop} {D : (I.Q (LTF.A.Model.S (LTF.A.Model.S i))).Context T}
+  {R : I.Link (LTF.A.Model.S i) E D} {M : I.Move i J E (LTF.A.Model.num 0)}
+  {N : I.Move (LTF.A.Model.S i) E D (LTF.A.Model.num 0)} {j : A.NatIn} {f : E.Universe} {g : D.Universe}
+  (t : L.Tracks M j f) (v : R.Tracks N (LTF.A.Model.S j) g) (h : LTF.A.Model.le j i) :
+  F1PA.Sets.Sub D.mem (R.inc.fn f) g
+'YarnBridge.Iteration.Link.Tracks.continues' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.tip {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {j : A.NatIn} {H : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Cond → Prop}
+  {x : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Cond} (a : I.Good (LTF.A.Model.S j) x) (m : H x)
+  (E : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Context H) : ∃ p, I.Tip j E p
+'YarnBridge.Iteration.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Tip.mem {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {j : A.NatIn} {H : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Cond → Prop}
+  {E : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Context H} {p : E.Universe} (t : I.Tip j E p) :
+  E.mem p (YarnBridge.Extension.V C E (LTF.A.Model.S (LTF.A.Model.S j)))
+'YarnBridge.Iteration.Tip.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Tip.follows {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {j : A.NatIn} {H : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Cond → Prop}
+  {E : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Context H}
+  {T : (I.Q (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S j)))).Cond → Prop}
+  {D : (I.Q (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S j)))).Context T}
+  (R : I.Link (LTF.A.Model.S (LTF.A.Model.S j)) E D) (h : LTF.A.Model.lt (LTF.A.Model.num 0) j) {x : E.Universe}
+  {y : D.Universe} (p : I.Tip j E x) (q : I.Tip (LTF.A.Model.S j) D y) :
+  YarnBridge.Tree.Follows D.mem (D.check ⋯ (YarnBridge.omega C)) (R.K.f.fn x) y
+'YarnBridge.Iteration.Tip.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Coding.holds (p : LTF.B.Fm) (f : Nat → Nat) :
+  LTF.CHOICE.Syntax.Coded fun {X} r a => LTF.B.Fm.Holds r (fun i => a (f i)) p
+'YarnBridge.Coding.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Link.fall {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {j : A.NatIn} {H : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Cond → Prop}
+  {E : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Context H}
+  {T : (I.Q (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S j)))).Cond → Prop}
+  {D : (I.Q (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S j)))).Context T}
+  (L : I.Link (LTF.A.Model.S (LTF.A.Model.S j)) E D) (h : LTF.A.Model.lt (LTF.A.Model.num 0) j) {x : C.Ground}
+  (a : I.Value j E x) {p : (I.Q (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S j)))).Cond}
+  (g : I.Good (LTF.A.Model.S (LTF.A.Model.S j)) p) (m : T p) :
+  ∃ y,
+    C.mem y (C.height (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S j))))) ∧
+      C.mem y (C.act (LTF.A.Model.S (LTF.A.Model.S j)) x) ∧ I.Value (LTF.A.Model.S j) D y
+'YarnBridge.Iteration.Link.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.value_of_active {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {j : A.NatIn} {H : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Cond → Prop}
+  (E : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Context H) {x n : C.Ground}
+  {p : (I.Q (LTF.A.Model.S (LTF.A.Model.S j))).Cond} (g : I.Good (LTF.A.Model.S j) p) (m : H p)
+  (h : YarnBridge.CleanPairs C (I.Q (LTF.A.Model.S j)).base n) (t : I.ValueAt j x n p) : I.Value j E x
+'YarnBridge.Iteration.value_of_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Active.next {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {x : C.Ground} (a : I.Active i x)
+  (e : LTF.A.Model.lt (LTF.A.Model.num 0) i) :
+  ∃ y,
+    C.mem y (C.height (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S (LTF.A.Model.S i))))) ∧
+      C.mem y (C.act (LTF.A.Model.S (LTF.A.Model.S i)) x) ∧ I.Active (LTF.A.Model.S i) y
+'YarnBridge.Iteration.Active.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.descending {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {x : X} (h : I.Family i x) :
+  ∃ y z, I.Family (LTF.A.Model.S i) y ∧ F1PA.Sets.At A.rel (C.power i) x z ∧ A.rel y z
+'YarnBridge.Iteration.descending' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Define.Inputs.coded {X : Type} {r : X → X → Prop} {I : Type} {Γ : F1PA.Sets.Scope I X} {D : X}
+  {a : I → Nat → F1PA.Sets.InSet r D} (v : F1PA.Sets.InSet r D) {P : LTF.CHOICE.Syntax.Predicate}
+  (d : LTF.CHOICE.Syntax.Coded fun {X} => P) (h : YarnBridge.Define.Inputs r Γ a) :
+  F1PA.Sets.Local r Γ fun e => P (F1PA.Sets.Rel r D) (a e)
+'YarnBridge.Define.Inputs.coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Define.definable {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  (I : YarnBridge.Iteration C) : YarnI3.FiniteLift.Witness.DefFamily I.Family
+'YarnBridge.Define.definable' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Define.noFirst {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  (I : YarnBridge.Iteration C) : ¬I.HasFirst
+'YarnBridge.Define.noFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Tree.scoring {X : Type} {r : X → X → Prop} {w A δ : X} (S : LTF.CHOICE.Collapse.Sets r)
+  (reg : LTF.CHOICE.Collapse.RegularOn r A δ) (o : LTF.G.Ordinal r δ) (nonempty : ∃ b, r b δ)
+  (wf : YarnBridge.Tree.WF r w A) : ∃ f, YarnBridge.Tree.Score r w A δ f
+'YarnBridge.Tree.scoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.serial {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {G : (I.Q (LTF.A.Model.num 0)).Cond → Prop} (J : (I.Q (LTF.A.Model.num 0)).Context G) :
+  ∃ U,
+    YarnBridge.Tree.SerialSet J.mem (J.check ⋯ (YarnBridge.omega C)) (YarnBridge.Extension.V C J (LTF.A.Model.num 0)) U
+'YarnBridge.Iteration.serial' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.Link.serialUp {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  {I : YarnBridge.Iteration C} {i : A.NatIn} {G : (I.Q i).Cond → Prop} {H : (I.Q (LTF.A.Model.S i)).Cond → Prop}
+  {J : (I.Q i).Context G} {E : (I.Q (LTF.A.Model.S i)).Context H} {U : J.Universe} (L : I.Link i J E)
+  (s : YarnBridge.Tree.SerialSet J.mem (J.check ⋯ (YarnBridge.omega C)) (YarnBridge.Extension.V C J i) U) :
+  YarnBridge.Tree.SerialSet E.mem (E.check ⋯ (YarnBridge.omega C)) (YarnBridge.Extension.V C E i) (L.inc.fn U)
+'YarnBridge.Iteration.Link.serialUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Tree.branch {X : Type} {r : X → X → Prop} {f v w A : X} {M : Type} [LTF.A.Model.Ops M]
+  (S₀ : LTF.CHOICE.Collapse.Sets r) (P : F1PA.Sets.Presentation r w M) (s : YarnBridge.Tree.SerialSet r w A v)
+  (u : YarnBridge.Tree.Picks r v f) : ∃ h, YarnBridge.Tree.Branch P A h
+'YarnBridge.Tree.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Tree.Branch.Union.elem {X : Type} {r : X → X → Prop} {g v w A h : X} {M : Type} [LTF.A.Model.Ops M]
+  {P : F1PA.Sets.Presentation r w M} {l : X} {L : YarnBridge.Tree.Branch P A h} [LTF.A.Model.IsPA M] {d : X}
+  {C : F1PA.Sets.Chain P l v d} (lev : ∀ (n : M), F1PA.Sets.Level r (L.part n).a (C.part n)) (B : LTF.CHOICE.Base r)
+  (t : F1PA.Sets.Trans r A) (u : L.Union g) (o : ∃ W, F1PA.Sets.Frame r W ∧ r v W) : F1PA.Sets.Elem r g v v
+'YarnBridge.Tree.Branch.Union.elem' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Tree.serial_i3 {X : Type} {r : X → X → Prop} {v w A W δ : X} {M : Type} [LTF.A.Model.Ops M]
+  [LTF.A.Model.IsPA M] (B : LTF.CHOICE.Base r) (P : F1PA.Sets.Presentation r w M) (o : F1PA.Sets.Limit r δ)
+  (k : F1PA.Sets.Level r δ A) (F : F1PA.Sets.Frame r W) (m : r A W) (ac : YarnI3.ChoiceIn (F1PA.Sets.Rel r W))
+  (s : YarnBridge.Tree.SerialSet r w A v) : YarnI3.I3 (F1PA.Sets.Rel r W)
+'YarnBridge.Tree.serial_i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.Iteration.first_extension {X : Type} {A : F1PA.Sets.World X} {C : YarnI3.FiniteLift.Witness A}
+  (I : YarnBridge.Iteration C) {G : (I.Q (LTF.A.Model.S (LTF.A.Model.num 0))).Cond → Prop}
+  (J : (I.Q (LTF.A.Model.S (LTF.A.Model.num 0))).Context G) :
+  LTF.HUGE.Standard.PureZF (YarnBridge.Extension.R C J (LTF.A.Model.S (LTF.A.Model.num 0))) ∧
+    YarnI3.ChoiceIn (YarnBridge.Extension.R C J (LTF.A.Model.S (LTF.A.Model.num 0))) ∧
+      YarnI3.I3 (YarnBridge.Extension.R C J (LTF.A.Model.S (LTF.A.Model.num 0)))
+'YarnBridge.Iteration.first_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.countable_exclusion : YarnI3.DescentModel.CountableExclusion
+'YarnBridge.countable_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.exclusion : YarnI3.ArrayRows.Model.ExcludeReal
+'YarnBridge.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.not_rich {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) : ¬YarnI3.Universal.Rich H
+'YarnBridge.not_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.sound {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) : YarnI3.Sound
+'YarnBridge.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.strict {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) (S : YarnI3.Sound) :
+  YarnI3.PTO S < YarnI3.LTY H wf
+'YarnBridge.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY_gt_PTO (H : YarnI3.Dyadic.Periods) (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) :
+  YarnI3.PTO ⋯ < YarnI3.LTY H wf
+'YarnBridge.LTY_gt_PTO' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_iff : YarnI3.Target ↔ ∃ H, WellFounded (YarnI3.Dyadic.yarn H).lt
+'YarnBridge.target_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_of_segment_sound (R : YarnI3.SegmentTheory.Reliable) : YarnI3.Target
+'YarnBridge.target_of_segment_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY_gt_PTO_of_segment_sound (R : YarnI3.SegmentTheory.Reliable) : YarnI3.PTO ⋯ < YarnI3.LTY ⋯ ⋯
+'YarnBridge.LTY_gt_PTO_of_segment_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.logical_sound {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) :
+  YarnI3.Plain.LogicalSound YarnI3.Plain.Consequence
+'YarnBridge.logical_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.logical_strict {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) :
+  YarnI3.Plain.ordinal ⋯ < YarnI3.LTY H wf
+'YarnBridge.logical_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.pure_eq_logical {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) :
+  YarnI3.Plain.ordinal ⋯ = YarnI3.Plain.ordinal ⋯
+'YarnBridge.pure_eq_logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.full_bound {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) :
+  YarnI3.PTO ⋯ ≤ YarnI3.Plain.ordinal ⋯ ∧ YarnI3.Plain.ordinal ⋯ < YarnI3.LTY H wf
+'YarnBridge.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.any_checker {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt)
+  (Q : YarnI3.Presentation → Prop) (ok : ∀ (D : YarnI3.Presentation), Q D → YarnI3.Plain.Consequence D) :
+  ∃ R, YarnI3.Plain.ordinal R < YarnI3.LTY H wf
+'YarnBridge.any_checker' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_of_tests (R : YarnI3.Traces.Tests) : YarnI3.Target
+'YarnBridge.target_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_of_trace_sound (R : YarnI3.Traces.Reliable) : YarnI3.Target
+'YarnBridge.target_of_trace_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY_gt_PTO_of_trace_sound (R : YarnI3.Traces.Reliable) : YarnI3.PTO ⋯ < YarnI3.LTY ⋯ ⋯
+'YarnBridge.LTY_gt_PTO_of_trace_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.logical_of_trace_sound (R : YarnI3.Traces.Reliable) : ∃ H wf S, YarnI3.Plain.ordinal S < YarnI3.LTY H wf
+'YarnBridge.logical_of_trace_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_iff_tests : YarnI3.Target ↔ YarnI3.Traces.Tests
+'YarnBridge.target_iff_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.trace_bounds (R : YarnI3.Traces.Reliable) :
+  ∃ H wf S, YarnI3.Plain.ordinal S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf ≤ YarnI3.Plain.ordinal R
+'YarnBridge.trace_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.segment_bounds (R : YarnI3.SegmentTheory.Reliable) :
+  ∃ H wf S, YarnI3.Plain.ordinal S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf ≤ YarnI3.Plain.ordinal R
+'YarnBridge.segment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_iff_trace_sound : YarnI3.Target ↔ YarnI3.Traces.Reliable
+'YarnBridge.target_iff_trace_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.trace_comparison (R : YarnI3.Traces.Reliable) :
+  ∃ H wf S, YarnI3.PTO S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf = YarnI3.Traces.PTO₁ R
+'YarnBridge.trace_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.trace_logical_comparison (R : YarnI3.Traces.Reliable) :
+  ∃ H wf S, YarnI3.Plain.ordinal S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf = YarnI3.Traces.PTO₁ R
+'YarnBridge.trace_logical_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.trace_dominates (R : YarnI3.Traces.Reliable) (S : YarnI3.Sound) : YarnI3.PTO S < YarnI3.Traces.PTO₁ R
+'YarnBridge.trace_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_iff_segment_sound : YarnI3.Target ↔ YarnI3.SegmentTheory.Reliable
+'YarnBridge.target_iff_segment_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.comparison_chain (R : YarnI3.Traces.Reliable) :
+  ∃ H wf S B,
+    YarnI3.PTO S < YarnI3.LTY H wf ∧
+      YarnI3.LTY H wf = YarnI3.Traces.PTO₁ R ∧ YarnI3.Traces.PTO₁ R = YarnI3.SegmentTheory.PTOseg B
+'YarnBridge.comparison_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.segment_comparison (B : YarnI3.SegmentTheory.Reliable) :
+  ∃ H wf S R,
+    YarnI3.PTO S < YarnI3.LTY H wf ∧
+      YarnI3.LTY H wf = YarnI3.SegmentTheory.PTOseg B ∧ YarnI3.SegmentTheory.PTOseg B = YarnI3.Traces.PTO₁ R
+'YarnBridge.segment_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.segment_logical_comparison (B : YarnI3.SegmentTheory.Reliable) :
+  ∃ H wf S, YarnI3.Plain.ordinal S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf = YarnI3.SegmentTheory.PTOseg B
+'YarnBridge.segment_logical_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.pure_iff_checked (D : YarnI3.Presentation) : YarnBridge.PureProof D ↔ ∃ d, D.Proves d
+'YarnBridge.pure_iff_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.PTO_eq_pure {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) (S : YarnI3.Sound) :
+  YarnI3.PTO S = YarnI3.Plain.ordinal ⋯
+'YarnBridge.PTO_eq_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.checker_independent {Q : YarnI3.Presentation → Prop}
+  (same : ∀ (D : YarnI3.Presentation), Q D ↔ YarnI3.Plain.Consequence D) (S : YarnI3.Sound) :
+  ∃ R, YarnI3.PTO S = YarnI3.Plain.ordinal R
+'YarnBridge.checker_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.version_strict (C : YarnI3.Normal.Convention) {H : YarnI3.Dyadic.Periods}
+  (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) : YarnI3.Plain.ordinal ⋯ < YarnI3.LTY H wf
+'YarnBridge.version_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.cofinal_strict {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt) :
+  YarnI3.Plain.ordinal ⋯ < YarnI3.LTY H wf
+'YarnBridge.cofinal_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.cofinal_comparison (R : YarnI3.Traces.Reliable) :
+  ∃ H wf S, YarnI3.Plain.ordinal S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf = YarnI3.Traces.PTO₁ R
+'YarnBridge.cofinal_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.cofinal_iff_target : (∃ H wf S, YarnI3.Plain.ordinal S < YarnI3.LTY H wf) ↔ YarnI3.Target
+'YarnBridge.cofinal_iff_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.strict_of_stable {D : YarnI3.Tower} (p : YarnI3.Dyadic.StableRows D) (wf : WellFounded D.lt) :
+  ∃ S, YarnI3.Plain.ordinal S < YarnI3.Dyadic.sequenceOrdinal D wf
+'YarnBridge.strict_of_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.manuscript_iff : YarnBridge.ManuscriptTarget ↔ YarnI3.Target
+'YarnBridge.manuscript_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.manuscript_iff_sound : YarnBridge.ManuscriptTarget ↔ YarnI3.Traces.Reliable
+'YarnBridge.manuscript_iff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.manuscript (R : YarnI3.Traces.Reliable) :
+  Laver.LT ∧
+    ∃ D x wf S B,
+      YarnI3.Plain.ordinal S < YarnI3.Dyadic.sequenceOrdinal D wf ∧
+        YarnI3.Dyadic.sequenceOrdinal D wf = YarnI3.Traces.PTO₁ R ∧ YarnI3.Traces.PTO₁ R = YarnI3.SegmentTheory.PTOseg B
+'YarnBridge.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.v30_comparison (U : F1.Finite.Family.Unbounded) (wf : WellFounded (YarnI3.Dyadic.fromTerms U).lt) :
+  ∃ S, YarnI3.Plain.ordinal S < YarnI3.Dyadic.sequenceOrdinal (YarnI3.Dyadic.fromTerms U) wf
+'YarnBridge.v30_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_of_models (h : YarnI3.Absoluteness.WidthModels) : YarnI3.Target
+'YarnBridge.target_of_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_of_segment_models (h : YarnI3.Absoluteness.SegmentModels) : YarnI3.Target
+'YarnBridge.target_of_segment_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.manuscript_of_models (h : YarnI3.Absoluteness.WidthModels) :
+  ∃ H wf S, YarnI3.Plain.ordinal S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf = YarnI3.Traces.PTO₁ ⋯
+'YarnBridge.manuscript_of_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_of_wellFounded {X : Type} (A : F1PA.Sets.World X) (wf : WellFounded A.rel)
+  (h : ∀ (k : Nat), YarnI3.Traces.HoldsAt A k) : YarnI3.Target
+'YarnBridge.target_of_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_of_wellFounded_segments {X : Type} (A : F1PA.Sets.World X) (wf : WellFounded A.rel)
+  (h : ∀ (k : Nat), YarnI3.SegmentTheory.HoldsAt A (k + 1)) : YarnI3.Target
+'YarnBridge.target_of_wellFounded_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.ordinary_strict {H : YarnI3.Dyadic.Periods} (wf : WellFounded (YarnI3.Dyadic.yarn H).lt)
+  {C : YarnI3.Normal.Convention} (S : YarnI3.Ordinary.Reliable C) : YarnI3.Ordinary.ordinal S < YarnI3.LTY H wf
+'YarnBridge.ordinary_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.ordinary_comparison (R : YarnI3.Traces.Reliable) :
+  ∃ H wf S,
+    YarnI3.Ordinary.ordinal S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf = (YarnI3.WO.sup (YarnI3.Traces.fragment R)).typeOf
+'YarnBridge.ordinary_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.ordinary_iff_sound : (∃ H wf S, YarnI3.Ordinary.ordinal S < YarnI3.LTY H wf) ↔ YarnI3.Traces.Reliable
+'YarnBridge.ordinary_iff_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.records_above (R : YarnI3.Traces.Reliable) (S : YarnI3.Sound) :
+  ∃ k,
+    ∀ (j : Nat),
+      k ≤ j →
+        YarnI3.PTO S < (YarnI3.Bounded.KB.wordFamily ⋯ j).typeOf ∧
+          (YarnI3.Bounded.KB.wordFamily ⋯ j).typeOf < YarnI3.Traces.PTO₁ R
+'YarnBridge.records_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.finite_widths (R : YarnI3.Traces.Reliable) (B : YarnI3.SegmentTheory.Reliable) (S : YarnI3.Sound) :
+  ∃ k,
+    ∀ (j : Nat),
+      k ≤ j →
+        YarnI3.PTO S < (YarnI3.Traces.fragment R j).typeOf ∧
+          (YarnI3.Traces.fragment R j).typeOf < YarnI3.Traces.PTO₁ R ∧
+            YarnI3.PTO S < (YarnI3.SegmentTheory.fragment B j).typeOf ∧
+              (YarnI3.SegmentTheory.fragment B j).typeOf < YarnI3.SegmentTheory.PTOseg B
+'YarnBridge.finite_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.single_order (R : YarnI3.Traces.Reliable) :
+  ∃ H wf S k D p,
+    YarnI3.Traces.AtWidth k D ∧
+      YarnI3.SegmentTheory.AtWidth k D ∧
+        YarnI3.PTO S < (D.order p).typeOf ∧
+          (D.order p).typeOf < YarnI3.LTY H wf ∧ ∃ x, ∀ (d : YarnI3.Checked), YarnI3.orders S d ≤ (D.order p).cut x
+'YarnBridge.single_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.target_iff_one : YarnI3.Target ↔ WellFounded YarnI3.Bounded.KB.Series.test.lt
+'YarnBridge.target_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.manuscript_iff_one : YarnBridge.ManuscriptTarget ↔ WellFounded YarnI3.Bounded.KB.Series.test.lt
+'YarnBridge.manuscript_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.of_one (h : WellFounded YarnI3.Bounded.KB.Series.test.lt) :
+  ∃ H wf S, YarnI3.PTO S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf < (YarnI3.Bounded.KB.Series.test.order ⋯).typeOf
+'YarnBridge.of_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.test_not_i3 (R : YarnI3.Traces.Reliable) : ¬YarnI3.Plain.Consequence YarnI3.Bounded.KB.Series.test
+'YarnBridge.test_not_i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.separating_order (R : YarnI3.Traces.Reliable) :
+  ∃ k D,
+    D.sound ∧
+      YarnI3.Traces.AtWidth k D ∧
+        YarnI3.SegmentTheory.AtWidth k D ∧ ¬YarnI3.Plain.Consequence D ∧ ∀ (d : Nat), ¬D.Proves d
+'YarnBridge.separating_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.universal_trace_chain (R : YarnI3.Traces.uniform.Reliable) :
+  ∃ H wf S, YarnI3.PTO S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf < YarnI3.Traces.uniform.ordinal R
+'YarnBridge.universal_trace_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.universal_segment_chain (R : YarnI3.SegmentTheory.uniform.Reliable) :
+  ∃ H wf S, YarnI3.PTO S < YarnI3.LTY H wf ∧ YarnI3.LTY H wf < YarnI3.SegmentTheory.uniform.ordinal R
+'YarnBridge.universal_segment_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY₁_gt_ZFC_I3_of_exists (h : ∃ H, WellFounded (YarnI3.Dyadic.yarn H).lt) :
+  ∃ H wf S, YarnI3.LTY H wf > YarnI3.PTO S
+'YarnBridge.LTY₁_gt_ZFC_I3_of_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY₁_gt_PTO_ZFC_I3 (sound_T₁ : ∀ (D : YarnI3.Presentation), YarnI3.Traces.Proves D → D.sound) :
+  ∃ H wf S, YarnI3.LTY H wf > YarnI3.PTO S
+'YarnBridge.LTY₁_gt_PTO_ZFC_I3' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY₁_gt_PTO_ZFC_I3_iff :
+  (∃ H wf S, YarnI3.LTY H wf > YarnI3.PTO S) ↔ ∀ (D : YarnI3.Presentation), YarnI3.Traces.Proves D → D.sound
+'YarnBridge.LTY₁_gt_PTO_ZFC_I3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY₁_gt_PTO_ZFC_I3_iff_WF :
+  (∃ H wf S, YarnI3.LTY H wf > YarnI3.PTO S) ↔ WellFounded YarnI3.Bounded.KB.Series.test.lt
+'YarnBridge.LTY₁_gt_PTO_ZFC_I3_iff_WF' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 681 declarations, including 480 theorems, in 88 modules. Axioms [propext, Classical.choice, Quot.sound]
+Audited modules [YarnBridge.Histories,
+ YarnBridge.Pieces,
+ YarnBridge.Adjacent,
+ YarnBridge.Formula,
+ YarnBridge.ExtensionReader,
+ YarnBridge.ExtendValue,
+ YarnBridge.OldQuantifier,
+ YarnBridge.RankBridge,
+ YarnBridge.GroundTerms,
+ YarnBridge.RankRule,
+ YarnBridge.Named,
+ YarnBridge.UnionEntries,
+ YarnBridge.TwoRanks,
+ YarnBridge.OldAssignments,
+ YarnBridge.RankSyntax,
+ YarnBridge.LocalForcing,
+ YarnBridge.Cuts,
+ YarnBridge.Scoring,
+ YarnBridge.LocalGround,
+ YarnBridge.Claims,
+ YarnBridge.BaseSets,
+ YarnBridge.LocalCode,
+ YarnBridge.PrefixOrder,
+ YarnBridge.CriticalOrder,
+ YarnBridge.Collect,
+ YarnBridge.DownNumbers,
+ YarnBridge.CriticalStep,
+ YarnBridge.Conclusion,
+ YarnBridge.RankTotal,
+ YarnBridge.TreeSyntax,
+ YarnBridge.WalkRule,
+ YarnBridge.Tree,
+ YarnBridge.UpNumbers,
+ YarnBridge.FromBase,
+ YarnBridge.GroundNumbers,
+ YarnBridge.Identity,
+ YarnBridge.DirectStop,
+ YarnBridge.Extends,
+ YarnBridge.TreeStep,
+ YarnBridge.FromTraces,
+ YarnBridge.Fall,
+ YarnBridge.SerialTree,
+ YarnBridge.GroundJump,
+ YarnBridge.OneOrder,
+ YarnBridge.CriticalLift,
+ YarnBridge.ChoiceI3,
+ YarnBridge.InternalMove,
+ YarnBridge.ForcedValue,
+ YarnBridge.Branch,
+ YarnBridge.Comparison,
+ YarnBridge.ForceBounds,
+ YarnBridge.Descending,
+ YarnBridge.ChoiceOn,
+ YarnBridge.ForcedReserve,
+ YarnBridge.AlignedSteps,
+ YarnBridge.Logical,
+ YarnBridge.BranchLists,
+ YarnBridge.BoundWitnesses,
+ YarnBridge.Normalized,
+ YarnBridge.Value,
+ YarnBridge.TraceEquivalence,
+ YarnBridge.PartialLift,
+ YarnBridge.TestBounds,
+ YarnBridge.PosetTerms,
+ YarnBridge.MoveGraph,
+ YarnBridge.KeepElementarity,
+ YarnBridge.TreeI3,
+ YarnBridge.Through,
+ YarnBridge.Checkers,
+ YarnBridge.Tip,
+ YarnBridge.Compile,
+ YarnBridge.CoherentIdentity,
+ YarnBridge.FromModels,
+ YarnBridge.FromSegments,
+ YarnBridge.FiniteWidths,
+ YarnBridge.Manuscript,
+ YarnBridge.Ordinary,
+ YarnBridge.BranchLimit,
+ YarnBridge.LocalAligned,
+ YarnBridge.PairCover,
+ YarnBridge.FixedBelow,
+ YarnBridge.BothSchemes,
+ YarnBridge.NoFirst,
+ YarnBridge.UnionElementary,
+ YarnBridge.FirstStage,
+ YarnBridge.OldTable,
+ YarnBridge.StablePrefix,
+ YarnBridge.DecodeTip]

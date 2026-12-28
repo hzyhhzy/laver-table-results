@@ -1,0 +1,10 @@
+name = "YarnChoice"
+version = "0.1.0"
+defaultTargets = ["YarnChoice"]
+
+[[require]]
+name = "lt"
+path = ".vendor/lt"
+
+[[lean_lib]]
+name = "YarnChoice"

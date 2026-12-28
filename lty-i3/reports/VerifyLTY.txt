@@ -1,0 +1,14 @@
+YarnBridge.LTY_gt_PTO (H : Periods) (wf : WellFounded (yarn H).lt) : PTO ⋯ < LTY H wf
+'YarnBridge.LTY_gt_PTO' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY₁_gt_PTO_ZFC_I3 (sound_T₁ : ∀ (D : Presentation), Traces.Proves D → D.sound) : ∃ H wf S, LTY H wf > PTO S
+'YarnBridge.LTY₁_gt_PTO_ZFC_I3' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY₁_gt_PTO_ZFC_I3_iff : (∃ H wf S, LTY H wf > PTO S) ↔ ∀ (D : Presentation), Traces.Proves D → D.sound
+'YarnBridge.LTY₁_gt_PTO_ZFC_I3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.LTY₁_gt_PTO_ZFC_I3_iff_WF : (∃ H wf S, LTY H wf > PTO S) ↔ WellFounded Bounded.KB.Series.test.lt
+'YarnBridge.LTY₁_gt_PTO_ZFC_I3_iff_WF' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnBridge.manuscript (R : Traces.Reliable) :
+  Laver.LT ∧
+    ∃ D x wf S B,
+      Plain.ordinal S < sequenceOrdinal D wf ∧
+        sequenceOrdinal D wf = Traces.PTO₁ R ∧ Traces.PTO₁ R = SegmentTheory.PTOseg B
+'YarnBridge.manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,6 +4,8 @@
 
 ## 主要结果
 
+- **$\mathrm{LTY}_1 > \mathrm{PTO}(\mathrm{ZFC}+I3)$**，前提是一阶迹链理论对原始递归良序断言可靠。**纸面证明由[曹知秋](https://github.com/ZhiqiuCao)完成，Lean 4 形式化由曹知秋与 [hzyhhzy](https://github.com/hzyhhzy) 共同完成。** [定理与复核](lty-i3/README.zh-CN.md) · [Lean 主定理](lty-i3/bridge/YarnBridge/Conclusion.lean)
+
 - **一个 almost 3-huge 基数足以推出 $q(5)$ 存在。** 每个 3-huge 基数以下都有无界多个 almost 3-huge 基数。[首行周期 32 的证明](three-huge-boundary/ALMOST.zh-CN.md) · [两类基数的严格比较](three-huge-boundary/DESCENT.zh-CN.md)
 
 - **即使有 3-huge 基数，$q(9)$ 的存在性也没有短证明。** 假设存在 3-huge 基数，或某张表的首行周期达到 512。对每个 $k\ge9$，在 ZFC 加一个 3-huge 基数的指定演算中证明“$q(k)$ 存在”都需要超过下文的预算。[证明与 Lean 形式化](three-huge-boundary/README.zh-CN.md)

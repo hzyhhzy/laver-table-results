@@ -1,0 +1,10 @@
+name = "YarnI3"
+version = "0.1.0"
+defaultTargets = ["YarnI3"]
+
+[[require]]
+name = "F1Segments"
+path = ".vendor/F1Segments"
+
+[[lean_lib]]
+name = "YarnI3"

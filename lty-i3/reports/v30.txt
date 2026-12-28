@@ -1,0 +1,4 @@
+Checked 1014 dependency lists. The reverse implication is closed. The equivalence still requires the forward construction.
+Checked 16221 theorem declarations (12716 in project sources), including private and generated lemmas. Axioms [propext,
+ Classical.choice,
+ Quot.sound]

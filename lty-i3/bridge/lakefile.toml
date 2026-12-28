@@ -1,0 +1,14 @@
+name = "YarnBridge"
+version = "0.1.0"
+defaultTargets = ["YarnBridge"]
+
+[[require]]
+name = "YarnI3"
+path = ".."
+
+[[lean_lib]]
+name = "YarnHu"
+srcDir = ".vendor"
+
+[[lean_lib]]
+name = "YarnBridge"

@@ -1,0 +1,1296 @@
+def YarnI3.Target : Prop :=
+∃ H wf S, PTO S < LTY H wf
+def YarnI3.Sound : Prop :=
+∀ (p : Checked), p.D.sound
+def YarnI3.Presentation.Proves : Presentation → Nat → Prop :=
+fun D d => LTF.B.Prf LTF.B.Theory.zf d D.targetCode = true
+def YarnI3.Presentation.targetCode : Presentation → Nat :=
+fun D =>
+  LTF.HUGE.Standard.Template.ix
+    (LaverReflection.joinZ LaverReflection.impS choiceZ (LaverReflection.joinZ LaverReflection.impS i3Z D.woZ)
+      (LaverReflection.N 0))
+def YarnI3.I3 : {X : Type} → (X → X → Prop) → Prop :=
+fun {X} r =>
+  ∃ w l v j,
+    F1PA.Sets.Omega r w ∧
+      F1PA.Sets.Limit r l ∧ r w l ∧ F1PA.Sets.Level r l v ∧ F1PA.Sets.Elem r j v v ∧ ∃ a, r a l ∧ ¬F1PA.Sets.At r j a a
+def YarnI3.UniformExclusion : Dyadic.Periods → Prop :=
+fun H => ∃ m, ∀ (p : Checked), ExclusionAt H m p.D
+def YarnI3.ExclusionAt : Dyadic.Periods → Nat → Presentation → Prop :=
+fun H m D =>
+  ∃ h s b, 6 ≤ h ∧ Dyadic.time h 0 ≤ s ∧ b ≤ Dyadic.c H (s + m) ∧ ¬(Dyadic.budget H h).Terminal D.lt D.need s b
+YarnI3.strict_iff_anchor (H : Dyadic.Periods) (wf : WellFounded (Dyadic.yarn H).lt) (S : Sound) :
+  PTO S < LTY H wf ↔ ∃ m, ∀ (p : Checked), orders S p ≤ ((Dyadic.yarn H).order wf).cut (Dyadic.anchor H m)
+YarnI3.LTY_gt_PTO_of_exclusion (H : Dyadic.Periods) (wf : WellFounded (Dyadic.yarn H).lt) (S : Sound)
+  (e : UniformExclusion H) : PTO S < LTY H wf
+YarnI3.target_of_exclusion (H : Dyadic.Periods) (wf : WellFounded (Dyadic.yarn H).lt) {X : Type} (A : F1PA.Sets.World X)
+  (zf : LTF.B.Satisfies A.rel LTF.B.Theory.zf) (ac : ChoiceIn A.rel) (large : I3 A.rel) (e : UniformExclusion H) :
+  Target
+'YarnI3.target_of_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Dyadic.Trial.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.PR.Checks.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Presentation.proof_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Dyadic.total_of_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+def YarnI3.Universal.Supply : Dyadic.Periods → Prop :=
+fun H =>
+  ∀ (h k n : Nat),
+    2 ≤ h → Nonempty (Universal.System H h (Dyadic.time h k) (Dyadic.c H (Dyadic.time h k + Dyadic.width h n)))
+structure YarnI3.Universal.Reader {X : Type} (A : F1PA.Sets.World X) : Type
+number of parameters: 2
+fields:
+  YarnI3.Universal.Reader.V : F1PA.Reading.Interpretation A.NatIn X
+  YarnI3.Universal.Reader.mem : self.V.mem = A.rel
+  YarnI3.Universal.Reader.name : ∀ (i : A.NatIn), self.V.name i = i.val
+  YarnI3.Universal.Reader.start : ∃ s, self.V.good s
+  YarnI3.Universal.Reader.zf : self.V.ZFData F1PA.Kind.seg
+  YarnI3.Universal.Reader.ind : Universal.TapeInduction self.V
+constructor:
+  YarnI3.Universal.Reader.mk {X : Type} {A : F1PA.Sets.World X} (V : F1PA.Reading.Interpretation A.NatIn X)
+    (mem : V.mem = A.rel) (name : ∀ (i : A.NatIn), V.name i = i.val) (start : ∃ s, V.good s)
+    (zf : V.ZFData F1PA.Kind.seg) (ind : Universal.TapeInduction V) : Universal.Reader A
+YarnI3.Universal.plenty {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (S : Sound) (bad : ¬PTO S < LTY H wf)
+  (h k n : Nat) (l : 2 ≤ h) : ∃ U, n + 1 < U.A.L ∧ Dyadic.Fan H (U.A.atStage 0) h n (Dyadic.powerColumn H h k)
+YarnI3.Universal.impossible {X : Type} (A : F1PA.Sets.World X) (reader : Universal.Reader A) (ac : ChoiceIn A.rel)
+  (large : I3 A.rel) {R : A.NatIn → A.NatIn → Prop} (rep : Inner.Represented A R) (g : Universal.Good R) : False
+YarnI3.Universal.target_of_no_supply {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt)
+  (linear : ∀ (p : Checked), Linear p.D.lt) (no : ¬Universal.Supply H) : Target
+'YarnI3.Universal.plenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Universal.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Universal.need_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Universal.target_of_no_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Inner.no_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+def YarnI3.Universal.Rich : Dyadic.Periods → Prop :=
+fun H => ∀ (f : Nat → Nat) (h k n : Nat), 2 ≤ h → ∃ U, Universal.SystemFor.Fast U f
+structure YarnI3.Arithmetic.Work {H : Dyadic.Periods} {P : Domain H} (A : Arithmetic P) : Type 1
+number of parameters: 3
+fields:
+  YarnI3.Arithmetic.Work.Y : Type
+  YarnI3.Arithmetic.Work.W : F1PA.Sets.World self.Y
+  YarnI3.Arithmetic.Work.V : F1PA.Reading.Interpretation A.X self.Y
+  YarnI3.Arithmetic.Work.C : A.Copy self.W
+  YarnI3.Arithmetic.Work.mem : self.V.mem = self.W.rel
+  YarnI3.Arithmetic.Work.name : ∀ (i : A.X), self.V.name i = (self.C.bar i).val
+  YarnI3.Arithmetic.Work.start : ∃ s, self.V.good s
+  YarnI3.Arithmetic.Work.zf : self.V.ZFData F1PA.Kind.seg
+  YarnI3.Arithmetic.Work.rows : A.Observed (self.V.CheckRow F1PA.Kind.seg)
+  YarnI3.Arithmetic.Work.record : Inner.Represented self.W self.C.records
+  YarnI3.Arithmetic.Work.ac : ChoiceIn self.W.rel
+  YarnI3.Arithmetic.Work.large : I3 self.W.rel
+constructor:
+  YarnI3.Arithmetic.Work.mk {H : Dyadic.Periods} {P : Domain H} {A : Arithmetic P} (Y : Type) (W : F1PA.Sets.World Y)
+    (V : F1PA.Reading.Interpretation A.X Y) (C : A.Copy W) (mem : V.mem = W.rel)
+    (name : ∀ (i : A.X), V.name i = (C.bar i).val) (start : ∃ s, V.good s) (zf : V.ZFData F1PA.Kind.seg)
+    (rows : A.Observed (V.CheckRow F1PA.Kind.seg)) (record : Inner.Represented W C.records) (ac : ChoiceIn W.rel)
+    (large : I3 W.rel) : A.Work
+YarnI3.Arithmetic.counter {H : Dyadic.Periods} {P : Domain H} (D : Digits P) (p : P.Populated)
+  (wf : WellFounded (Dyadic.yarn H).lt) (S : Sound) (bad : ¬PTO S < LTY H wf) :
+  ∃ A, A.D = D ∧ Universal.Good A.stream ∧ ¬Nonempty A.Work
+YarnI3.Arithmetic.target {H : Dyadic.Periods} {P : Domain H} (D : Digits P) (p : P.Populated)
+  (wf : WellFounded (Dyadic.yarn H).lt) (build : ∀ (u : Rapid P), Nonempty { D := D, u := u }.Work) : Target
+'YarnI3.Arithmetic.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Label.Clause.close {H : Dyadic.Periods} {W : Scene H} {i : W.Ix} {b : Bool} {P : Domain H} (F : Label.Clause P)
+  {n : Nat} {C : Nat → Label.Col} {p : (P W).α} {X : Label.Road W} {e : Label.Duo W} (m : F.cost ≤ n) (high : n ≤ W.h)
+  (wide : n ≤ W.d i) (t : W.Block i n C) (h : (P W).ok i (C 0 0) p) (a : (F.active.test W).holds i (C 0) p)
+  (f : Label.From i (C 0) e X) (j : (Label.Pair H W).ok i (C 0 0) e) (g : ((F.B b).test W).holds i (C 0) (p, e))
+  (r : ((F.KB b).test W).holds i (C 0) (p, X 6)) : False
+YarnI3.Label.Seed.record_ok {H : Dyadic.Periods} {W : Scene H} {i : W.Ix} {u : Nat} {P : Domain H} {F : Label.Clause P}
+  (a : Label.Seed F i) (f : a.Fits u) : Label.ok i u (a.record f)
+YarnI3.Label.Seed.enter {H : Dyadic.Periods} {W : Scene H} {i : W.Ix} {P : Domain H} {F : Label.Clause P}
+  {U V : Label.Col} (a : Label.Seed F i) (e : F1PA.Machine.Ray.Edge (W.cap i) W.h U V) (g : 6 ≤ W.h) (f : a.Fits (U 0))
+  (h : Cell.free i U a.c) (t : a.common U) (p : a.passes false U) : ∃ z, Label.full i V (a.record z)
+'YarnI3.Label.Seed.record_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Label.Seed.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Label.Seed.full_after {H : Dyadic.Periods} {W : Scene H} {i : W.Ix} {P : Domain H} {F : Label.Clause P}
+  (a : Label.Seed F i) {C : Nat → Label.Col} {n : Nat} (h : a.Prior (C 0)) (g : W.Block i (n + 3) C)
+  (t : Label.Aligned a.R (n + 3) C) (l : F.length ≤ n) (r : n ≤ W.h) (d : n ≤ W.d i) (p : a.active (C 0))
+  (e : Cell.free i (C 0) a.c) : Label.full i (C (n + 3)) (a.record ⋯)
+YarnI3.Label.Seed.compare {H : Dyadic.Periods} {W : Scene H} {i : W.Ix} {P : Domain H} {F : Label.Clause P}
+  {x y : Label W} {U : Label.Col} {b : Bool} {n : Nat} {C : Nat → Label.Col} (a : Label.Seed F i) (p : a.Prior U)
+  (g : W.Block i n C) (t : Label.Aligned a.R n C) (s : F1PA.Machine.Ray.Edge (W.cap i) W.h U (C 0))
+  (k : Label.Sync a.R U (C 0)) (l : F.length ≤ n) (r : n ≤ W.h) (d : n ≤ W.d i) (h : a.active U) (q : a.eligible U x y)
+  (f : Label.full i U x) (fy : Label.full i U y)
+  (yes :
+    ((F.origin b).test W).holds i (C 0)
+      (a.args (C 0 0), Label.move a.R (U 0) (C 0 0) x, Label.prolong i (U 0) (C 0 0) y))
+  (no : (a.record ⋯).value (!b) U x y) : False
+'YarnI3.Label.Seed.full_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Label.Seed.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Label.Prepared.actual {H : Dyadic.Periods} {W : Scene H} {i : W.Ix} {P : Domain H} {F : Label.Clause P}
+  {U : Label.Col} (A : Label.Prepared F i U) {n : Nat} (l : n ≤ W.d i) :
+  ∃ a h, a.R = A.row (Scene.Route.refl i) n ∧ a.d = A.d ∧ a.c = A.c ∧ a.p = A.p ∧ A.table.get n = a.record ⋯
+YarnI3.Label.Prepared.available {H : Dyadic.Periods} {W : Scene H} {i : W.Ix} {P : Domain H} {F : Label.Clause P}
+  {U : Label.Col} (A : Label.Prepared F i U) : Label.Table.available i U A.table
+'YarnI3.Label.Prepared.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Label.Fields.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Coordinated.create {H : Dyadic.Periods} {P : Domain H} (p : P.Populated) {B : Marked (Originals P)}
+  (h : B.Open) : ∃ u, u.yes fun a => a.initial B
+YarnI3.Coordinated.pair_exists {H : Dyadic.Periods} {P Q : Domain H} (u : Coordinated P)
+  (e : Argument P (Domain.number H)) (x : Argument P Q) {g : P.Map Q} (h : g.Onto) :
+  ∃ y, u.paired e x ((Argument.single y).via g)
+YarnI3.Coordinated.comprehension {H : Dyadic.Periods} {P Q : Domain H} {u : Coordinated P} {F : Label.Clause Q}
+  {e : NumArg P} {v : Argument P Q} {d c : PosArg P} {g : P.Map (Label.space H)} (onto : g.Onto) (a : u.test v F.active)
+  (f : u.Free c) (k : u.allows e d c) :
+  ∃ z,
+    u.Full z ∧
+      u.Same (Argument.cell z) c ∧
+        ∀ (x x' y : ObjArg P),
+          u.paired e x x' →
+            u.Full x →
+              u.Full y →
+                (u.Reads true z x y ↔ u.Le (Argument.cell x) d ∧ u.Below (Argument.cell y) c ∧ u.Sat F true v x' y)
+'YarnI3.Coordinated.create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Coordinated.paired.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Coordinated.comprehension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Arithmetic.stream_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Arithmetic.Env.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Arithmetic.induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Arithmetic.tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Arithmetic.Work.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.Rapid.obtain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnI3.larger_than_PTO' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SortOf.Ambient.binary {H : Dyadic.Periods} {P : Domain H} {u : Coordinated P} (V : SortOf.Ambient u)
+  {cut s : SortOf.Obj u} {p : SortOf.Obj u × SortOf.Obj u → Unit → Prop}
+  (l : F1PA.Labels.Cut.Local V.space.bare F1PA.Labels.Cut.Pair p) (fix : V.Fixed cut) (g : cut.Lower (V.h cut))
+  (h : s.Lower cut) :
+  ∃ t, t.Lower (V.h cut) ∧ ∀ (x y : SortOf.Obj u), V.zero.child x s → V.zero.child y s → (t.R x y ↔ p (x, y) ())
+'YarnI3.SortOf.Ambient.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SortOf.Pilot.rich {H : Dyadic.Periods} {P : Domain H} {u : Coordinated P} {V : SortOf.Ambient u}
+  (K : SortOf.Pilot V) {i b : Nat} (h : i < b) : (K.board b i).Rich
+'YarnI3.SortOf.Pilot.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SortOf.Pilot.inclusion {H : Dyadic.Periods} {P : Domain H} {u : Coordinated P} {V : SortOf.Ambient u}
+  (K : SortOf.Pilot V) {i b : Nat} (h : i + 1 < b) :
+  (K.board b i).Inclusion (K.board b (i + 1)) (F1PA.Labels.Cut.Chain.inc ⋯)
+'YarnI3.SortOf.Pilot.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.RowModel.zf {X Y : Type} {B : F1PA.Labels.Board X} {C : F1PA.Labels.Board Y} {f : X → Y} (M : RowModel B)
+  (I : B.Inclusion C f) : LTF.HUGE.Standard.PureZF M.mem
+'YarnI3.RowModel.zf' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Cell.first_run {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (rich : Universal.Rich H)
+  (f : Nat → Nat) (n : Nat) : ∃ o R, R.Ready n o.C ∧ (Cell.starting H).holds o.W o.i n o.C R o.x ∧ o.W.sys.Fast f
+'YarnI3.Cell.first_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Concrete.tower {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (s : Universal.Rich H) :
+  ∃ u, Nonempty (SortOf.Pilot (Concrete.ambient u))
+'YarnI3.Concrete.tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Concrete.pure_model {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (s : Universal.Rich H) :
+  ∃ X r, Nonempty X ∧ LTF.HUGE.Standard.PureZF r
+'YarnI3.Concrete.pure_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.interior {H : Dyadic.Periods} {W : Scene H} (i : W.Ix) {a b : Nat} (p : a ≤ b) (r : Nat) :
+  Scene.Route.raise (ArrayRows.part i a r) (ArrayRows.part i b r) = ArrayRows.part i (b + 1) r
+'YarnI3.ArrayRows.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.boundary {H : Dyadic.Periods} {W : Scene H} (i : W.Ix) {b : Nat}
+  (p : ArrayRows.index W.h (b + 1) ≤ (W.stage i).t) (a : Nat) :
+  Scene.Route.raise (ArrayRows.part i b (b + 1)) (ArrayRows.part i a (b + 1)) = ArrayRows.part i a b
+'YarnI3.ArrayRows.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Room.exit_low {H : Dyadic.Periods} {W : Scene H} {i j : W.Ix} {n a : Nat} {D : W.Route i j} {v : Nat}
+  (p : ArrayRows.Room D n) (e : a ≤ v) (u : ArrayRows.tag a (v + 1) ≤ W.d j) (l : 0 < n) :
+  Cell.map (ArrayRows.localRow D a (v + 1)) (ArrayRows.young D v) = ArrayRows.upper D 0
+'YarnI3.ArrayRows.Room.exit_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Plot.exist {H : Dyadic.Periods} (G : ArrayRows.Matrix H) (wf : WellFounded (Dyadic.yarn H).lt)
+  (s : Universal.Rich H) : ∃ u, ArrayRows.Plot.Meets G u ∧ u.rapid.Verified
+'YarnI3.ArrayRows.Plot.exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.pilot {H : Dyadic.Periods} (M : ArrayRows.Model H) : SortOf.Pilot M.base
+'YarnI3.ArrayRows.Model.pilot' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.graph_table {H : Dyadic.Periods} (M : ArrayRows.Model H) (q : NumArg (Concrete.names H))
+  (x y : SortOf.Obj M.u) :
+  (SortOf.Env.point (M.chart q)).R x y ↔
+    x.AtMost (M.pilot.step (M.extra + 2)) ∧ y.Lower (M.pilot.step (M.extra + 4)) ∧ M.action q x = y
+'YarnI3.ArrayRows.Model.graph_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.Raises.chart {H : Dyadic.Periods} {M : ArrayRows.Model H} {f g h : NumArg (Concrete.names H)}
+  (s : M.Raises f g h) {x y : SortOf.Obj M.u} (l : x.AtMost (M.pilot.step (M.extra + 3)))
+  (k : y.Lower (M.pilot.step (M.extra + 5))) : (M.action f (SortOf.Env.point (M.chart g))).R x y ↔ M.action h x = y
+'YarnI3.ArrayRows.Model.Raises.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.RowModel.elementary {X Y : Type} {B : F1PA.Labels.Board X} {C : F1PA.Labels.Board Y} {f : X → Y}
+  (E : RowModel.IsMap B C f) (M : RowModel B) (N : RowModel C) (p : LTF.B.Fm) (s : Nat → M.Set) :
+  LTF.B.Fm.Holds M.mem s p ↔ LTF.B.Fm.Holds N.mem (fun i => M.send N E (s i)) p
+'YarnI3.RowModel.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.RowModel.pullback {X Y : Type} {B : F1PA.Labels.Board X} {C : F1PA.Labels.Board Y} {f : X → Y} (M : RowModel B)
+  (N : RowModel C) (I : B.Inclusion C f) {x : M.Set} {y : N.Set}
+  (h : ∀ (z : N.Set), N.mem z y → N.mem z (M.inc N I x)) : ∃ a, M.inc N I a = y
+'YarnI3.RowModel.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SortOf.Ambient.transported {H : Dyadic.Periods} {P : Domain H} {u : Coordinated P} (V : SortOf.Ambient u)
+  {x y : SortOf.Obj u} (h : (V.h x).Same y) : RowModel.IsMap (V.space.board x) (V.space.board y) (V.move h)
+'YarnI3.SortOf.Ambient.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SortOf.Pilot.up_slice {H : Dyadic.Periods} {P : Domain H} {n : Nat} {u : Coordinated P} {V : SortOf.Ambient u}
+  (K : SortOf.Pilot V) {d : SortOf.Obj u} (p : K.Room n d) : K.up n (K.slice p) = K.slice ⋯
+'YarnI3.SortOf.Pilot.up_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.inner_row {H : Dyadic.Periods} (M : ArrayRows.Model H) {x y z : M.arith.X}
+  (p : LTF.A.Model.le x y) (l : LTF.A.Model.lt (LTF.A.Model.S y) z) :
+  M.Raises (M.code x z) (M.code y z) (M.code (LTF.A.Model.S y) z)
+'YarnI3.ArrayRows.Model.inner_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.back_row {H : Dyadic.Periods} (M : ArrayRows.Model H) {x y : M.arith.X}
+  (l : LTF.A.Model.lt x y) : M.Raises (M.code y (LTF.A.Model.S y)) (M.code x (LTF.A.Model.S y)) (M.code x y)
+'YarnI3.ArrayRows.Model.back_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.Raises.square {H : Dyadic.Periods} {M : ArrayRows.Model H} {f g h : NumArg (Concrete.names H)}
+  (s : M.Raises f g h) {x : SortOf.Obj M.u} (l : x.Lower (M.pilot.step 2)) :
+  M.action h (M.action f x) = M.action f (M.action g x)
+'YarnI3.ArrayRows.Model.Raises.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.stable {H : Dyadic.Periods} (M : ArrayRows.Model H) {x y v : M.arith.X} {z : SortOf.Obj M.u}
+  (e : LTF.A.Model.le x v) (l : LTF.A.Model.lt v y) (h : z.Lower (M.low v)) :
+  M.send x (LTF.A.Model.S y) z = M.send x y z
+'YarnI3.ArrayRows.Model.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.cascade {H : Dyadic.Periods} (M : ArrayRows.Model H) {x : M.arith.X} {z : SortOf.Obj M.u}
+  (h : z.Lower (M.low (LTF.A.Model.S x))) :
+  M.last (LTF.A.Model.S x) (M.send x (LTF.A.Model.S (LTF.A.Model.S x)) z) = M.last x z
+'YarnI3.ArrayRows.Model.cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.J_elem {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H) (f : NumArg (Concrete.names H))
+  (l : n + 1 < M.extra + 6) (p : LTF.B.Fm) (s : Nat → M.N n) :
+  LTF.B.Fm.Holds (M.R n) s p ↔ LTF.B.Fm.Holds (M.R (n + 1)) (fun i => M.J f l (s i)) p
+'YarnI3.ArrayRows.Model.J_elem' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.J_whole {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H) (f : NumArg (Concrete.names H))
+  (l : n + 2 < M.extra + 6) : M.J f l (M.pilot.whole n) = M.pilot.whole (n + 1)
+'YarnI3.ArrayRows.Model.J_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.J_low {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H) {x y v : M.arith.X}
+  (l : n + 1 < M.extra + 6) (h : LTF.A.Model.le x v) (k : LTF.A.Model.lt (LTF.A.Model.S v) y) :
+  M.J (M.code x y) l (M.belowSet n v) = M.belowSet (n + 1) (LTF.A.Model.S v)
+'YarnI3.ArrayRows.Model.J_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.J_last {H : Dyadic.Periods} (M : ArrayRows.Model H) {x v : M.arith.X} (h : LTF.A.Model.le x v) :
+  M.J (M.code x (LTF.A.Model.S v)) ⋯ (M.belowSet 0 v) = M.pilot.whole 0
+'YarnI3.ArrayRows.Model.J_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.J_still {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H) {x y : M.arith.X}
+  (l : n + 1 < M.extra + 6) (h : LTF.A.Model.lt x y) {z : M.N n} (k : M.R n z (M.belowSet n x)) :
+  M.J (M.code x y) l z = M.liftTo n z
+'YarnI3.ArrayRows.Model.J_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.bar_inj {H : Dyadic.Periods} (M : ArrayRows.Model H) {x y : M.arith.X} {n : Nat}
+  (h : M.bar n x = M.bar n y) : x = y
+'YarnI3.ArrayRows.Model.bar_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.omega_exact {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) (t : M.N n) :
+  (M.world n).rel t (M.world n).w ↔ ∃ i, M.bar n i = t
+'YarnI3.ArrayRows.Model.omega_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.toNat_lt {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) (x y : M.arith.X) :
+  LTF.A.Model.lt (M.toNat n x) (M.toNat n y) ↔ LTF.A.Model.lt x y
+'YarnI3.ArrayRows.Model.toNat_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SortOf.Pilot.collect_old {H : Dyadic.Periods} {P : Domain H} {u : Coordinated P} {V : SortOf.Ambient u}
+  (K : SortOf.Pilot V) {p : SortOf.Obj u → Prop} (n : Nat) (q : SortOf.Ambient.Testable p)
+  (g : ∀ (a : K.L n), p a.val → (K.Bn n).W a) :
+  ∃ t, ∀ (y : (K.row (n + 1)).Set), K.rel (n + 1) y t ↔ ∃ a, p a.val ∧ K.up n ((K.row n).val a) = y
+'YarnI3.SortOf.Pilot.collect_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Inner.of_codes {X : Type} (A : F1PA.Sets.World X) (R : A.NatIn → A.NatIn → Prop) (C : X)
+  (r : ∀ (i j : A.NatIn), A.rel (LTF.A.Model.pair i j).val C ↔ R i j) : Inner.Represented A R
+'YarnI3.Inner.of_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Universal.ArithIso.good {X Y : Type} [LTF.A.Model.Ops X] [LTF.A.Model.Ops Y] (D : Universal.ArithIso X Y)
+  {R : X → X → Prop} (e : Universal.Good R) : Universal.Good (D.pull R)
+'YarnI3.Universal.ArithIso.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.copy {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) : M.arith.Copy (M.world n)
+'YarnI3.ArrayRows.Model.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.records {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) :
+  Inner.Represented (M.world n) (M.copy n).records
+'YarnI3.ArrayRows.Model.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.actual_map {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) (ok : M.arith.u.Verified) :
+  ∃ q f F,
+    LTF.HUGE.Rows.TheoremAt LTF.HUGE.Rows.plain (Universal.denyCode q) ∧
+      F1PA.Sets.Maps (M.R n) F (M.world n).w (M.world n).w ∧
+        (∀ (i : M.arith.X), F1PA.Sets.At (M.R n) F (M.bar n i) (M.bar n (f i))) ∧
+          ∀ (i : M.arith.X), Universal.Confirm q (f i) (f (LTF.A.Model.S i))
+'YarnI3.ArrayRows.Model.actual_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.valid_records {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) (ok : M.arith.u.Verified) :
+  Universal.Good (M.copy n).records
+'YarnI3.ArrayRows.Model.valid_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.obstruction {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) (ok : M.arith.u.Verified)
+  (e : ArrayRows.Model.Extension (M.world n)) : False
+'YarnI3.ArrayRows.Model.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.target_of_extensions {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt)
+  (models : ∀ (F : ArrayRows.Model H), ∃ n, Nonempty (ArrayRows.Model.Extension (F.world n))) : Target
+'YarnI3.ArrayRows.Model.target_of_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.strict_of_extensions {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (r : Sound)
+  (models : ∀ (F : ArrayRows.Model H), ∃ n, Nonempty (ArrayRows.Model.Extension (F.world n))) : PTO r < LTY H wf
+'YarnI3.ArrayRows.Model.strict_of_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.whole_frame {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) :
+  F1PA.Sets.Frame (M.R (n + 1)) (M.pilot.whole n)
+'YarnI3.ArrayRows.Model.whole_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.low_frame {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) (x : M.arith.X) :
+  F1PA.Sets.Frame (M.R n) (M.belowSet n x)
+'YarnI3.ArrayRows.Model.low_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.critical_order {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) {x y : M.arith.X}
+  (h : LTF.A.Model.lt x y) : M.R n (M.κ n x) (M.κ n y)
+'YarnI3.ArrayRows.Model.critical_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.critical_move {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H) (l : n + 1 < M.extra + 6)
+  {x y v : M.arith.X} (h : LTF.A.Model.le x v) (k : LTF.A.Model.lt (LTF.A.Model.S v) y) :
+  M.J (M.code x y) l (M.κ n v) = M.κ (n + 1) (LTF.A.Model.S v)
+'YarnI3.ArrayRows.Model.critical_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.critical_exit {H : Dyadic.Periods} (M : ArrayRows.Model H) {x v : M.arith.X}
+  (h : LTF.A.Model.le x v) : M.J (M.code x (LTF.A.Model.S v)) ⋯ (M.κ 0 v) = M.Λ 0
+'YarnI3.ArrayRows.Model.critical_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.Graph.elementary {H : Dyadic.Periods} {n : Nat} {M : ArrayRows.Model H}
+  {f : NumArg (Concrete.names H)} {l : n + 1 < M.extra + 6} {V : M.N n} {G : M.N (n + 1)} (g : M.Graph f l V G)
+  (p : M.Protected f l) : F1PA.Sets.Elem (M.R (n + 1)) G (M.liftTo n V) (M.J f l V)
+'YarnI3.ArrayRows.Model.Graph.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.directory_exists {H : Dyadic.Periods} (M : ArrayRows.Model H) :
+  ∃ t,
+    t.Same (M.pilot.step (M.extra + 5)) ∧
+      ∀ (i : M.arith.X) (y : SortOf.Obj M.u), t.R (M.betaN i) y ↔ y = SortOf.Env.point (M.chart (M.arg i))
+'YarnI3.ArrayRows.Model.directory_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.full_of_display {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H) {z : SortOf.Obj M.u}
+  {f : NumArg (Concrete.names H)} (l : n + 1 < M.extra + 6) (r : M.Displays n z f) : ∃ g, M.Full f l g
+'YarnI3.ArrayRows.Model.full_of_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.Full.elementary {H : Dyadic.Periods} {n : Nat} {M : ArrayRows.Model H}
+  {f : NumArg (Concrete.names H)} {l : n + 1 < M.extra + 6} {g : M.N (n + 2)} (h : M.Full f l g)
+  (k : n + 2 < M.extra + 6) (p : M.Protected f k) : F1PA.Sets.Elem (M.R (n + 2)) g (M.origin n) (M.pilot.whole (n + 1))
+'YarnI3.ArrayRows.Model.Full.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.Full.transported {H : Dyadic.Periods} {n : Nat} {M : ArrayRows.Model H} {l : n + 1 < M.extra + 6}
+  {f : NumArg (Concrete.names H)} {v : M.N (n + 2)} {a b : NumArg (Concrete.names H)} (h : M.Full f l v)
+  (k : n ≤ M.extra + 2) (s : M.Raises a f b) : M.Full b ⋯ (M.J a ⋯ v)
+'YarnI3.ArrayRows.Model.Full.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.graph_application {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H)
+  {f a b : NumArg (Concrete.names H)} (k : n ≤ M.extra + 1) (s : M.Raises a f b) :
+  M.J a ⋯ (M.fullGraph n ⋯ f) = M.fullGraph (n + 1) ⋯ b
+'YarnI3.ArrayRows.Model.graph_application' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.graph_on_subset {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H)
+  {f a b : NumArg (Concrete.names H)} (k : n ≤ M.extra + 1) (s : M.Raises a f b) {D : M.N (n + 2)}
+  (u : F1PA.Sets.Sub (M.R (n + 2)) D (M.origin n)) :
+  ∃ v,
+    F1PA.Sets.Restricted (M.R (n + 2)) (M.fullGraph n ⋯ f) D v ∧
+      F1PA.Sets.Restricted (M.R (n + 3)) (M.fullGraph (n + 1) ⋯ b) (M.J a ⋯ D) (M.J a ⋯ v)
+'YarnI3.ArrayRows.Model.graph_on_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.graph_family {H : Dyadic.Periods} {n : Nat} (M : ArrayRows.Model H) (l : n ≤ M.extra + 2) :
+  ∃ g,
+    F1PA.Sets.Maps (M.R (n + 3)) g (M.world (n + 3)).w (M.pilot.whole (n + 2)) ∧
+      ∀ (i : M.arith.X), F1PA.Sets.At (M.R (n + 3)) g (M.bar (n + 3) i) (M.raisedGraph n l (M.arg i))
+'YarnI3.ArrayRows.Model.graph_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Interval.regroup {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w g V : X}
+  (A : F1PA.Sets.Presentation r w M) (F : F1PA.Sets.Frame r V) (m : ∀ (i : M), r (A.bar i) V)
+  (u : F1PA.Sets.Maps r g w V) {rows : M → M → X}
+  (read : ∀ (i n : M), F1PA.Sets.At r g (A.bar (Interval.index i n)) (rows i n)) : ∃ t, Interval.Tabulates A t rows
+'YarnI3.Interval.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Interval.collect_critical {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w b V : X}
+  {A : F1PA.Sets.Presentation r w M} {G : F1PA.Sets.Grid A} {κ : M → X} (F : F1PA.Sets.Frame r V)
+  (nat : ∀ (i : M), r (A.bar i) V) (inside : ∀ (i : M), r (κ i) V) (low : ∀ (i : M), r (κ i) b)
+  (pre : ∀ (i : M) (x : X), G.act i (LTF.A.Model.num 0) x b ↔ x = κ i) :
+  ∃ k, F1PA.Sets.Maps r k w b ∧ ∀ (i : M), F1PA.Sets.At r k (A.bar i) (κ i)
+'YarnI3.Interval.collect_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Interval.Scheme.geometry {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w : X}
+  {A : F1PA.Sets.Presentation r w M} (D : Interval.Scheme A) [LTF.A.Model.IsPA M] (B : D.Peak) (L : D.Levels) :
+  F1PA.Sets.Grid.Geometry (Interval.Scheme.rows B L) B.chain
+'YarnI3.Interval.Scheme.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Interval.Scheme.has_seg {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w : X}
+  {A : F1PA.Sets.Presentation r w M} (D : Interval.Scheme A) [LTF.A.Model.IsPA M] :
+  F1PA.Sets.HasSeg r (A.bar (LTF.A.Model.num 1))
+'YarnI3.Interval.Scheme.has_seg' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.numbers {H : Dyadic.Periods} (M : ArrayRows.Model H) (n : Nat) :
+  F1PA.Sets.Presentation (M.R n) (M.world n).w M.arith.X
+'YarnI3.ArrayRows.Model.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.fifth_read {H : Dyadic.Periods} (M : ArrayRows.Model H) :
+  ∃ t, Interval.Tabulates (M.numbers 5) t M.row5
+'YarnI3.ArrayRows.Model.fifth_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.e5_exit {H : Dyadic.Periods} (M : ArrayRows.Model H) (i : M.arith.X) (x : M.N 5) :
+  F1PA.Sets.At (M.R 5) (M.e5 (M.code i (LTF.A.Model.S i))) x M.a5 ↔ x = M.κ 5 i
+'YarnI3.ArrayRows.Model.e5_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.rows_square {H : Dyadic.Periods} (M : ArrayRows.Model H) (i o : M.arith.X) (x y z u v : M.N 5)
+  (d : M.R 5 x M.old5) (p : F1PA.Sets.At (M.R 5) (M.row5 (LTF.A.Model.add i (LTF.A.Model.S o)) (LTF.A.Model.num 0)) x y)
+  (q : F1PA.Sets.At (M.R 5) (M.row5 i (LTF.A.Model.S o)) x z) (a : F1PA.Sets.At (M.R 5) (M.row5 i o) y u)
+  (b : F1PA.Sets.At (M.R 5) (M.row5 (LTF.A.Model.add i (LTF.A.Model.S o)) (LTF.A.Model.num 0)) z v) : u = v
+'YarnI3.ArrayRows.Model.rows_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.rows_application {H : Dyadic.Periods} (M : ArrayRows.Model H) (i t o : M.arith.X)
+  (l : LTF.A.Model.le t o) :
+  ∃ u z,
+    F1PA.Sets.Restricted (M.R 5) (M.row5 i (LTF.A.Model.S o)) (M.belowSet 5 (LTF.A.Model.add i t)) u ∧
+      F1PA.Sets.Restricted (M.R 5) (M.row5 (LTF.A.Model.S i) o) (M.belowSet 5 (LTF.A.Model.S (LTF.A.Model.add i t))) z ∧
+        F1PA.Sets.At (M.R 5) (M.row5 (LTF.A.Model.num 0) (LTF.A.Model.add i (LTF.A.Model.S o))) u z
+'YarnI3.ArrayRows.Model.rows_application' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.scheme {H : Dyadic.Periods} (M : ArrayRows.Model H) : Nonempty (Interval.Scheme (M.numbers 5))
+'YarnI3.ArrayRows.Model.scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.width_one {H : Dyadic.Periods} (M : ArrayRows.Model H) :
+  F1PA.Sets.HasSeg (M.R 5) (M.bar 5 (LTF.A.Model.num 1))
+'YarnI3.ArrayRows.Model.width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.rank_embedding {H : Dyadic.Periods} (M : ArrayRows.Model H) : I3 (M.R 5)
+'YarnI3.ArrayRows.Model.rank_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.segment_bad {H : Dyadic.Periods} (M : ArrayRows.Model H) (ok : M.arith.u.Verified) :
+  ArrayRows.Model.SegOne (M.world 5) ∧ ArrayRows.Model.BadReal (M.world 5)
+'YarnI3.ArrayRows.Model.segment_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.countermodel {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (p : Universal.Rich H) :
+  ∃ X A, ArrayRows.Model.SegOne A ∧ ArrayRows.Model.BadReal A
+'YarnI3.ArrayRows.Model.countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.exclude_of_extensions
+  (d : ∀ {X : Type} (A : F1PA.Sets.World X), ArrayRows.Model.SegOne A → Nonempty (ArrayRows.Model.Extension A)) :
+  ArrayRows.Model.ExcludeReal
+'YarnI3.ArrayRows.Model.exclude_of_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.strict_of_segment {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (S : Sound)
+  (e : ArrayRows.Model.ExcludeReal) : PTO S < LTY H wf
+'YarnI3.ArrayRows.Model.strict_of_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.target_of_segment {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt)
+  (e : ArrayRows.Model.ExcludeReal) : Target
+'YarnI3.ArrayRows.Model.target_of_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Universal.model_of_not_rich {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (no : ¬Universal.Rich H) :
+  ∃ X A, ChoiceIn A.rel ∧ I3 A.rel
+'YarnI3.Universal.model_of_not_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Universal.sound_of_not_rich {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (no : ¬Universal.Rich H) :
+  Sound
+'YarnI3.Universal.sound_of_not_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Universal.target_of_not_rich {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt)
+  (no : ¬Universal.Rich H) : Target
+'YarnI3.Universal.target_of_not_rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.witness {X : Type} {A : F1PA.Sets.World X} (h : ArrayRows.Model.SegOne A) :
+  Nonempty (FiniteLift.Witness A)
+'YarnI3.FiniteLift.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.no_family {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A)
+  (P : A.NatIn → X → Prop) (defi : FiniteLift.Witness.DefFamily P) (start : ∃ x, P (LTF.A.Model.num 0) x)
+  (bound : ∀ (i : A.NatIn) (x : X), P i x → A.rel x (C.κ (LTF.A.Model.S i)))
+  (step :
+    ∀ (i : A.NatIn) (x : X), P i x → ∃ y z, P (LTF.A.Model.S i) y ∧ F1PA.Sets.At A.rel (C.power i) x z ∧ A.rel y z) :
+  False
+'YarnI3.FiniteLift.Witness.no_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Numeric.solution {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w : X}
+  (A : F1PA.Sets.Presentation r w M) (D : X) : ∃ a b, Numeric.Solution A D a b
+'YarnI3.Numeric.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Numeric.Solution.model {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w b D a : X}
+  {A : F1PA.Sets.Presentation r w M} [LTF.A.Model.IsPA M] (h : Numeric.Solution A D a b)
+  (nat : ∀ (i : M), r (A.bar i) D) : F1PA.Reading.Interpretation M (F1PA.Sets.InSet r D)
+'YarnI3.Numeric.Solution.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Numeric.Solution.induction {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w b D a : X}
+  {A : F1PA.Sets.Presentation r w M} [LTF.A.Model.IsPA M] (h : Numeric.Solution A D a b)
+  (nat : ∀ (i : M), r (A.bar i) D) : Universal.TapeInduction (h.model nat)
+'YarnI3.Numeric.Solution.induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Numeric.Solution.data {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w b D a : X}
+  {A : F1PA.Sets.Presentation r w M} [LTF.A.Model.IsPA M] (h : Numeric.Solution A D a b)
+  (nat : ∀ (i : M), r (A.bar i) D) (F : F1PA.Sets.Frame r D) (hw : r w D) (closed : Numeric.Closed r D) :
+  (h.model nat).ZFData F1PA.Kind.seg
+'YarnI3.Numeric.Solution.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Numeric.rank_pure {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w D : X} [LTF.A.Model.IsPA M]
+  (A : F1PA.Sets.Presentation r w M) (F : F1PA.Sets.Frame r D) (hw : r w D) (closed : Numeric.Closed r D) :
+  LTF.HUGE.Standard.PureZF (F1PA.Sets.Rel r D)
+'YarnI3.Numeric.rank_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Numeric.rank_no_i3 {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w f D : X} [LTF.A.Model.IsPA M]
+  (A : F1PA.Sets.Presentation r w M) (F : F1PA.Sets.Frame r D) (hw : r w D) (closed : Numeric.Closed r D)
+  (C : Numeric.Challenge M) (maps : F1PA.Sets.Maps r f w w)
+  (hit : ∀ (i : M), F1PA.Sets.At r f (A.bar i) (A.bar (C.f i))) (ac : ChoiceIn (F1PA.Sets.Rel r D)) :
+  ¬I3 (F1PA.Sets.Rel r D)
+'YarnI3.Numeric.rank_no_i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Numeric.closed_of_map {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] {w D V j W L : X}
+  [LTF.A.Model.IsPA M] (A : F1PA.Sets.Presentation r w M) (H : F1PA.Sets.RankMap r j V W) (B : F1PA.Sets.Frame r D)
+  (T : F1PA.Sets.Frame r L) (up : r D L) (fixed : ∀ (x : X), r x D → F1PA.Sets.At r j x x)
+  (move : F1PA.Sets.At r j D L) : Numeric.Closed r D
+'YarnI3.Numeric.closed_of_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.omega_mem {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) (i : A.NatIn) :
+  A.rel A.w (C.V i)
+'YarnI3.FiniteLift.Witness.omega_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.closed {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) (i : A.NatIn) :
+  Numeric.Closed A.rel (C.V i)
+'YarnI3.FiniteLift.Witness.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.pure {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) (i : A.NatIn) :
+  LTF.HUGE.Standard.PureZF (F1PA.Sets.Rel A.rel (C.V i))
+'YarnI3.FiniteLift.Witness.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.no_i3 {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) (i : A.NatIn)
+  (bad : ArrayRows.Model.BadReal A) (ac : ChoiceIn (F1PA.Sets.Rel A.rel (C.V i))) : ¬I3 (F1PA.Sets.Rel A.rel (C.V i))
+'YarnI3.FiniteLift.Witness.no_i3' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.DescentModel.small {X : Type} {A : F1PA.Sets.World X} (s : ArrayRows.Model.SegOne A)
+  (g : ArrayRows.Model.BadReal A) :
+  ∃ Y B, DescentModel.countable Y ∧ ArrayRows.Model.SegOne B ∧ ArrayRows.Model.BadReal B
+'YarnI3.DescentModel.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.DescentModel.target {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt)
+  (e : DescentModel.CountableExclusion) : Target
+'YarnI3.DescentModel.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.carry {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) {i j : A.NatIn}
+  (h : LTF.A.Model.le i j) (b : Nat → X) (hb : ∀ (n : Nat), A.rel (b n) (C.V i)) (p : LTF.B.Fm) :
+  F1PA.Sets.confined A.rel (C.V i) b p ↔ F1PA.Sets.confined A.rel (C.V j) b p
+'YarnI3.FiniteLift.Witness.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.groundMap {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) (i : A.NatIn) :
+  SemanticMap (F1PA.Sets.Rel A.rel (C.V i)) (F1PA.Sets.Rel A.rel C.v)
+'YarnI3.FiniteLift.Witness.groundMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.ground_pure {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) :
+  LTF.HUGE.Standard.PureZF (F1PA.Sets.Rel A.rel C.v)
+'YarnI3.FiniteLift.Witness.ground_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.act_stage {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) {i j : A.NatIn}
+  (h : LTF.A.Model.le i j) : C.act i (C.stage j) = C.stage (LTF.A.Model.S j)
+'YarnI3.FiniteLift.Witness.act_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.act_height {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) {i j : A.NatIn}
+  (h : LTF.A.Model.le i j) : C.act i (C.height j) = C.height (LTF.A.Model.S j)
+'YarnI3.FiniteLift.Witness.act_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.graph_ground {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) (i : A.NatIn)
+  (d : C.Ground) :
+  ∃ f,
+    F1PA.Sets.Maps C.mem f d (C.act i d) ∧
+      ∀ (x y : F1PA.Sets.InSet A.rel C.v), F1PA.Sets.At C.mem f x y ↔ C.mem x d ∧ C.act i x = y
+'YarnI3.FiniteLift.Witness.graph_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.FiniteLift.Witness.ground_regular {X : Type} {A : F1PA.Sets.World X} (C : FiniteLift.Witness A) (i : A.NatIn)
+  {a f : C.Ground} (m : C.mem a (C.stage i)) (g : F1PA.Sets.Maps C.mem f a (C.height i)) :
+  ∃ b, C.mem b (C.height i) ∧ ∀ (x y : F1PA.Sets.InSet A.rel C.v), F1PA.Sets.At C.mem f x y → C.mem y b
+'YarnI3.FiniteLift.Witness.ground_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Upper.first_all {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M]
+  {w l v j k p : X} {A : F1PA.Sets.Presentation r w M} (C : F1PA.Sets.Core r w l v j k p) (i b : M) :
+  ∃ t, F1PA.Machine.First i b (LTF.A.Model.S t)
+'YarnI3.Upper.first_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Upper.no_continuing {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M] {w : X}
+  {A : F1PA.Sets.Presentation r w M} {m : M} {P : M → M → M → Prop} (dp : Upper.LocalFamily A P)
+  (s : F1PA.Sets.HasSeg r (A.bar m)) : ¬Upper.Continuing P m
+'YarnI3.Upper.no_continuing' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.prove (D : Presentation) (ns : List Nat) (pos : ∀ (i : Nat), i ∈ ns → 0 < i)
+  (valid :
+    ∀ {X : Type} (A : F1PA.Sets.World X), (∀ (m : Nat), m ∈ ns → SegmentTheory.HoldsAt A m) → D.WellOrderedIn A.rel) :
+  SegmentTheory.Proves D
+'YarnI3.SegmentTheory.prove' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.natural_test {n : Nat} (x : Fin n → Nat) (φ : F1PA.Matrix n) :
+  (Bounded.test φ).eval x = 0 ↔ LTF.A.Model.sat x φ.form
+'YarnI3.Bounded.natural_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.world_test {X : Type} {n : Nat} (A : F1PA.Sets.World X) (x : Fin n → A.NatIn) (φ : F1PA.Matrix n) :
+  ((Bounded.test φ).Accepts A.rel fun j => (x j).val) ↔ LTF.A.Model.sat x φ.form
+'YarnI3.Bounded.world_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.search_proved (b : Nat) : SegmentTheory.Proves (Bounded.searchOrder b)
+'YarnI3.Bounded.search_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.periods (H : SegmentTheory.Reliable) : Dyadic.Periods
+'YarnI3.Bounded.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.linear {X : Type} (A : F1PA.Sets.World X) (m : A.NatIn) :
+  Bounded.OrderTest (Bounded.KB.Node m) Bounded.KB.Less
+'YarnI3.Bounded.KB.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.word_proved {m : Nat} (pos : 0 < m) : SegmentTheory.Proves (Bounded.KB.wordOrder m)
+'YarnI3.Bounded.KB.word_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.no_run_from {b e : Nat → Nat} {m : Nat} (sound : (Bounded.KB.wordOrder m).sound) (start : b 0 < m)
+  (run : Bounded.KB.Run b e) : False
+'YarnI3.Bounded.KB.no_run_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.from_jumps {H : Dyadic.Periods} {p : Nat → Coord}
+  (steps : ∀ (j : Nat), (Dyadic.yarn H).Jump (p (j + 1)) (p j)) : ∃ b e, Bounded.KB.Run b e
+'YarnI3.Bounded.KB.from_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.wf (R : SegmentTheory.Reliable) (H : Dyadic.Periods) : WellFounded (Dyadic.yarn H).lt
+'YarnI3.Bounded.KB.wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.existence (R : SegmentTheory.Reliable) : ∃ H, WellFounded (Dyadic.yarn H).lt
+'YarnI3.Bounded.KB.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Plain.proved_iff (p : LTF.B.Fm) : LTF.HUGE.Standard.Proved p ↔ LTF.HUGE.Standard.Valid p
+'YarnI3.Plain.proved_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Plain.segment_proof (D : Presentation) :
+  SegmentTheory.Proves D ↔ ∃ ns, (∀ (i : Nat), i ∈ ns → 0 < i) ∧ Plain.Entails D ns
+'YarnI3.Plain.segment_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Plain.i3_iff (D : Presentation) : LTF.HUGE.Rows.TheoremAt LTF.HUGE.Rows.plain D.targetCode ↔ Plain.Consequence D
+'YarnI3.Plain.i3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Plain.from_checker {D : Presentation} {d : Nat} (h : D.Proves d) : Plain.Consequence D
+'YarnI3.Plain.from_checker' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Plain.reliable {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (no : ¬Universal.Rich H) :
+  Plain.LogicalSound Plain.Consequence
+'YarnI3.Plain.reliable' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Plain.strict {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (no : ¬Universal.Rich H)
+  (R : Plain.LogicalSound Plain.Consequence) : Plain.ordinal R < LTY H wf
+'YarnI3.Plain.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.Chart.grow {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M] {θ V w g : X}
+  {A : F1PA.Sets.Presentation r w M} {i j : M} {G : Traces.Surface r θ V} (C : Traces.Chart A G g)
+  (l : LTF.A.Model.lt i j) (k : LTF.A.Model.lt j C.n) : r (C.point i) (C.point j)
+'YarnI3.Traces.Chart.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.Chart.transported {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M]
+  {θ V w g f : X} {A : F1PA.Sets.Presentation r w M} {b : M} {G : Traces.Surface r θ V} (C : Traces.Chart A G g)
+  (L : Traces.Chart A G f) (i : M) (h : G.D.op (L.letter i) f = g) (p : LTF.A.Model.lt b C.n) :
+  ∃ t, F1PA.Machine.First i b (LTF.A.Model.S t) ∧ LTF.A.Model.lt t L.n ∧ C.point b = L.point t
+'YarnI3.Traces.Chart.transported' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.Thread.no_continuing {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M]
+  {θ V w : X} {A : F1PA.Sets.Presentation r w M} {m : M} {G : Traces.Surface r θ V} (T : Traces.Thread A G)
+  {P : M → M → M → Prop} (h : Upper.LocalFamily A P) (room : LTF.A.Model.le m (T.charts (LTF.A.Model.num 0)).n) :
+  ¬Upper.Continuing P m
+'YarnI3.Traces.Thread.no_continuing' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.cuts {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M] {θ V w R F : X}
+  (A : F1PA.Sets.Presentation r w M) (lim : F1PA.Sets.Limit r θ) (lev : F1PA.Sets.Level r θ V) (fn : F1PA.Sets.Fn r F V)
+  (mem : F1PA.Sets.MemTrace r V F R) (c : Traces.FiniteCrossing r θ V R F) : F1PA.Sets.Cuts r θ F
+'YarnI3.Traces.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.surface {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M] {θ η V W w : X}
+  {A : F1PA.Sets.Presentation r w M} (h : Traces.Ranks r θ V η W) :
+  ∃ G, ∀ (x : X), r x G.D.carrier ↔ ∃ b, F1PA.Sets.TargetAt r θ V η x b
+'YarnI3.Traces.surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.interpret {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M] {w : X}
+  (A : F1PA.Sets.Presentation r w M) (k : M) (h : Traces.AxiomAt r (A.bar k)) :
+  ∃ θ V G T, (T.charts (LTF.A.Model.num 0)).letter k ≠ G.D.one
+'YarnI3.Traces.interpret' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.view_AxiomAt {X : Type} {r : X → X → Prop} {ι : LaverReflection.T} {ρ : Nat → X} {tk : LaverReflection.T}
+  {k : X} (hk : LTF.HUGE.Standard.Template.Slot ι ρ tk k) :
+  LTF.HUGE.Standard.Template.View r ι ρ (Traces.AxiomAtZ tk) (Traces.AxiomAt r k)
+'YarnI3.Traces.view_AxiomAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.entails (D : Presentation) (ns : List Nat) :
+  LTF.HUGE.Rows.TheoremAt LTF.HUGE.Rows.plain
+      (LTF.HUGE.Standard.Template.ix (Traces.withAxioms ns D.woZ (LaverReflection.N 0))) ↔
+    Traces.Entails D ns
+'YarnI3.Traces.entails' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.words_proved (k : Nat) : Traces.Proves (Bounded.KB.wordOrder (k + 1))
+'YarnI3.Traces.words_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.search_proved (k : Nat) : Traces.Proves (Bounded.searchOrder k)
+'YarnI3.Traces.search_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.existence (R : Traces.Reliable) : ∃ H, WellFounded (Dyadic.yarn H).lt
+'YarnI3.Traces.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.finite_record {b e : Nat → Nat} {n : Nat} (run : Bounded.KB.RunTo b e n) :
+  ∃ u,
+    Bounded.KB.Records b e n u ∧
+      (∃ B c, u = Bounded.KB.pack n B c) ∧
+        ∀ (i : Nat), i + 1 < n → Bounded.stepCheck u i (b i) (e i) (b (i + 1)) (e (i + 1))
+'YarnI3.Bounded.KB.finite_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Ends.extend {m i b e c d u : Nat} (q : Bounded.KB.Ends m i b e u) (s : Upper.TailStep i b e c d) :
+  ∃ v, Bounded.KB.Ends m (i + 1) c d v ∧ Bounded.KB.Less v u
+'YarnI3.Bounded.KB.Ends.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Ready.lower {m u : Nat} {H : Dyadic.Periods} {x y : (Dyadic.yarn H).Point}
+  (h : Bounded.KB.Ready H m x u) (p : (Dyadic.yarn H).lt y x) : ∃ v, Bounded.KB.Ready H m y v ∧ Bounded.KB.Less v u
+'YarnI3.Bounded.KB.Ready.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Ready.fits {m u : Nat} {H : Dyadic.Periods} {x : (Dyadic.yarn H).Point}
+  (well : WellFounded (Dyadic.yarn H).lt) (sound : (Bounded.KB.wordOrder m).sound) (h : Bounded.KB.Ready H m x u) :
+  ((Dyadic.yarn H).order well).Fits ((Bounded.KB.wordOrder m).order sound) x ⟨u, ⋯⟩
+'YarnI3.Bounded.KB.Ready.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.below_words {H : Dyadic.Periods} (well : WellFounded (Dyadic.yarn H).lt) (R : Traces.Tests) :
+  LTY H well ≤ (WO.sup (Bounded.KB.wordFamily R)).typeOf
+'YarnI3.Bounded.KB.below_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.below_trace {H : Dyadic.Periods} (well : WellFounded (Dyadic.yarn H).lt) (R : Traces.Reliable) :
+  LTY H well ≤ Plain.ordinal R
+'YarnI3.Bounded.KB.below_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.below_segment {H : Dyadic.Periods} (well : WellFounded (Dyadic.yarn H).lt)
+  (R : SegmentTheory.Reliable) : LTY H well ≤ Plain.ordinal R
+'YarnI3.Bounded.KB.below_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.words_external {H : Dyadic.Periods} (well : WellFounded (Dyadic.yarn H).lt) (m : Nat) :
+  (Bounded.KB.wordOrder m).sound
+'YarnI3.Bounded.KB.words_external' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.tests_iff : Traces.Tests ↔ ∃ H, WellFounded (Dyadic.yarn H).lt
+'YarnI3.Bounded.KB.tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Fixed.descending {H : Dyadic.Periods} {D : Presentation} {J : ArrayRows.Model H} (h : Fixed.Reads J D)
+  (n : Nat) : ¬D.WellOrderedIn (J.R n)
+'YarnI3.Fixed.descending' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Fixed.reliable {H : Dyadic.Periods} {Q : Presentation → Prop} (wf : WellFounded (Dyadic.yarn H).lt)
+  (a : Fixed.Admits H Q) : Plain.LogicalSound Q
+'YarnI3.Fixed.reliable' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Fixed.bound {H : Dyadic.Periods} {Q : Presentation → Prop} (wf : WellFounded (Dyadic.yarn H).lt)
+  (a : Fixed.Admits H Q) (R : Plain.LogicalSound Q) : Plain.ordinal R ≤ LTY H wf
+'YarnI3.Fixed.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.w_compose {H : Dyadic.Periods} (M : ArrayRows.Model H) {n : Nat}
+  {f g h : NumArg (Concrete.names H)} (l : n ≤ M.extra + 1) (p : M.Raises f g h) (a : M.Protected f ⋯) :
+  F1PA.Sets.Compose (M.R (n + 4)) (M.wθ (n + 1)) (M.wV (n + 1)) (M.wTrace (n + 1) ⋯ f) (M.wTrace (n + 1) ⋯ g)
+    (M.wTrace (n + 1) ⋯ h)
+'YarnI3.ArrayRows.Model.w_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.power_diagonal {H : Dyadic.Periods} (M : ArrayRows.Model H) {n : Nat} (l : n ≤ M.extra + 1)
+  (i : M.arith.X) :
+  Traces.RightPower (M.R (n + 4)) (M.wθ (n + 1)) (M.wV (n + 1)) (M.generator n l (LTF.A.Model.S i)) (M.bar (n + 4) i)
+    (M.diagonal n l i)
+'YarnI3.ArrayRows.Model.power_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.generators_allowed {H : Dyadic.Periods} (M : ArrayRows.Model H) {n : Nat} (l : n ≤ M.extra + 1)
+  (i : M.arith.X) : Traces.Allowed (M.R (n + 4)) (M.wθ (n + 1)) (M.wV (n + 1)) (M.wη (n + 1)) (M.generator n l i)
+'YarnI3.ArrayRows.Model.generators_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.realizes_trace {H : Dyadic.Periods} (M : ArrayRows.Model H) {n m : Nat} (l : n ≤ M.extra + 1)
+  (p : m ≤ n) : Traces.HoldsAt (M.world (n + 4)) m
+'YarnI3.ArrayRows.Model.realizes_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.reliable_of_wf {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) : Traces.Reliable
+'YarnI3.Traces.reliable_of_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.reliable_iff : Traces.Reliable ↔ ∃ H, WellFounded (Dyadic.yarn H).lt
+'YarnI3.Traces.reliable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.reliable_iff_tests : Traces.Reliable ↔ Traces.Tests
+'YarnI3.Traces.reliable_iff_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.LTY_eq_PTO₁ {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (R : Traces.Reliable) :
+  LTY H wf = Traces.PTO₁ R
+'YarnI3.Traces.LTY_eq_PTO₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.strict_for_proof {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) {D : Presentation}
+  (p : Traces.Proves D) : (D.order ⋯).typeOf < LTY H wf
+'YarnI3.Traces.strict_for_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.many_segments {H : Dyadic.Periods} (M : ArrayRows.Model H) {n m : Nat} (l : n ≤ M.extra)
+  (p : 0 < m) (h : m ≤ n + 1) : F1PA.Sets.HasSeg (M.R (n + 5)) (M.bar (n + 5) (LTF.A.Model.num m))
+'YarnI3.ArrayRows.Model.many_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.reliable_iff : SegmentTheory.Reliable ↔ ∃ H, WellFounded (Dyadic.yarn H).lt
+'YarnI3.SegmentTheory.reliable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.LTY_eq_PTOseg {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt)
+  (R : SegmentTheory.Reliable) : LTY H wf = SegmentTheory.PTOseg R
+'YarnI3.SegmentTheory.LTY_eq_PTOseg' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.equals_trace (S : SegmentTheory.Reliable) (T : Traces.Reliable) :
+  SegmentTheory.PTOseg S = Traces.PTO₁ T
+'YarnI3.SegmentTheory.equals_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Hilbert.accepted {q : Nat} (h : LTF.HUGE.Rows.TheoremAt LTF.HUGE.Rows.plain q) :
+  ∃ d, LTF.B.Prf LTF.B.Theory.zf d q = true
+'YarnI3.Hilbert.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Hilbert.checker_iff (q : Nat) :
+  (∃ d, LTF.B.Prf LTF.B.Theory.zf d q = true) ↔ LTF.HUGE.Rows.TheoremAt LTF.HUGE.Rows.plain q
+'YarnI3.Hilbert.checker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Hilbert.complete (p : LTF.B.Fm) : (∃ d, LTF.B.Prf LTF.B.Theory.zf d p.code = true) ↔ LTF.HUGE.Standard.Valid p
+'YarnI3.Hilbert.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Hilbert.consequence_iff (D : Presentation) : (∃ d, D.Proves d) ↔ Plain.Consequence D
+'YarnI3.Hilbert.consequence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Hilbert.sound_iff : Sound ↔ Plain.LogicalSound Plain.Consequence
+'YarnI3.Hilbert.sound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Hilbert.PTO_eq_logical (S : Sound) (R : Plain.LogicalSound Plain.Consequence) : PTO S = Plain.ordinal R
+'YarnI3.Hilbert.PTO_eq_logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Normal.cofinal_iff {X : Type} {r : X → X → Prop} (U : LTF.HUGE.Standard.PureZF r) : Normal.CofinalI3 r ↔ I3 r
+'YarnI3.Normal.cofinal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Normal.nontrivial_iff {X : Type} {r : X → X → Prop} (U : LTF.HUGE.Standard.PureZF r) :
+  Normal.NontrivialI3 r ↔ I3 r
+'YarnI3.Normal.nontrivial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Normal.Convention.same (C : Normal.Convention) (D : Presentation) : C.Proved D ↔ ∃ d, D.Proves d
+'YarnI3.Normal.Convention.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Normal.Convention.equal_PTO (C : Normal.Convention) (S : Sound) (R : Plain.LogicalSound C.Proved) :
+  Plain.ordinal R = PTO S
+'YarnI3.Normal.Convention.equal_PTO' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.table_eq {d a b : Nat} (p : 0 < a) (ha : a ≤ d) (q : 0 < b) (hb : b ≤ d) :
+  F1PA.Machine.Ray.star d a b = F1.table d a b
+'YarnI3.Dyadic.table_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.table_mod {a b z : Nat} (p : 0 < a) (ha : a ≤ 2 ^ z) (q : 0 < b) (hb : b ≤ 2 ^ z) :
+  Laver.table z a b = F1.table (2 ^ z) a b % 2 ^ z
+'YarnI3.Dyadic.table_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.concrete_first (i b z : Nat) : F1PA.Machine.First i b z ↔ F1.First i b z
+'YarnI3.Dyadic.concrete_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.periods_iff_LT : Dyadic.Periods ↔ Laver.LT
+'YarnI3.Dyadic.periods_iff_LT' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.exact_first (H : Dyadic.Periods) (b : Nat) :
+  2 ^ (b + 1) ≤ Laver.period (Dyadic.row H 0 b + 1) ∧
+    ∀ (z : Nat), 2 ^ (b + 1) ≤ Laver.period z → Dyadic.row H 0 b + 1 ≤ z
+'YarnI3.Dyadic.exact_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.LT_iff_stable : Laver.LT ↔ ∃ T, Dyadic.StableRows T
+'YarnI3.Dyadic.LT_iff_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.natural_eq (U : F1.Finite.Family.Unbounded) (H : Dyadic.Periods) (i b : Nat) :
+  (F1.Finite.Family.natural U).K i b = Dyadic.row H i b
+'YarnI3.Dyadic.natural_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.terms_eq (U : F1.Finite.Family.Unbounded) (H : Dyadic.Periods) : Dyadic.fromTerms U = Dyadic.yarn H
+'YarnI3.Dyadic.terms_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Dyadic.stable_eq {T : Tower} (p : Dyadic.StableRows T) (wf : WellFounded T.lt) (H : Dyadic.Periods)
+  (w : WellFounded (Dyadic.yarn H).lt) : Dyadic.sequenceOrdinal T wf = LTY H w
+'YarnI3.Dyadic.stable_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Absoluteness.well_iff {X : Type} {r : X → X → Prop} {D : Presentation} (U : LTF.HUGE.Standard.PureZF r) :
+  D.WellOrderedIn r ↔ D.LinearIn r ∧ Absoluteness.Minimum D r
+'YarnI3.Absoluteness.well_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Absoluteness.internal_ranking {X : Type} {r : X → X → Prop} {D : Presentation} {w : X}
+  (U : LTF.HUGE.Standard.PureZF r) (W : F1PA.Sets.Omega r w) (h : D.WellOrderedIn r) :
+  ∃ f,
+    (∀ (x y : X), F1PA.Sets.At r f x y ↔ D.Dom r x ∧ Absoluteness.Label D r x y) ∧
+      (∀ (x : X), D.Dom r x → ∃ a, F1PA.Sets.At r f x a) ∧
+        (∀ (x a : X), F1PA.Sets.At r f x a → F1PA.Sets.Ordinal r a) ∧
+          ∀ (x y a b : X), F1PA.Sets.At r f x a → F1PA.Sets.At r f y b → D.Less r x y → r a b
+'YarnI3.Absoluteness.internal_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Absoluteness.sound {X : Type} {D : Presentation} (A : F1PA.Sets.World X)
+  (wf : Absoluteness.CorrectOrdinals A.rel) (h : D.WellOrderedIn A.rel) : D.sound
+'YarnI3.Absoluteness.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Absoluteness.of_models (h : Absoluteness.WidthModels) : Traces.Reliable
+'YarnI3.Absoluteness.of_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Absoluteness.of_segment_models (h : Absoluteness.SegmentModels) : Traces.Reliable
+'YarnI3.Absoluteness.of_segment_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Absoluteness.of_model {X : Type} (A : F1PA.Sets.World X) (wf : WellFounded A.rel)
+  (h : ∀ (k : Nat), Traces.HoldsAt A k) : Traces.Reliable
+'YarnI3.Absoluteness.of_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Absoluteness.of_segment_model {X : Type} (A : F1PA.Sets.World X) (wf : WellFounded A.rel)
+  (h : ∀ (k : Nat), SegmentTheory.HoldsAt A (k + 1)) : Traces.Reliable
+'YarnI3.Absoluteness.of_segment_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Absoluteness.i3_sound {X : Type} (A : F1PA.Sets.World X) (wf : Absoluteness.CorrectOrdinals A.rel)
+  (ac : ChoiceIn A.rel) (j : I3 A.rel) : Sound
+'YarnI3.Absoluteness.i3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Scheme.eval_compile {n : Nat} (p : Scheme n) (x : Fin n → Nat) : p.compile.eval x = p.eval x
+'YarnI3.Scheme.eval_compile' depends on axioms: [propext, Quot.sound]
+YarnI3.PR.compile_expand {n : Nat} (p : PR n) : p.expand.compile = p
+'YarnI3.PR.compile_expand' depends on axioms: [propext, Quot.sound]
+YarnI3.Presentation.compile_expand (p : Presentation) : p.expand.compile = p
+'YarnI3.Presentation.compile_expand' depends on axioms: [propext, Quot.sound]
+YarnI3.Normal.Convention.proof_iff_descent (D : Presentation) (C : Normal.Convention) : C.HasProof D ↔ C.Proved D
+'YarnI3.Normal.Convention.proof_iff_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Ordinary.proof_iff (D : Ordinary) {C : Normal.Convention} : Ordinary.Pr C D ↔ ∃ d, D.compile.Proves d
+'YarnI3.Ordinary.proof_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Ordinary.ordinal_eq {C : Normal.Convention} (s : Ordinary.Reliable C) (S : Sound) : Ordinary.ordinal s = PTO S
+'YarnI3.Ordinary.ordinal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.axiom_down {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M] {w : X}
+  {i j : M} (A : F1PA.Sets.Presentation r w M) (l : LTF.A.Model.le i j) (p : Traces.AxiomAt r (A.bar j)) :
+  Traces.AxiomAt r (A.bar i)
+'YarnI3.Traces.axiom_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.holds_down {X : Type} (A : F1PA.Sets.World X) {j k : Nat} (l : j ≤ k) (p : Traces.HoldsAt A k) :
+  Traces.HoldsAt A j
+'YarnI3.Traces.holds_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.one_width (D : Presentation) : Traces.Proves D ↔ ∃ k, Traces.AtWidth k D
+'YarnI3.Traces.one_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.reliable_by_width : Traces.Reliable ↔ ∀ (k : Nat), Plain.LogicalSound (Traces.AtWidth k)
+'YarnI3.Traces.reliable_by_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.fragment_mono (R : Traces.Reliable) {j k : Nat} (l : j ≤ k) : Traces.fragment R j ≤ Traces.fragment R k
+'YarnI3.Traces.fragment_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.union_ordinal (R : Traces.Reliable) : Traces.PTO₁ R = (WO.sup (Traces.fragment R)).typeOf
+'YarnI3.Traces.union_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.bottom_elem {H : Dyadic.Periods} (M : ArrayRows.Model H) (i : M.arith.X) :
+  F1PA.Sets.OldRank.Elementary (M.R 0) (M.belowSet 0 i)
+'YarnI3.ArrayRows.Model.bottom_elem' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.ArrayRows.Model.bottom_closed {H : Dyadic.Periods} (M : ArrayRows.Model H) (i : M.arith.X) :
+  Numeric.Closed (M.R 0) (M.belowSet 0 i)
+'YarnI3.ArrayRows.Model.bottom_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SemanticMap.reflect_elementary {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop} (D : SemanticMap r s) {b : X}
+  (m : ∃ y, r y b) (p : F1PA.Sets.OldRank.Elementary s (D.fn b)) : F1PA.Sets.OldRank.Elementary r b
+'YarnI3.SemanticMap.reflect_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Sentence.no_stream (P : Sentence) {H : Dyadic.Periods} (J : ArrayRows.Model H) (h : P.test (J.world 0))
+  (g : J.arith.u.yes fun a => a.W.sys.For P.header) : False
+'YarnI3.Sentence.no_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Sentence.common (P : Sentence) {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (h : P.Within H) :
+  ∃ a, ∀ (D : Presentation) (d : P.Implies D), D.order ⋯ ≤ ((Dyadic.yarn H).order wf).cut a
+'YarnI3.Sentence.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Sentence.strict (P : Sentence) {H : Dyadic.Periods} {Q : Presentation → Prop}
+  (wf : WellFounded (Dyadic.yarn H).lt) (h : P.Within H) (R : Plain.LogicalSound Q)
+  (p : ∀ (D : Presentation), Q D → P.Implies D) : Plain.ordinal R < LTY H wf
+'YarnI3.Sentence.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.uniform_cut {H : Dyadic.Periods} (k : Nat) (wf : WellFounded (Dyadic.yarn H).lt) (R : Traces.Reliable) :
+  ∃ a, ∀ (D : Presentation) (p : Traces.AtWidth k D), D.order ⋯ ≤ ((Dyadic.yarn H).order wf).cut a
+'YarnI3.Traces.uniform_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.strict_width (k : Nat) (R : Traces.Reliable) : (Traces.fragment R k).typeOf < Traces.PTO₁ R
+'YarnI3.Traces.strict_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.later_width (k : Nat) (R : Traces.Reliable) : ∃ j, k < j ∧ Traces.fragment R k < Traces.fragment R j
+'YarnI3.Traces.later_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.seg_down {X : Type} {r : X → X → Prop} {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M] {w : X}
+  (A : F1PA.Sets.Presentation r w M) {m n : M} (pos : LTF.A.Model.lt (LTF.A.Model.num 0) m) (sm : LTF.A.Model.le m n)
+  (p : F1PA.Sets.HasSeg r (A.bar n)) : F1PA.Sets.HasSeg r (A.bar m)
+'YarnI3.SegmentTheory.seg_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.one_width (D : Presentation) : SegmentTheory.Proves D ↔ ∃ k, SegmentTheory.AtWidth k D
+'YarnI3.SegmentTheory.one_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.union_ordinal (R : SegmentTheory.Reliable) :
+  SegmentTheory.PTOseg R = (WO.sup (SegmentTheory.fragment R)).typeOf
+'YarnI3.SegmentTheory.union_ordinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.strict_width (k : Nat) (R : SegmentTheory.Reliable) :
+  (SegmentTheory.fragment R k).typeOf < SegmentTheory.PTOseg R
+'YarnI3.SegmentTheory.strict_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.later_width (k : Nat) (R : SegmentTheory.Reliable) :
+  ∃ j, k < j ∧ SegmentTheory.fragment R k < SegmentTheory.fragment R j
+'YarnI3.SegmentTheory.later_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.sup_words {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (R : Traces.Tests) :
+  (WO.sup (Bounded.KB.wordFamily R)).typeOf = LTY H wf
+'YarnI3.Bounded.KB.sup_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.cofinal {H : Dyadic.Periods} (wf : WellFounded (Dyadic.yarn H).lt) (R : Traces.Tests) (B : WO)
+  (l : B < (Dyadic.yarn H).order wf) :
+  ∃ k, ∀ (j : Nat), k ≤ j → B < Bounded.KB.wordFamily R j ∧ Bounded.KB.wordFamily R j < (Dyadic.yarn H).order wf
+'YarnI3.Bounded.KB.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.floor_internal {M : Type} [LTF.A.Model.Ops M] [LTF.A.Model.IsPA M] (z i : M) :
+  LTF.A.Model.lt (F1PA.Machine.Ray.height (F1PA.Machine.Ray.K z i)) z →
+    LTF.A.Model.le i (F1PA.Machine.Ray.height (F1PA.Machine.Ray.K z i))
+'YarnI3.Traces.floor_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.founded {X : Type} (A : F1PA.Sets.World X) (k : A.NatIn) (u : Traces.AxiomAt A.rel k.val) :
+  Bounded.Founded A (Bounded.KB.Node (LTF.A.Model.S k)) Bounded.KB.Less
+'YarnI3.Traces.founded' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Sentence.code_iff (P : Sentence) (D : Presentation) : P.Proves D ↔ P.Implies D
+'YarnI3.Sentence.code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.fixed_iff (k : Nat) (D : Presentation) : Traces.AtWidth k D ↔ (Traces.sentence k).Proves D
+'YarnI3.Traces.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.fixed_iff (k : Nat) (D : Presentation) :
+  SegmentTheory.AtWidth k D ↔ (SegmentTheory.sentence k).Proves D
+'YarnI3.SegmentTheory.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Traces.proves_whole : Traces.uniform.Proves Bounded.KB.Series.whole
+'YarnI3.Traces.proves_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.SegmentTheory.proves_whole : SegmentTheory.uniform.Proves Bounded.KB.Series.whole
+'YarnI3.SegmentTheory.proves_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.test_linear : Linear Bounded.KB.Series.test.lt
+'YarnI3.Bounded.KB.Series.test_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.test_iff_trace : WellFounded Bounded.KB.Series.test.lt ↔ Traces.Reliable
+'YarnI3.Bounded.KB.Series.test_iff_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.test_iff_exists : WellFounded Bounded.KB.Series.test.lt ↔ ∃ H, WellFounded (Dyadic.yarn H).lt
+'YarnI3.Bounded.KB.Series.test_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.trace_proof : Traces.uniform.Proves Bounded.KB.Series.test
+'YarnI3.Bounded.KB.Series.trace_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.segment_proof : SegmentTheory.uniform.Proves Bounded.KB.Series.test
+'YarnI3.Bounded.KB.Series.segment_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.trace_not_proved (R : Traces.Reliable) : ¬Traces.Proves Bounded.KB.Series.test
+'YarnI3.Bounded.KB.Series.trace_not_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.segment_not_proved (R : SegmentTheory.Reliable) : ¬SegmentTheory.Proves Bounded.KB.Series.test
+'YarnI3.Bounded.KB.Series.segment_not_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.stronger_trace (R : Traces.uniform.Reliable) : Traces.PTO₁ ⋯ < Traces.uniform.ordinal R
+'YarnI3.Bounded.KB.Series.stronger_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+YarnI3.Bounded.KB.Series.stronger_segment (R : SegmentTheory.uniform.Reliable) :
+  SegmentTheory.PTOseg ⋯ < SegmentTheory.uniform.ordinal R
+'YarnI3.Bounded.KB.Series.stronger_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 8658 declarations, including 5074 theorems, in 431 modules. Axioms [propext, Classical.choice, Quot.sound]
+Audited modules [YarnI3.UpSlice,
+ YarnI3.Theory,
+ YarnI3.Critical,
+ YarnI3.BinaryDigits,
+ YarnI3.CarrySyntax,
+ YarnI3.NumericInduct,
+ YarnI3.TapeRows,
+ YarnI3.Sorts,
+ YarnI3.SegmentWitness,
+ YarnI3.PRMinus,
+ YarnI3.PRGraph,
+ YarnI3.SelfFormulas,
+ YarnI3.RecordCode,
+ YarnI3.Prepared,
+ YarnI3.UniversalPacket,
+ YarnI3.TraceRecurrences,
+ YarnI3.Scenes,
+ YarnI3.PRPresentations,
+ YarnI3.Arithmetic,
+ YarnI3.Landing,
+ YarnI3.ArithmeticIso,
+ YarnI3.FixedCodes,
+ YarnI3.LabelCode,
+ YarnI3.TapeSchemes,
+ YarnI3.HighMaps,
+ YarnI3.PREngine,
+ YarnI3.PRFlags,
+ YarnI3.FiniteTasks,
+ YarnI3.Seeds,
+ YarnI3.ProfileLaws,
+ YarnI3.NumericImages,
+ YarnI3.SegmentTheory,
+ YarnI3.Laver,
+ YarnI3.Obstruction,
+ YarnI3.RecordRules,
+ YarnI3.Translation,
+ YarnI3.Coordinated,
+ YarnI3.UniformOracle,
+ YarnI3.Chain,
+ YarnI3.Plots,
+ YarnI3.Signs,
+ YarnI3.QuotientRows,
+ YarnI3.LabelLogic,
+ YarnI3.Future,
+ YarnI3.Rosters,
+ YarnI3.Observation,
+ YarnI3.BottomLabels,
+ YarnI3.Recipes,
+ YarnI3.PacketTest,
+ YarnI3.Ambient,
+ YarnI3.UpperMarks,
+ YarnI3.Trial,
+ YarnI3.KBCompare,
+ YarnI3.TraceThread,
+ YarnI3.WideActions,
+ YarnI3.RowInduction,
+ YarnI3.Candidates,
+ YarnI3.SingleValidity,
+ YarnI3.OrdinaryPR,
+ YarnI3.NaturalIso,
+ YarnI3.Limit,
+ YarnI3.OrdinaryPairs,
+ YarnI3.FixedEvaluation,
+ YarnI3.WordSum,
+ YarnI3.StorageTests,
+ YarnI3.Profiles,
+ YarnI3.FixedSentence,
+ YarnI3.Arrows,
+ YarnI3.Denotation,
+ YarnI3.TraceK,
+ YarnI3.Slice,
+ YarnI3.RelativeColumns,
+ YarnI3.Replies,
+ YarnI3.TwoTables,
+ YarnI3.Schedule,
+ YarnI3.Blueprint,
+ YarnI3.PairSets,
+ YarnI3.Ultra,
+ YarnI3.Tests,
+ YarnI3.Universal,
+ YarnI3.Bands,
+ YarnI3.TapeFixed,
+ YarnI3.PlainTest,
+ YarnI3.Digits,
+ YarnI3.Marked,
+ YarnI3.OnFile,
+ YarnI3.Series,
+ YarnI3.StageRegular,
+ YarnI3.OpenPlot,
+ YarnI3.WideTop,
+ YarnI3.WidthData,
+ YarnI3.SegReduction,
+ YarnI3.PRFact,
+ YarnI3.Comparison,
+ YarnI3.Fifth,
+ YarnI3.WindowFlow,
+ YarnI3.NumericStep,
+ YarnI3.Witnesses,
+ YarnI3.KBNumbers,
+ YarnI3.SumOrder,
+ YarnI3.Columns,
+ YarnI3.Admissible,
+ YarnI3.BitStorage,
+ YarnI3.FullGraph,
+ YarnI3.FifthRanks,
+ YarnI3.Standard,
+ YarnI3.LaterCompare,
+ YarnI3.Sources,
+ YarnI3.RowSyntax,
+ YarnI3.ManyCaps,
+ YarnI3.Jumps,
+ YarnI3.Every,
+ YarnI3.KBJumps,
+ YarnI3.ArrayCodes,
+ YarnI3.CellGrade,
+ YarnI3.SelfOrbit,
+ YarnI3.WideApplication,
+ YarnI3.Reserve,
+ YarnI3.Decisions,
+ YarnI3.ArrayList,
+ YarnI3.SkolemNumbers,
+ YarnI3.NamedDigits,
+ YarnI3.UpperTower,
+ YarnI3.Primitive,
+ YarnI3.Names,
+ YarnI3.Protection,
+ YarnI3.NumericChallenge,
+ YarnI3.OrdinalLabels,
+ YarnI3.Cells,
+ YarnI3.Regions,
+ YarnI3.Slots,
+ YarnI3.Certificate,
+ YarnI3.Agreement,
+ YarnI3.FixedForm,
+ YarnI3.OrdinaryPTO,
+ YarnI3.TraceFormulas,
+ YarnI3.Supremum,
+ YarnI3.PRFirst,
+ YarnI3.Directory,
+ YarnI3.WideScheme,
+ YarnI3.PlainParse,
+ YarnI3.Order,
+ YarnI3.Selection,
+ YarnI3.Costs,
+ YarnI3.Realizations,
+ YarnI3.Windows,
+ YarnI3.Growth,
+ YarnI3.CriticalRanks,
+ YarnI3.TraceDown,
+ YarnI3.SeedActions,
+ YarnI3.Increasing,
+ YarnI3.FixedBatch,
+ YarnI3.TapeLogic,
+ YarnI3.Clauses,
+ YarnI3.RelativeEdges,
+ YarnI3.Prior,
+ YarnI3.Arguments,
+ YarnI3.RankModels,
+ YarnI3.EarlierComparison,
+ YarnI3.Labels,
+ YarnI3.StableYarn,
+ YarnI3.Atoms,
+ YarnI3.Creating,
+ YarnI3.PRLogic,
+ YarnI3.Work,
+ YarnI3.Pairing,
+ YarnI3.KBValid,
+ YarnI3.SemanticMap,
+ YarnI3.ProofBlocks,
+ YarnI3.KBExternal,
+ YarnI3.Chains,
+ YarnI3.LowerTower,
+ YarnI3.FixedMatch,
+ YarnI3.WideSquare,
+ YarnI3.ShiftGraph,
+ YarnI3.PlainData,
+ YarnI3.Oracle,
+ YarnI3.ReviewCosts,
+ YarnI3.TraceChart,
+ YarnI3.FirstPlot,
+ YarnI3.SelfRestriction,
+ YarnI3.CofinalUnion,
+ YarnI3.PeriodIdentity,
+ YarnI3.NumericTruth,
+ YarnI3.BetaWell,
+ YarnI3.TapeTranslate,
+ YarnI3.PullBack,
+ YarnI3.Logic,
+ YarnI3.Between,
+ YarnI3.Prefixes,
+ YarnI3.TraceAxiom,
+ YarnI3.SentenceBound,
+ YarnI3.BandOrder,
+ YarnI3.FiniteList,
+ YarnI3.WideOrbits,
+ YarnI3.Action,
+ YarnI3.TrackedGraphs,
+ YarnI3.UniformTrials,
+ YarnI3.Conditions,
+ YarnI3.SumExternal,
+ YarnI3.LocalRows,
+ YarnI3.Conjugation,
+ YarnI3.UniformTheories,
+ YarnI3.Collect,
+ YarnI3.NumericalTest,
+ YarnI3.ShiftedChart,
+ YarnI3.WidthRows,
+ YarnI3.Offset,
+ YarnI3.JointTasks,
+ YarnI3.KBOrder,
+ YarnI3.SumValidity,
+ YarnI3.TraceTheory,
+ YarnI3.WidthLimit,
+ YarnI3.SingleSound,
+ YarnI3.TraceHeight,
+ YarnI3.Realize,
+ YarnI3.Omega,
+ YarnI3.LowMoves,
+ YarnI3.Turn,
+ YarnI3.Transport,
+ YarnI3.KBExtend,
+ YarnI3.ArrayReading,
+ YarnI3.Ordinary,
+ YarnI3.KBLocal,
+ YarnI3.WideHeights,
+ YarnI3.Routes,
+ YarnI3.Truth,
+ YarnI3.PlainSound,
+ YarnI3.SpotLaws,
+ YarnI3.Maximal,
+ YarnI3.TracePeriod,
+ YarnI3.MapSlice,
+ YarnI3.Thresholds,
+ YarnI3.SerialRanks,
+ YarnI3.Focus,
+ YarnI3.SetDigits,
+ YarnI3.Relativize,
+ YarnI3.KBDigits,
+ YarnI3.ReadFormula,
+ YarnI3.PRMatrix,
+ YarnI3.ProofTest,
+ YarnI3.CountableHull,
+ YarnI3.KBHeight,
+ YarnI3.CutRecord,
+ YarnI3.Transfer,
+ YarnI3.Stability,
+ YarnI3.SentenceRank,
+ YarnI3.KBStop,
+ YarnI3.Transitive,
+ YarnI3.Bottom,
+ YarnI3.BandSpace,
+ YarnI3.WindowAction,
+ YarnI3.SelfEmbedding,
+ YarnI3.WideTraces,
+ YarnI3.FixedDescending,
+ YarnI3.PlotSeries,
+ YarnI3.KBLeast,
+ YarnI3.Compression,
+ YarnI3.WideDiags,
+ YarnI3.Observed,
+ YarnI3.GraphTable,
+ YarnI3.RestrictedRows,
+ YarnI3.Geometry,
+ YarnI3.WideShift,
+ YarnI3.Square,
+ YarnI3.Truncation,
+ YarnI3.KBPrefixes,
+ YarnI3.PRRing,
+ YarnI3.ExactChart,
+ YarnI3.FixedSound,
+ YarnI3.Rapid,
+ YarnI3.SingleTest,
+ YarnI3.Spend,
+ YarnI3.TapeEquivalence,
+ YarnI3.BandExit,
+ YarnI3.ArrayRows,
+ YarnI3.EdgeProof,
+ YarnI3.TablesInside,
+ YarnI3.WordSpectrum,
+ YarnI3.PureZF,
+ YarnI3.NumericInduction,
+ YarnI3.Tracks,
+ YarnI3.LabelTests,
+ YarnI3.TotalLabels,
+ YarnI3.WideFirst,
+ YarnI3.PlotReading,
+ YarnI3.SingleTower,
+ YarnI3.Arrays,
+ YarnI3.WideTraceModel,
+ YarnI3.PartialLabels,
+ YarnI3.ArithmeticDown,
+ YarnI3.MoveCut,
+ YarnI3.FifthAction,
+ YarnI3.GroundAction,
+ YarnI3.RowIdentities,
+ YarnI3.CofinalStages,
+ YarnI3.TapeCompleteness,
+ YarnI3.Tables,
+ YarnI3.BandMoves,
+ YarnI3.Stream,
+ YarnI3.UpperTails,
+ YarnI3.PRHistory,
+ YarnI3.Identical,
+ YarnI3.UpperSearch,
+ YarnI3.Fourth,
+ YarnI3.PlainBound,
+ YarnI3.Height,
+ YarnI3.Agree,
+ YarnI3.SelfIterates,
+ YarnI3.FifthApp,
+ YarnI3.Walks,
+ YarnI3.InternalGraph,
+ YarnI3.InternalElementarity,
+ YarnI3.RowAtoms,
+ YarnI3.PRQuantifiers,
+ YarnI3.TraceWidths,
+ YarnI3.ManyGeometry,
+ YarnI3.WideRanks,
+ YarnI3.Like,
+ YarnI3.Stride,
+ YarnI3.RecordsAt,
+ YarnI3.LocalReading,
+ YarnI3.RowZF,
+ YarnI3.PlainTruth,
+ YarnI3.InductionRule,
+ YarnI3.SegmentEquality,
+ YarnI3.NumericInterpretation,
+ YarnI3.SegmentStrict,
+ YarnI3.TableFields,
+ YarnI3.ReturnWalk,
+ YarnI3.SetOperations,
+ YarnI3.TraceRoom,
+ YarnI3.Rising,
+ YarnI3.BasicFixed,
+ YarnI3.WideRows,
+ YarnI3.Qualified,
+ YarnI3.TraceStop,
+ YarnI3.TraceTests,
+ YarnI3.TestingRecords,
+ YarnI3.Barriers,
+ YarnI3.LeastFormula,
+ YarnI3.DecodeSet,
+ YarnI3.Lookup,
+ YarnI3.DefiniteImage,
+ YarnI3.GoodTransport,
+ YarnI3.TableTest,
+ YarnI3.SegmentWidths,
+ YarnI3.UnaryTests,
+ YarnI3.TraceStrict,
+ YarnI3.Denotes,
+ YarnI3.Designs,
+ YarnI3.NumericDefinition,
+ YarnI3.Output,
+ YarnI3.Displays,
+ YarnI3.UpperFamily,
+ YarnI3.KBEncode,
+ YarnI3.Forward,
+ YarnI3.Equivalence,
+ YarnI3.NumericClosure,
+ YarnI3.FullRecord,
+ YarnI3.Backward,
+ YarnI3.NumbersInside,
+ YarnI3.LaterWitness,
+ YarnI3.TraceCrossing,
+ YarnI3.NumericMeaning,
+ YarnI3.Synchronized,
+ YarnI3.Subformulas,
+ YarnI3.GraphFamily,
+ YarnI3.WideSyntax,
+ YarnI3.MoveLow,
+ YarnI3.TraceSentences,
+ YarnI3.Commands,
+ YarnI3.ClassPairs,
+ YarnI3.NumericSide,
+ YarnI3.Paired,
+ YarnI3.NumericEnv,
+ YarnI3.NumericTags,
+ YarnI3.LiteralTables,
+ YarnI3.WideList,
+ YarnI3.OrderMinimum,
+ YarnI3.Steps,
+ YarnI3.LocalRecords,
+ YarnI3.KBReady,
+ YarnI3.ConcreteWidth,
+ YarnI3.SentenceProof,
+ YarnI3.RowMatrices,
+ YarnI3.TraceEquality,
+ YarnI3.WideStill,
+ YarnI3.Fixation,
+ YarnI3.Comprehension,
+ YarnI3.DefiniteRecursion,
+ YarnI3.WidePower,
+ YarnI3.BlueprintLaws,
+ YarnI3.CrossWalk,
+ YarnI3.BinaryTests,
+ YarnI3.Models,
+ YarnI3.Alternating,
+ YarnI3.Retrieve,
+ YarnI3.SingleStrength,
+ YarnI3.UpperPadding,
+ YarnI3.AllWidths,
+ YarnI3.RecordTheorem,
+ YarnI3.Closure,
+ YarnI3.CertificateSet,
+ YarnI3.TransportChart,
+ YarnI3.Flags,
+ YarnI3.KBSound,
+ YarnI3.FifthSquare,
+ YarnI3.StartingCell,
+ YarnI3.Simultaneous,
+ YarnI3.WitnessLogic,
+ YarnI3.LocalOrder,
+ YarnI3.UpperSerial,
+ YarnI3.Stored,
+ YarnI3.AllNumbers,
+ YarnI3.OffsetTable,
+ YarnI3.WideCritical,
+ YarnI3.RelativeMap,
+ YarnI3.GraphList,
+ YarnI3.OnGraph,
+ YarnI3.TraceRanks,
+ YarnI3.AllDigits,
+ YarnI3.WideNames,
+ YarnI3.Safe,
+ YarnI3.ZeroTables,
+ YarnI3.UpperLevels,
+ YarnI3.ChartMeaning,
+ YarnI3.BetaObservation,
+ YarnI3.WidthOne,
+ YarnI3.ForwardBlock,
+ YarnI3.NumericCritical]

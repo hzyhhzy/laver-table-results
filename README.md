@@ -4,6 +4,8 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 ## Results at a glance
 
+- **$\mathrm{LTY}_1 > \mathrm{PTO}(\mathrm{ZFC}+I3)$**, assuming the first-order trace scheme is sound for primitive recursive well-orders. **Paper proof by [Zhiqiu Cao (曹知秋)](https://github.com/ZhiqiuCao). Lean 4 formalization by Zhiqiu Cao and [hzyhhzy](https://github.com/hzyhhzy).** [Statement and verification](lty-i3/README.md) · [Main theorems](lty-i3/bridge/YarnBridge/Conclusion.lean)
+
 - **An almost 3-huge cardinal suffices for $q(5)$ to exist.** Below every 3-huge cardinal there are unboundedly many almost 3-huge cardinals. [Period 32](three-huge-boundary/ALMOST.md) · [Strict comparison](three-huge-boundary/DESCENT.md)
 
 - **Even 3-huge faces a proof-length barrier at $q(9)$.** Assume a 3-huge cardinal exists or a first row attains period 512. In the specified calculus for ZFC plus a 3-huge cardinal, every proof that $q(k)$ exists for any fixed $k\ge9$ exceeds the budgets below. [Proof and Lean formalization](three-huge-boundary/README.md)

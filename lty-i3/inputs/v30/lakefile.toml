@@ -1,0 +1,15 @@
+name = "F1Segments"
+version = "0.30.0"
+defaultTargets = ["F1Segments", "F1PA"]
+
+[[lean_lib]]
+name = "F1Segments"
+
+[[lean_lib]]
+name = "F1PA"
+
+[[lean_lib]]
+name = "LT"
+
+[[lean_lib]]
+name = "LTF"

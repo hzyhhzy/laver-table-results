@@ -1,0 +1,50 @@
+structure YarnChoice.Critical {X : Type} {r : X → X → Prop} (U : YarnChoice.System r) (S : LTF.CHOICE.Base r)
+  (j : X → X) : Type
+number of parameters: 5
+fields:
+  YarnChoice.Critical.κ : Nat → X
+  YarnChoice.Critical.elementary : LTF.CHOICE.Elementary r r j
+  YarnChoice.Critical.next : ∀ (i : Nat), j (self.κ i) = self.κ (i + 1)
+  YarnChoice.Critical.base : ∀ (i : Nat), j (U.P i).base = (U.P (i + 1)).base
+  YarnChoice.Critical.graph : ∀ (i : Nat), j (U.P i).graph = (U.P (i + 1)).graph
+  YarnChoice.Critical.fixes : ∀ (p : (U.P 0).Cond), j p.val = p.val
+  YarnChoice.Critical.restrictions : ∀ (i : Nat),
+      ∃ g, ∀ (p : (U.P i).Cond) (y : X), LTF.G.Reads r g p.val y ↔ j p.val = y
+  YarnChoice.Critical.intervals : ∀ (i : Nat),
+      YarnChoice.Triple S (U.P i) (U.P (i + 1)) (U.P (i + 2)) (U.proj i) (U.proj (i + 1)) (self.κ i) (self.κ (i + 1))
+        (self.κ (i + 2))
+constructor:
+  YarnChoice.Critical.mk {X : Type} {r : X → X → Prop} {U : YarnChoice.System r} {S : LTF.CHOICE.Base r} {j : X → X}
+    (κ : Nat → X) (elementary : LTF.CHOICE.Elementary r r j) (next : ∀ (i : Nat), j (κ i) = κ (i + 1))
+    (base : ∀ (i : Nat), j (U.P i).base = (U.P (i + 1)).base)
+    (graph : ∀ (i : Nat), j (U.P i).graph = (U.P (i + 1)).graph) (fixes : ∀ (p : (U.P 0).Cond), j p.val = p.val)
+    (restrictions : ∀ (i : Nat), ∃ g, ∀ (p : (U.P i).Cond) (y : X), LTF.G.Reads r g p.val y ↔ j p.val = y)
+    (intervals :
+      ∀ (i : Nat),
+        YarnChoice.Triple S (U.P i) (U.P (i + 1)) (U.P (i + 2)) (U.proj i) (U.proj (i + 1)) (κ i) (κ (i + 1))
+          (κ (i + 2))) :
+    YarnChoice.Critical U S j
+YarnChoice.Critical.simultaneous {X : Type} {r : X → X → Prop} {S : LTF.CHOICE.Base r} {U : YarnChoice.System r}
+  {j : X → X} (C : YarnChoice.Critical U S j) (a : Nat → X) (inv : ∀ (x : X), ∃ n, a n = x)
+  (inh : ∀ (i : Nat), Nonempty (U.P i).Cond) : ∃ G g, Nonempty ((i : Nat) → C.Lift g i)
+YarnChoice.Critical.square {X : Type} {r : X → X → Prop} {S : LTF.CHOICE.Base r} {U : YarnChoice.System r} {j : X → X}
+  (C : YarnChoice.Critical U S j) {K : U.Family} (g : U.GenericFamily C.masters K) (i : Nat) (A : C.Lift g i)
+  (B : C.Lift g (i + 1)) (x : C.Extensions g i) : B.fn ((C.inc g i).fn x) = (C.inc g (i + 1)).fn (A.fn x)
+'YarnChoice.Critical.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnChoice.Critical.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YarnChoice.clean_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 403 declarations, including 184 theorems, in 14 modules. Axioms [propext, Classical.choice, Quot.sound]
+Audited modules [YarnChoice.Masters,
+ YarnChoice.Ground,
+ YarnChoice.Alignment,
+ YarnChoice.Commuting,
+ YarnChoice.Stages,
+ YarnChoice.Scheduled,
+ YarnChoice.LocalStep,
+ YarnChoice.Filters,
+ YarnChoice.Levels,
+ YarnChoice.Lifts,
+ YarnChoice.Hu,
+ YarnChoice.Enumerated,
+ YarnChoice.CleanNames,
+ YarnChoice.Restriction]

@@ -1,0 +1,6 @@
+/.lake/
+/.vendor/
+/reports/*.log
+/dist/
+__pycache__/
+/Probe.lean
