@@ -1,0 +1,26 @@
+Start leanchecker --fresh -v Notebook
+Elapsed 181s  CPU 179s  peak RSS 2532.1 MiB
+Elapsed 361s  CPU 355s  peak RSS 2714.6 MiB
+Elapsed 541s  CPU 533s  peak RSS 2754.4 MiB
+Elapsed 720s  CPU 709s  peak RSS 2754.4 MiB
+Elapsed 900s  CPU 886s  peak RSS 2754.4 MiB
+Elapsed 1080s  CPU 1065s  peak RSS 2754.4 MiB
+Elapsed 1261s  CPU 1246s  peak RSS 2754.4 MiB
+Elapsed 1441s  CPU 1420s  peak RSS 2754.4 MiB
+Elapsed 1621s  CPU 1591s  peak RSS 3029.4 MiB
+Elapsed 1801s  CPU 1762s  peak RSS 3029.4 MiB
+Elapsed 1981s  CPU 1931s  peak RSS 3147.4 MiB
+Elapsed 2160s  CPU 2107s  peak RSS 4645.6 MiB
+Elapsed 2340s  CPU 2283s  peak RSS 4659.2 MiB
+Elapsed 2521s  CPU 2461s  peak RSS 4883.0 MiB
+Elapsed 2701s  CPU 2637s  peak RSS 4883.0 MiB
+Elapsed 2880s  CPU 2812s  peak RSS 4883.0 MiB
+Elapsed 3060s  CPU 2979s  peak RSS 4946.7 MiB
+Elapsed 3241s  CPU 3155s  peak RSS 4946.7 MiB
+Elapsed 3420s  CPU 3332s  peak RSS 4946.7 MiB
+Elapsed 3600s  CPU 3510s  peak RSS 4946.7 MiB
+Elapsed 3781s  CPU 3689s  peak RSS 4953.9 MiB
+Elapsed 3961s  CPU 3867s  peak RSS 4953.9 MiB
+Elapsed 4141s  CPU 4045s  peak RSS 4953.9 MiB
+replaying Notebook with --fresh
+independent kernel replay Notebook exit 0 peak MB 4953.9 elapsed 4247.3

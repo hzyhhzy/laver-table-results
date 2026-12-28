@@ -1,0 +1,7 @@
+Start leanchecker --fresh -v ClosedWalk
+Elapsed 181s  CPU 179s  peak RSS 1305.9 MiB
+Elapsed 360s  CPU 357s  peak RSS 1333.5 MiB
+Elapsed 540s  CPU 536s  peak RSS 1333.5 MiB
+Elapsed 721s  CPU 714s  peak RSS 1489.2 MiB
+replaying ClosedWalk with --fresh
+independent kernel replay ClosedWalk exit 0 peak MB 1699.0 elapsed 846.7

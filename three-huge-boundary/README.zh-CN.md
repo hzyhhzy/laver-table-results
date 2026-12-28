@@ -10,7 +10,7 @@
 | 在每一个 3-huge 基数以下，都有无界多个 almost 3-huge 基数。因此只要最小的 3-huge 基数存在，它就严格大于最小的 almost 3-huge 基数。 | [降阶](lean/Boundary/Descent.lean) · [最小值](lean/Boundary/Minima.lean) |
 | ZFC 加一个 almost 3-huge 基数就能证明 $q(5)$ 存在。 | [上界](lean/Almost.lean) · [统一周期定义](lean/Boundary/Periods.lean) |
 
-从 3-huge 能否给出 $q(6)$、$q(7)$、$q(8)$ 存在的短证明，这里还没有判定。
+从 3-huge 能否给出 $q(6)$、$q(7)$、$q(8)$ 存在的短证明，这里还没有判定。[研究进度](research/README.zh-CN.md)整理了两条路线、各自用到的附加假设和仍缺的步骤。[笔记索引](research/INDEX.md)列出中间推导和对应的 Lean 源码。
 
 ## 短证明的含义
 

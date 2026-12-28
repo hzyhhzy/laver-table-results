@@ -1,0 +1,25 @@
+Start leanchecker --fresh -v JumpEnd
+Elapsed 181s  CPU 178s  peak RSS 2514.3 MiB
+Elapsed 361s  CPU 356s  peak RSS 2723.5 MiB
+Elapsed 541s  CPU 531s  peak RSS 2723.5 MiB
+Elapsed 720s  CPU 708s  peak RSS 2723.5 MiB
+Elapsed 901s  CPU 886s  peak RSS 2723.5 MiB
+Elapsed 1080s  CPU 1064s  peak RSS 2723.5 MiB
+Elapsed 1261s  CPU 1239s  peak RSS 2723.5 MiB
+Elapsed 1440s  CPU 1414s  peak RSS 3030.6 MiB
+Elapsed 1620s  CPU 1591s  peak RSS 3032.1 MiB
+Elapsed 1801s  CPU 1768s  peak RSS 4648.8 MiB
+Elapsed 1980s  CPU 1943s  peak RSS 4662.2 MiB
+Elapsed 2161s  CPU 2120s  peak RSS 4683.7 MiB
+Elapsed 2340s  CPU 2296s  peak RSS 4884.8 MiB
+Elapsed 2521s  CPU 2473s  peak RSS 4884.8 MiB
+Elapsed 2701s  CPU 2644s  peak RSS 4945.8 MiB
+Elapsed 2880s  CPU 2820s  peak RSS 4945.8 MiB
+Elapsed 3061s  CPU 2997s  peak RSS 4945.8 MiB
+Elapsed 3240s  CPU 3173s  peak RSS 4945.8 MiB
+Elapsed 3421s  CPU 3350s  peak RSS 4972.6 MiB
+Elapsed 3600s  CPU 3528s  peak RSS 4972.6 MiB
+Elapsed 3781s  CPU 3707s  peak RSS 4999.5 MiB
+Elapsed 3961s  CPU 3882s  peak RSS 5234.1 MiB
+replaying JumpEnd with --fresh
+independent kernel replay JumpEnd exit 0 peak MB 5234.1 elapsed 3991.8

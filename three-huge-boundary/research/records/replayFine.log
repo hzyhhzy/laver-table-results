@@ -1,0 +1,26 @@
+Start leanchecker --fresh -v FineResult
+Elapsed 181s  CPU 179s  peak RSS 2503.4 MiB
+Elapsed 360s  CPU 357s  peak RSS 2692.5 MiB
+Elapsed 541s  CPU 536s  peak RSS 2747.8 MiB
+Elapsed 721s  CPU 715s  peak RSS 2991.8 MiB
+Elapsed 900s  CPU 893s  peak RSS 2991.8 MiB
+Elapsed 1081s  CPU 1072s  peak RSS 4610.7 MiB
+Elapsed 1261s  CPU 1249s  peak RSS 4628.3 MiB
+Elapsed 1440s  CPU 1427s  peak RSS 4628.3 MiB
+Elapsed 1621s  CPU 1607s  peak RSS 4628.3 MiB
+Elapsed 1801s  CPU 1785s  peak RSS 4628.3 MiB
+Elapsed 1980s  CPU 1964s  peak RSS 4628.3 MiB
+Elapsed 2161s  CPU 2143s  peak RSS 4628.3 MiB
+Elapsed 2341s  CPU 2321s  peak RSS 4628.3 MiB
+Elapsed 2520s  CPU 2499s  peak RSS 4865.8 MiB
+Elapsed 2701s  CPU 2679s  peak RSS 4865.8 MiB
+Elapsed 2881s  CPU 2858s  peak RSS 4953.7 MiB
+Elapsed 3060s  CPU 3036s  peak RSS 4953.7 MiB
+Elapsed 3241s  CPU 3215s  peak RSS 4953.7 MiB
+Elapsed 3420s  CPU 3393s  peak RSS 4953.7 MiB
+Elapsed 3601s  CPU 3572s  peak RSS 4989.7 MiB
+Elapsed 3780s  CPU 3749s  peak RSS 4989.7 MiB
+Elapsed 3960s  CPU 3927s  peak RSS 4989.7 MiB
+Elapsed 4141s  CPU 4106s  peak RSS 5135.6 MiB
+replaying FineResult with --fresh
+independent kernel replay FineResult exit 0 peak MB 5273.2 elapsed 4197.0

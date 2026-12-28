@@ -1,0 +1,15 @@
+Local verification, Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib eba3d887fc52c98627f4b81507c0efc3096e91b9
+Entry module ThirdBound. Initial build and audit, before packaging.
+Local modules 589 | declarations 64344 | theorem declarations 45926 | local axioms 0
+Entry points | roots 21 | dependencies including roots 61280 | theorems 45728 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 45926 | dependencies including roots 68286 | theorems 51186 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.
+
+Independent kernel checks (same initial build), leanchecker --fresh -v:
+independent kernel replay ThirdExact exit 0 peak MB 5244.8 elapsed 2411.9
+independent kernel replay ThirdBound exit 0 peak MB 5245.2 elapsed 3549.4
+
+The package retains the local import closure only. One inherited file
+heading in Q5Bounds/Q5/Lower.lean was updated for the new theorem.
+Source manifest: 597 files (UTF-8, LF-normalized).

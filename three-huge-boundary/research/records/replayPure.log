@@ -1,0 +1,20 @@
+Start leanchecker --fresh -v FiniteSeventeen
+Elapsed 181s  CPU 178s  peak RSS 2527.0 MiB
+Elapsed 360s  CPU 357s  peak RSS 2702.5 MiB
+Elapsed 541s  CPU 536s  peak RSS 2744.2 MiB
+Elapsed 721s  CPU 714s  peak RSS 2986.8 MiB
+Elapsed 900s  CPU 891s  peak RSS 2986.8 MiB
+Elapsed 1081s  CPU 1070s  peak RSS 4607.4 MiB
+Elapsed 1260s  CPU 1248s  peak RSS 4631.4 MiB
+Elapsed 1441s  CPU 1427s  peak RSS 4848.2 MiB
+Elapsed 1620s  CPU 1604s  peak RSS 4848.2 MiB
+Elapsed 1801s  CPU 1782s  peak RSS 4904.5 MiB
+Elapsed 1980s  CPU 1961s  peak RSS 4904.5 MiB
+Elapsed 2161s  CPU 2140s  peak RSS 4970.7 MiB
+Elapsed 2340s  CPU 2319s  peak RSS 4970.7 MiB
+Elapsed 2521s  CPU 2498s  peak RSS 4970.7 MiB
+Elapsed 2700s  CPU 2677s  peak RSS 4970.7 MiB
+Elapsed 2881s  CPU 2857s  peak RSS 4970.7 MiB
+Elapsed 3060s  CPU 3035s  peak RSS 5027.8 MiB
+replaying FiniteSeventeen with --fresh
+independent kernel replay FiniteSeventeen exit 0 peak MB 5212.6 elapsed 3115.1

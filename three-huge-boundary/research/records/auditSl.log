@@ -1,0 +1,4 @@
+Local modules 651 | declarations 66433 | theorem declarations 46948 | local axioms 0
+Entry points | roots 32 | dependencies including roots 61457 | theorems 45894 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 46948 | dependencies including roots 69380 | theorems 52211 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.

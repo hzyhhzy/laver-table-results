@@ -1,0 +1,7 @@
+Start leanchecker --fresh -v InnerBounds
+Elapsed 181s  CPU 180s  peak RSS 1307.9 MiB
+Elapsed 360s  CPU 359s  peak RSS 1323.3 MiB
+Elapsed 541s  CPU 538s  peak RSS 1323.3 MiB
+Elapsed 720s  CPU 717s  peak RSS 1660.7 MiB
+replaying InnerBounds with --fresh
+independent kernel replay InnerBounds exit 0 peak MB 1782.8 elapsed 807.8

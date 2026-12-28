@@ -1,0 +1,7 @@
+Start leanchecker --fresh -v LowConclusion
+Elapsed 180s  CPU 179s  peak RSS 1410.6 MiB
+Elapsed 360s  CPU 358s  peak RSS 1410.6 MiB
+Elapsed 541s  CPU 537s  peak RSS 1410.6 MiB
+Elapsed 721s  CPU 716s  peak RSS 1538.0 MiB
+replaying LowConclusion with --fresh
+independent kernel replay LowConclusion exit 0 peak MB 1745.6 elapsed 836.3

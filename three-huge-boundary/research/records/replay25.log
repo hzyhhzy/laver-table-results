@@ -1,0 +1,8 @@
+Start leanchecker --fresh -v PrefixNext
+Elapsed 181s  CPU 179s  peak RSS 1310.4 MiB
+Elapsed 360s  CPU 357s  peak RSS 1326.6 MiB
+Elapsed 541s  CPU 537s  peak RSS 1326.6 MiB
+Elapsed 720s  CPU 715s  peak RSS 1326.6 MiB
+Elapsed 900s  CPU 893s  peak RSS 1705.6 MiB
+replaying PrefixNext with --fresh
+independent kernel replay PrefixNext exit 0 peak MB 1757.7 elapsed 970.4

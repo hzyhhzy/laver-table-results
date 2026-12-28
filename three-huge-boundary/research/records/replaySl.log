@@ -1,0 +1,20 @@
+Start leanchecker --fresh -v SlopeInterval
+Elapsed 181s  CPU 180s  peak RSS 2699.9 MiB
+Elapsed 361s  CPU 359s  peak RSS 2719.7 MiB
+Elapsed 540s  CPU 538s  peak RSS 2726.4 MiB
+Elapsed 721s  CPU 718s  peak RSS 2726.4 MiB
+Elapsed 901s  CPU 897s  peak RSS 2726.4 MiB
+Elapsed 1080s  CPU 1076s  peak RSS 3028.5 MiB
+Elapsed 1260s  CPU 1255s  peak RSS 3140.3 MiB
+Elapsed 1441s  CPU 1436s  peak RSS 4671.5 MiB
+Elapsed 1621s  CPU 1615s  peak RSS 4693.9 MiB
+Elapsed 1801s  CPU 1794s  peak RSS 4882.7 MiB
+Elapsed 1980s  CPU 1973s  peak RSS 4882.7 MiB
+Elapsed 2160s  CPU 2152s  peak RSS 4944.7 MiB
+Elapsed 2341s  CPU 2332s  peak RSS 4944.7 MiB
+Elapsed 2521s  CPU 2512s  peak RSS 4944.7 MiB
+Elapsed 2700s  CPU 2691s  peak RSS 4971.5 MiB
+Elapsed 2880s  CPU 2870s  peak RSS 4975.0 MiB
+Elapsed 3061s  CPU 3050s  peak RSS 5083.9 MiB
+replaying SlopeInterval with --fresh
+independent kernel replay SlopeInterval exit 0 peak MB 5265.8 elapsed 3142.2

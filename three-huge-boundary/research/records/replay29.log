@@ -1,0 +1,7 @@
+Start leanchecker --fresh -v OddRatio
+Elapsed 181s  CPU 179s  peak RSS 1314.7 MiB
+Elapsed 360s  CPU 358s  peak RSS 1324.6 MiB
+Elapsed 541s  CPU 537s  peak RSS 1324.6 MiB
+Elapsed 720s  CPU 715s  peak RSS 1509.1 MiB
+replaying OddRatio with --fresh
+independent kernel replay OddRatio exit 0 peak MB 1760.3 elapsed 838.2

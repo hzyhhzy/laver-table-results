@@ -1,0 +1,7 @@
+Start leanchecker --fresh -v DyadicNext
+Elapsed 181s  CPU 179s  peak RSS 1313.6 MiB
+Elapsed 360s  CPU 357s  peak RSS 1320.7 MiB
+Elapsed 541s  CPU 537s  peak RSS 1320.7 MiB
+Elapsed 720s  CPU 715s  peak RSS 1457.3 MiB
+replaying DyadicNext with --fresh
+independent kernel replay DyadicNext exit 0 peak MB 1758.7 elapsed 853.8

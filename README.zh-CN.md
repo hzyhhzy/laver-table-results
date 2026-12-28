@@ -53,7 +53,7 @@ $d_4$ 和 $d_{64}$ 都取自同一行。令 $B_d=((13\ast_d14)\ast_d12)\ast_d7$�
 
 **从周期 32 到周期 512。** 一个 almost 3-huge 基数提供相容测度塔，足以推出某张有限表满足 $A_m(1,16)\ne0$。首行周期每次只能保持或翻倍，所以第一次超过 16 时恰好等于 32。完整的 3-huge 测度还能向下给出临界点严格更小的塔。[测度塔证明](three-huge-boundary/ALMOST.zh-CN.md) · [向下反射](three-huge-boundary/DESCENT.zh-CN.md) · [早先的完整测度证明](three-huge/README.zh-CN.md)
 
-假设存在 3-huge 基数，或某张表的首行周期达到 512。在 ZFC 加一个 3-huge 基数的指定演算中，要证明“$q(9)$ 存在”，树形证明成本必须大于 $f_{\varepsilon_0}(120)$，允许逐行引用时也必须大于 $f_{\varepsilon_0}(119)>2\uparrow\uparrow10$。该结论允许更长的证明。$q(6)$、$q(7)$、$q(8)$ 的短证明问题仍未判定。[有限表构造与证明长度](three-huge-boundary/NINE.zh-CN.md) · [Lean 联合定理](three-huge-boundary/lean/Boundary.lean) · [核验](three-huge-boundary/VERIFICATION.md)
+假设存在 3-huge 基数，或某张表的首行周期达到 512。在 ZFC 加一个 3-huge 基数的指定演算中，要证明“$q(9)$ 存在”，树形证明成本必须大于 $f_{\varepsilon_0}(120)$，允许逐行引用时也必须大于 $f_{\varepsilon_0}(119)>2\uparrow\uparrow10$。该结论允许更长的证明。$q(6)$、$q(7)$、$q(8)$ 的短证明问题仍未判定。[有限表构造与证明长度](three-huge-boundary/NINE.zh-CN.md) · [Lean 联合定理](three-huge-boundary/lean/Boundary.lean) · [核验](three-huge-boundary/VERIFICATION.md) · [三个未决项的研究记录](three-huge-boundary/research/README.zh-CN.md)
 
 ## Zermelo 集合论不能证明 Laver 表的首行周期无界
 

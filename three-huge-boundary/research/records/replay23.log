@@ -1,0 +1,7 @@
+Start leanchecker --fresh -v FirstSupport
+Elapsed 180s  CPU 179s  peak RSS 1398.6 MiB
+Elapsed 361s  CPU 358s  peak RSS 1420.8 MiB
+Elapsed 540s  CPU 536s  peak RSS 1420.8 MiB
+Elapsed 720s  CPU 714s  peak RSS 1420.8 MiB
+replaying FirstSupport with --fresh
+independent kernel replay FirstSupport exit 0 peak MB 1659.8 elapsed 840.2

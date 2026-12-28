@@ -1,0 +1,23 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking scratch/laver-proofsize-20261212/Base.lean
+'LaverLowerBounds.FiniteTable.ProofSize.getBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.ProofSize.lowThree' depends on axioms: [propext, Quot.sound]
+Checking scratch/laver-proofsize-20261212/ShortAction.lean
+'LaverLowerBounds.FiniteTable.ProofSize.makeBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking scratch/laver-goucher-endpoints/LowCore.lean
+'LaverLowerBounds.FiniteTable.ProofSize.Goucher.entrance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.ProofSize.Goucher.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverLowerBounds.FiniteTable.ProofSize.Goucher.makeCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking scratch/laver-goucher-endpoints/Joint.lean
+'LaverLowerBounds.FiniteTable.ProofSize.Goucher.Core.interpolate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LaverLowerBounds.FiniteTable.ProofSize.Goucher.Core.transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking scratch/laver-goucher-endpoints/CheckLow.lean
+'LaverLowerBounds.FiniteTable.ProofSize.Goucher.j13' depends on axioms: [propext, Classical.choice, Quot.sound]
+A_9: 5968 positive entries, 0.002 seconds
+A_9: all 27 point images checked, 3*8 = 480
+A_17: 3627928 positive entries, 0.859 seconds
+A_17: 13*4 = 65536 so J_13(2)=16.

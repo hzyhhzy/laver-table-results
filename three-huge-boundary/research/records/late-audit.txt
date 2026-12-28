@@ -1,0 +1,7 @@
+Entries JumpEnd TileBraid NormalizeFive
+692 source modules matched verified inputs, SHA-256 of source closure d25b37864ad572ed82539917f2673cfcb669161d1fe3f0c3985ad28015d9a74b
+Compiled recovered Notebook.lean
+Local modules 692 | declarations 68144 | theorem declarations 47690 | local axioms 0
+Entry points | roots 4 | dependencies including roots 60472 | theorems 45180 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 47690 | dependencies including roots 70245 | theorems 52996 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.

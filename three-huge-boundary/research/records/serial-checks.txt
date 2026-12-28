@@ -1,0 +1,27 @@
+Boundary (joint release, e293216)
+Source manifest SHA-256: 1b27768244df19244a8f40dde8068cfe27ecb9f1b158012467207c4d0d18eaa5
+207 objects came from separate serial builds with matching transitive source inputs.
+The remaining 490 were compiled in the isolated project.
+
+697/697 Boundary  reused 207 local 0 elapsed 26060s
+Release checked all 697 exclusively serial-built objects. Imported 207 previously exact 0
+Checked 705 SHA-256 digests (LF-normalized text).
+Boundary imports the full 697-module project.
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Local modules 697 | declarations 67181 | theorem declarations 47540 | local axioms 0
+Tower bound | roots 2 | dependencies including roots 8979 | theorems 5443 | axioms #[propext, Classical.choice, Quot.sound]
+Descent | roots 2 | dependencies including roots 6929 | theorems 3962 | axioms #[propext, Classical.choice, Quot.sound]
+Entry points | roots 36 | dependencies including roots 61837 | theorems 46087 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 47540 | dependencies including roots 70407 | theorems 52959 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.
+Independent build + deps passed 26145 seconds
+
+FinalNine (standalone project)
+
+643/643 FinalNine
+Serial build complete.
+Local modules 643 | declarations 66352 | theorem declarations 46981 | local axioms 0
+Entry points | roots 18 | dependencies including roots 59815 | theorems 44601 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 46981 | dependencies including roots 69409 | theorems 52244 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.
+elapsed 29939.5

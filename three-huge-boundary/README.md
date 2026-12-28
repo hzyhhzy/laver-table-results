@@ -10,7 +10,7 @@ Write $p_d$ for the least positive period of the first row in the table of size 
 | Below each 3-huge cardinal there are unboundedly many almost 3-huge cardinals. In particular the least almost 3-huge cardinal is strictly smaller than the least 3-huge cardinal, assuming the latter exists. | [Descent](lean/Boundary/Descent.lean) · [Minima](lean/Boundary/Minima.lean) |
 | ZFC plus an almost 3-huge cardinal proves that $q(5)$ exists. | [Almost](lean/Almost.lean) · [Period comparison](lean/Boundary/Periods.lean) |
 
-It remains open here whether 3-huge admits short existence proofs for $q(6)$, $q(7)$ or $q(8)$.
+It remains open here whether 3-huge admits short existence proofs for $q(6)$, $q(7)$ or $q(8)$. The [research notes](research/README.md) summarize the two approaches, the additional hypotheses each needs and the remaining gaps. The [index](research/INDEX.md) links to the intermediate arguments and their Lean sources.
 
 ## What the length bound says
 
