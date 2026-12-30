@@ -1,16 +1,16 @@
-# $q(5)$、almost 3-huge、3-huge 与 $q(9)$ · [English](README.md)
+# $q(8)$、almost 3-huge、3-huge 与 $q(9)$ · [English](README.md)
 
-**一个 almost 3-huge 基数就足以证明首行周期能达到 32。到了周期 512，即使允许 3-huge，也会遇到短证明障碍。**
+**一个 almost 3-huge 基数就足以证明首行周期能达到 256。到了周期 512，即使允许 3-huge，也会遇到短证明障碍。**
 
-记 $p_d$ 为大小 $2^d$ 的普通 Laver 表首行的最小正周期。如果 $p_d=2^k$，把满足等式的最小 $d$ 记作 $q(k)$。[Lean 总定理](lean/Boundary.lean)把这条链分成三个结论。
+记 $p_d$ 为大小 $2^d$ 的普通 Laver 表首行的最小正周期。如果 $p_d=2^k$，把满足等式的最小 $d$ 记作 $q(k)$。[Lean 联合定理](doubling/EightNine.lean)把这条链分成三个结论。
 
 | 结论 | Lean 入口 |
 | --- | --- |
 | 假设背景宇宙中存在 3-huge 基数，则 ZFC 加一个 3-huge 基数对“$q(9)$ 存在”的任何证明都超过下文的预算。只假设有一张有限表的首行周期达到 512，也能得出同样的结论。 | [FinalNine](lean/FinalNine.lean) |
 | 在每一个 3-huge 基数以下，都有无界多个 almost 3-huge 基数。因此只要最小的 3-huge 基数存在，它就严格大于最小的 almost 3-huge 基数。 | [降阶](lean/Boundary/Descent.lean) · [最小值](lean/Boundary/Minima.lean) |
-| ZFC 加一个 almost 3-huge 基数就能证明 $q(5)$ 存在。 | [上界](lean/Almost.lean) · [统一周期定义](lean/Boundary/Periods.lean) |
+| 一个 almost 3-huge 基数推出 $q(5)$ 存在，从而推出直到 $q(8)$ 的每一项都存在。 | [周期 32](lean/Almost.lean) · [有限表](doubling/EightBridge.lean) · [周期 256](doubling/EightNine.lean) |
 
-从 3-huge 能否给出 $q(6)$、$q(7)$、$q(8)$ 存在的短证明，这里还没有判定。[研究进度](research/README.zh-CN.md)整理了两条路线、各自用到的附加假设和仍缺的步骤。[笔记索引](research/INDEX.md)列出中间推导和对应的 Lean 源码。
+若 $s=q(5)$ 存在，接下来三个最小阶数依次为 $2s-1$、$4s-3$、$8s-7$。这一步只用有限表。[倍增证明与审计](doubling/README.zh-CN.md)说明怎样核验 Discord 附件，以及怎样借助两个 Lean 模块接到[原定理](lean/Boundary.lean)上。[早期研究记录](research/README.zh-CN.md)和[笔记索引](research/INDEX.md)保留了其他路线。
 
 ## 短证明的含义
 

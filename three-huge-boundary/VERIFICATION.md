@@ -1,6 +1,10 @@
 # Checking the joint Lean theorem · 核验联合定理
 
-[English overview](README.md) · [中文概览](README.zh-CN.md) · [Joint theorem](lean/Boundary.lean)
+[English overview](README.md) · [中文概览](README.zh-CN.md) · [Base theorem](lean/Boundary.lean)
+
+This page covers the 697-module base proof. For the extension through $q(8)$, see [the additional audit and build instructions](doubling/README.md).
+
+本页核验原有的 697 个模块。推到 $q(8)$ 的联合证明另见[附件审计与复现步骤](doubling/README.zh-CN.md)。
 
 ## Reproduction
 

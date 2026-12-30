@@ -1,8 +1,8 @@
 # Locating the 3-huge boundary · [中文版](README.zh-CN.md)
 
-[Joint Lean theorem](../lean/Boundary.lean) · [Published proofs](../README.md) · [Research index](INDEX.md) · [Lean sources](lean/README.md) · [Finite checks](checks/README.md)
+[New joint theorem](../doubling/EightNine.lean) · [Published proofs](../README.md) · [Research index](INDEX.md) · [Lean sources](lean/README.md) · [Finite checks](checks/README.md)
 
-**Period 32 has an existence proof. Period 512 and above have proof-length lower bounds. The three cases in between, periods 64, 128 and 256, remain open here.** Sections 2 and 3 give starting points for continuing the search from either end.
+**Historical notes.** The [three doublings](../doubling/README.md) now give periods 64, 128 and 256 from the period-32 theorem under almost 3-huge. The lower bound on proof length starts at 512. The notes below record the earlier search and retain its original assumptions and open questions.
 
 ## 1. The three established comparisons
 

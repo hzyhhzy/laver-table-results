@@ -1,6 +1,6 @@
 # Research index · 研究笔记索引
 
-[Current status](README.md) · [当前结论](README.zh-CN.md) · [Lean sources](lean/README.md) · [核验与代码](lean/README.zh-CN.md) · [Finite checks · 有限表检验](checks/README.md)
+[Current status](../doubling/README.md) · [当前结论](../doubling/README.zh-CN.md) · [Earlier work](README.md) · [早期工作](README.zh-CN.md) · [Lean sources](lean/README.md) · [核验与代码](lean/README.zh-CN.md) · [Finite checks · 有限表检验](checks/README.md)
 
 Both titles in a row link to the same original Chinese note. The numbering follows the research drafts. No separate note numbered 11 was present. The two early versions for $q(17)$ and supporting material are listed after the numbered notes.
 

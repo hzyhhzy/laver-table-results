@@ -1,8 +1,8 @@
 # 3-huge 的分界在何处 · [English](README.md)
 
-[联合定理](../lean/Boundary.lean) · [正式证明](../README.zh-CN.md) · [全部笔记](INDEX.md) · [恢复 Lean 源码](lean/README.zh-CN.md) · [有限表检验](checks/README.md)
+[新联合定理](../doubling/EightNine.lean) · [正式证明](../README.zh-CN.md) · [全部笔记](INDEX.md) · [恢复 Lean 源码](lean/README.zh-CN.md) · [有限表检验](checks/README.md)
 
-**周期 32 已有存在性证明。周期 512 及以上已有短证明长度下界。周期 64、128、256 仍未定位。** 第 2 节从周期 32 往上找存在性证明，第 3 节从周期 512 往下找短证明障碍。第 4 节记录最后一次实验和可以继续研究的猜想。
+**历史记录。** 现已通过[三次倍增](../doubling/README.zh-CN.md)，从 almost 3-huge 下的周期 32 推出周期 64、128、256。证明长度下界从周期 512 开始。以下保留此前的探索过程、当时的假设和未决问题。
 
 ## 1. 已完成的三段比较
 

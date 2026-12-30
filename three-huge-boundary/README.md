@@ -1,16 +1,16 @@
-# $q(5)$, almost 3-huge, 3-huge and $q(9)$ · [中文版](README.zh-CN.md)
+# $q(8)$, almost 3-huge, 3-huge and $q(9)$ · [中文版](README.zh-CN.md)
 
-An **almost 3-huge** cardinal suffices to prove that the first row of a classical Laver table attains period **32**. Even **3-huge** faces a proof-length barrier at period **512**.
+An **almost 3-huge** cardinal suffices to prove that the first row of a classical Laver table attains period **256**. Even **3-huge** faces a proof-length barrier at period **512**.
 
-Write $p_d$ for the least positive period of the first row in the table of size $2^d$, and $q(k)$ for the least $d$ with $p_d=2^k$, when it exists. The [joint Lean theorem](lean/Boundary.lean) separates three comparisons.
+Write $p_d$ for the least positive period of the first row in the table of size $2^d$, and $q(k)$ for the least $d$ with $p_d=2^k$, when it exists. The [joint Lean theorem](doubling/EightNine.lean) separates three comparisons.
 
 | Result | Lean entry |
 | --- | --- |
 | In a universe with a 3-huge cardinal, every proof of the specified assertion that $q(9)$ exists in ZFC plus a 3-huge cardinal exceeds the budgets below. The same conclusion follows from the finite occurrence of period 512 alone. | [FinalNine](lean/FinalNine.lean) |
 | Below each 3-huge cardinal there are unboundedly many almost 3-huge cardinals. In particular the least almost 3-huge cardinal is strictly smaller than the least 3-huge cardinal, assuming the latter exists. | [Descent](lean/Boundary/Descent.lean) · [Minima](lean/Boundary/Minima.lean) |
-| ZFC plus an almost 3-huge cardinal proves that $q(5)$ exists. | [Almost](lean/Almost.lean) · [Period comparison](lean/Boundary/Periods.lean) |
+| An almost 3-huge cardinal gives $q(5)$ and therefore every $q(k)$ through $q(8)$. | [Period 32](lean/Almost.lean) · [Finite tables](doubling/EightBridge.lean) · [Period 256](doubling/EightNine.lean) |
 
-It remains open here whether 3-huge admits short existence proofs for $q(6)$, $q(7)$ or $q(8)$. The [research notes](research/README.md) summarize the two approaches, the additional hypotheses each needs and the remaining gaps. The [index](research/INDEX.md) links to the intermediate arguments and their Lean sources.
+If $s=q(5)$ exists, the next three least orders are $2s-1$, $4s-3$ and $8s-7$. This finite implication uses no large-cardinal assumption. The [doubling proof and audit](doubling/README.md) explain how to check the external Discord attachment and the two Lean modules that extend [the original result](lean/Boundary.lean). The [earlier investigations](research/README.md) and [index](research/INDEX.md) document other approaches.
 
 ## What the length bound says
 

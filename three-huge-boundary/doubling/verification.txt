@@ -1,0 +1,67 @@
+Verification of the three doublings and the 8/9 comparison
+==========================================================
+Both runs started from the same unmodified local Discord attachment.
+Its byte digest and the digest of the compatibility copy appear below.
+The joint run reused the previous serial Boundary build. Its 697 sources
+and the checked-in release have the same verified source manifest.
+AstraDoubling was replayed with --fresh on both toolchains. EightBridge
+and EightNine were replayed individually with their verified imports.
+No further --fresh-all replay of the combined graph is claimed here.
+
+SHA-256 of the local checker and proof sources (LF)
+1b27768244df19244a8f40dde8068cfe27ecb9f1b158012467207c4d0d18eaa5  audit/source.sha256
+85f36687992f1a4ee79d46fc51fcb9338aa4d09216775e099b7578323ce8736d  doubling/Audit.lean
+eccc2b514d7f99d302672fdbd31b027be149a0d723715c9706c133cb9ccd7f06  doubling/check.py
+8ffaced0793d070e193cf69d12ffde8d0fffe85e7c963b6a127cadfd898538f9  doubling/EightBridge.lean
+b4e8a6cb55cdff99c008f5caf388276e112f922a110b3f3a22c3b1a1ca111e22  doubling/EightNine.lean
+
+Original attachment, --original
+-------------------------------
+Verified SHA-256 9af6b81bfe1b5d8c02d8dd971565a9fbf20e0bcbf74ef270393b28896cafbd43
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Compiling AstraDoubling
+'Laver.inverse_doublings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Laver.three_doublings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Laver.fermat_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AstraDoubling with --fresh
+Local modules 1 | declarations 4819 | theorem declarations 4505 | local axioms 0
+Attachment | roots 3 | dependencies including roots 6718 | theorems 5501 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 4505 | dependencies including roots 6781 | theorems 5537 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.
+All requested checks passed.
+
+Joint proof, --objects pointing to the verified serial build
+------------------------------------------------------------
+Verified SHA-256 9af6b81bfe1b5d8c02d8dd971565a9fbf20e0bcbf74ef270393b28896cafbd43
+Verified SHA-256 c5a6500f96324b2cd97b9e67ea6a9a6a4746b3bfca2049ace285d191ce4d4bcd
+Checked 705 SHA-256 digests (LF-normalized text).
+Boundary imports the full 697-module project.
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Compiling AstraDoubling
+'Laver.inverse_doublings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Laver.three_doublings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Laver.fermat_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AstraDoubling with --fresh
+Compiling EightBridge
+'Q5Bounds.Boundary.astra_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.astra_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.astra_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.first_six_seven_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.five_iff_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EightBridge
+Compiling EightNine
+'Q5Bounds.Boundary.four_of_almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.eight_of_almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.encoded_through_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.boundary_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.comparison_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.both_ends_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5Bounds.Boundary.adjacent_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EightNine
+Local modules 700 | declarations 72024 | theorem declarations 52068 | local axioms 0
+Attachment | roots 3 | dependencies including roots 6711 | theorems 5493 | axioms #[propext, Classical.choice, Quot.sound]
+Tower bound | roots 1 | dependencies including roots 13540 | theorems 9792 | axioms #[propext, Classical.choice, Quot.sound]
+Joint comparison | roots 1 | dependencies including roots 66291 | theorems 50350 | axioms #[propext, Classical.choice, Quot.sound]
+All local theorems | roots 52068 | dependencies including roots 75213 | theorems 57534 | axioms #[propext, Classical.choice, Quot.sound]
+Dependency audit passed.
+All requested checks passed.
