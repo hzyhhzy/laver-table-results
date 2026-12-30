@@ -4,7 +4,7 @@ GPT Astra obtained most of the results in this repository. The lower-bound argum
 
 ## Results at a glance
 
-- **Branching Laver Table Yarn (BLTY) has a totality statement between I1 and I0.** Totality at mark 3 implies uniform $\Sigma^0_1$ reflection for $\mathsf{ZFC}+I1$. Under I0 there is a transitive model of $\mathsf{ZFC}+I1$ satisfying totality at every finite mark. [Program and paper proof](blty/README.md)
+- **Offset Laver Scan (OLS) and Branching Laver Table Yarn (BLTY) lie between I1 and I0 in totality strength.** Totality of OLS or of BLTY at mark 1 implies uniform $\Sigma^0_1$ reflection for $\mathsf{ZFC}+I1$. Under I0 there is a transitive model of $\mathsf{ZFC}+I1$ in which OLS and BLTY at every finite mark are total. [Programs and paper proofs](blty/README.md)
 
 - **$\mathrm{LTY}_1 > \mathrm{PTO}(\mathrm{ZFC}+I3)$**, assuming the first-order trace scheme is sound for primitive recursive well-orders. **Paper proof by [Zhiqiu Cao (曹知秋)](https://github.com/ZhiqiuCao). Lean 4 formalization by Zhiqiu Cao and [hzyhhzy](https://github.com/hzyhhzy).** [Statement and verification](lty-i3/README.md) · [Main theorems](lty-i3/bridge/YarnBridge/Conclusion.lean)
 

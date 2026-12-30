@@ -4,7 +4,7 @@
 
 ## 主要结果
 
-- **分支 Laver Table Yarn（BLTY）的全停性介于 I1 和 I0 之间。** 固定标记 3 的全停性推出 $\mathsf{ZFC}+I1$ 的一致 $\Sigma^0_1$ 反射。在 I0 下存在一个 $\mathsf{ZFC}+I1$ 的传递模型，其中所有有限标记的 BLTY 都全停。[程序和纸面证明](blty/README.zh-CN.md)
+- **偏移拉弗扫描（OLS）和分支 Laver Table Yarn（BLTY）的全停性介于 I1 和 I0 之间。** OLS 全停或标记 1 的 BLTY 全停，任一条件都推出 $\mathsf{ZFC}+I1$ 的一致 $\Sigma^0_1$ 反射。在 I0 下存在一个 $\mathsf{ZFC}+I1$ 的传递模型，其中 OLS 和所有有限标记的 BLTY 都全停。[程序和纸面证明](blty/README.zh-CN.md)
 
 - **$\mathrm{LTY}_1 > \mathrm{PTO}(\mathrm{ZFC}+I3)$**，前提是一阶迹链理论对原始递归良序断言可靠。**纸面证明由[曹知秋](https://github.com/ZhiqiuCao)完成，Lean 4 形式化由曹知秋与 [hzyhhzy](https://github.com/hzyhhzy) 共同完成。** [定理与复核](lty-i3/README.zh-CN.md) · [Lean 主定理](lty-i3/bridge/YarnBridge/Conclusion.lean)
 

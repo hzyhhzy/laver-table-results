@@ -148,7 +148,7 @@ $$
        \forall n\,\forall x\,\exists s\ \mathrm{Success}(n,x,s).
 $$
 
-For the forward direction use the diagonal at $\max(n,x)$. For each $n\ge3$, totality at that mark and also totality of the diagonal imply totality at mark 3.
+For the forward direction use the diagonal at $\max(n,x)$. For each $n\ge1$, totality at that mark and also totality of the diagonal imply totality at mark 1. The same monotonicity gives the older reduction from marks $n\ge3$ to mark 3.
 
 ## 7. Relation to finite Laver Table Yarn
 
@@ -174,4 +174,4 @@ Here $T=WPC_{i-1}$, so $W\mid T$. The update has $C'_i=rT$, $L'_i=rW$, since $C'
 
 Thus mark 1 already accommodates any fixed finite number $d$ of these registers. Skip $d$ rounds and then use $d$ cells permanently, skipping extra births. To restore the initial scan we need the finite stable value of $J^d(x)$ at each $x>0$. Totality for any BLTY mark supplies stable values of $L$ on all positive positions, since $L$ is the first read. As $LJ=J^2$ and $J(0)=1$, this supplies arbitrarily long initial segments of the strictly increasing orbit $c_i=J^i(0)$. Monotonicity gives all $J(p)$, hence $J^d(x)$. Start the comparison with BLTY input $d+J^d(x)-1$, increasing the table order if necessary.
 
-This proves the implication of numerical totality, uniformly in $d$. It does not identify the BLTY cell order with the Yarn direct limit, or compare functions with different output conventions pointwise. The stronger lower bound at mark 3 uses a different argument, beginning with [a synchronized schedule](synchronization.md).
+This proves the implication of numerical totality, uniformly in $d$. It does not identify the BLTY cell order with the Yarn direct limit, or compare functions with different output conventions pointwise. For the reflection lower bound see [the one-row proof at mark 1](one-row.md) or the older [synchronized schedule at mark 3](synchronization.md).

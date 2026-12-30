@@ -1,6 +1,6 @@
 # From a synchronized stream to arithmetical reflection
 
-This chapter proves the implication needed from the finite model construction for BLTY. The input is the auxiliary stream $D$ of [Synchronization](synchronization.md). The output is uniform arithmetical reflection for set theory with one trace chain axiom. The index of the marked orbit at time $t$ can grow much faster than $t$. The size of the finite domain of numbers will still grow by one at fixed intervals of actual time.
+This chapter proves the implication needed from the finite model construction for BLTY. The input is a fixed stream $D$ meeting the conditions in §1. The [mark-1 proof](one-row.md) and [mark-3 proof](synchronization.md) supply separate instances. The output is uniform arithmetical reflection for set theory with one trace chain axiom. The index of the marked orbit at time $t$ can grow much faster than $t$. The size of the finite domain of numbers will still grow by one at fixed intervals of actual time.
 
 The source for the construction is Zhiqiu Cao, [*A Proof of the Equivalence Between Totality of Higher-Order Laver Table Yarn Functions and Uniform Arithmetical Reflection*](https://github.com/ZhiqiuCao/AI-for-googology/blob/main/googology-related-en/09_Yarn_Function_Totality_and_Uniform_Arithmetical_Reflection.pdf), English manuscript dated 27 December 2026, cited below as **Cao 09**. Section numbers prefixed by “Cao” refer to that version. We use the finite table and trace facts in Cao §§2, 4–5, the label and model arguments in Cao §§10–22 and the proof recovery argument in Cao §§25–27. We specify their hypotheses and conclusions below, and supply the changes for this stream. This is a paper proof relying on those arguments in a research manuscript. It has not been formally verified.
 
@@ -33,7 +33,7 @@ $$
  \tag{2}
 $$
 
-The stream is fixed throughout this assertion. For BLTY, [Synchronization](synchronization.md) gives the words, the height function, (1), eventual fixation and the reduction from totality at mark 3 to $\operatorname{Tot}(D)$. Its first word is $J^2$, so success of the first step on all positive inputs already gives unbounded first-row periods.
+The stream is fixed throughout this assertion. Each of [the one-row argument](one-row.md#2-syntax-and-the-reflection-theorem) and [Synchronization](synchronization.md) gives the words, the height function, (1), eventual fixation and the reduction from the corresponding mark to $\operatorname{Tot}(D)$. In both cases the first word is $J^2$, so success of the first step on all positive inputs already gives unbounded first-row periods.
 
 ### The trace axiom
 
